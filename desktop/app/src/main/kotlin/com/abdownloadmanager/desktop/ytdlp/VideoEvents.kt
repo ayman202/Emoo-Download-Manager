@@ -80,6 +80,7 @@ object VideoErrors {
             has(
                 "sign in", "log in", "login required", "use --cookies", "registered users",
                 "members-only", "members only", "confirm your age", "not a bot",
+                "http error 401", "http error 403",
             ) -> VideoErrorKind.NeedsLogin
 
             has(

@@ -1,6 +1,7 @@
 package com.abdownloadmanager.desktop.ytdlp
 
 import com.abdownloadmanager.integration.IntegrationHandler
+import com.abdownloadmanager.integration.model.BrowserCookie
 import com.abdownloadmanager.integration.model.HttpDownloadCredentialsFromIntegration
 import com.abdownloadmanager.integration.model.NewDownloadTask
 import com.abdownloadmanager.shared.util.DownloadSystem
@@ -125,17 +126,22 @@ class VideoDownloadService(
      * Finds the video on [url] and starts downloading it. It returns immediately.
      * [qualityKey] is a key of [YtDlpQualityOption] such as `720p|H.264|mp4`. The default quality is used when it is null.
      */
-    fun requestDownload(url: String, qualityKey: String?, folder: String?) {
+    fun requestDownload(
+        url: String,
+        qualityKey: String?,
+        folder: String?,
+        cookies: List<BrowserCookie> = emptyList(),
+    ) {
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val info = ytDlpClient.fetchInfo(url)
+                val info = fetchInfoWithCookies(url, cookies)
                 rejectLiveStream(info)
                 val options = YtDlpFormatSelector.buildOptions(info)
                 val option = qualityKey?.let { key -> options.firstOrNull { it.key == key } }
                     ?: YtDlpFormatSelector.defaultOption(options)
                     ?: throw YtDlpException("No downloadable video was found on this page")
-                downloadOption(info, option, folder ?: defaultFolder())
+                downloadOption(info, option, folder ?: defaultFolder(), cookies)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -151,12 +157,13 @@ class VideoDownloadService(
     fun requestWithChoice(
         url: String,
         folder: String?,
+        cookies: List<BrowserCookie>,
         onReady: (info: YtDlpInfo, folder: String) -> Unit,
     ) {
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val info = ytDlpClient.fetchInfo(url)
+                val info = fetchInfoWithCookies(url, cookies)
                 rejectLiveStream(info)
                 if (YtDlpFormatSelector.buildOptions(info).isEmpty()) {
                     throw YtDlpException("No downloadable video was found on this page")
@@ -186,9 +193,14 @@ class VideoDownloadService(
         }
     }
 
-    suspend fun downloadOption(info: YtDlpInfo, option: YtDlpQualityOption, folder: String) {
+    suspend fun downloadOption(
+        info: YtDlpInfo,
+        option: YtDlpQualityOption,
+        folder: String,
+        cookies: List<BrowserCookie> = emptyList(),
+    ) {
         try {
-            startDownload(info, option, folder)
+            startDownload(info, option, folder, cookies)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -196,10 +208,15 @@ class VideoDownloadService(
         }
     }
 
-    private suspend fun startDownload(info: YtDlpInfo, option: YtDlpQualityOption, folder: String) {
+    private suspend fun startDownload(
+        info: YtDlpInfo,
+        option: YtDlpQualityOption,
+        folder: String,
+        cookies: List<BrowserCookie>,
+    ) {
         if (option.needsYtDlp) {
             // HLS and DASH are downloaded by yt-dlp itself
-            downloadWithYtDlp(info, option, folder)
+            downloadWithYtDlp(info, option, folder, cookies)
             return
         }
         val title = sanitizeFileName(info.title)
@@ -208,7 +225,7 @@ class VideoDownloadService(
         if (!option.needsMerge) {
             // one file that already contains everything: it is just a normal download
             val format = option.video ?: option.audio ?: return
-            addPart(format, info, folder, finalFile.name)
+            addPart(format, info, folder, finalFile.name, cookies)
             return
         }
 
@@ -217,8 +234,8 @@ class VideoDownloadService(
         // fail now, not after the whole video was downloaded
         ytDlpClient.requireFfmpeg()
         val baseName = finalFile.nameWithoutExtension
-        val videoId = addPart(video, info, folder, "$baseName.f${video.formatId}.${video.ext}")
-        val audioId = addPart(audio, info, folder, "$baseName.f${audio.formatId}.${audio.ext}")
+        val videoId = addPart(video, info, folder, "$baseName.f${video.formatId}.${video.ext}", cookies)
+        val audioId = addPart(audio, info, folder, "$baseName.f${audio.formatId}.${audio.ext}", cookies)
         lock.withLock {
             jobs.add(VideoJob(finalFile.absolutePath, videoId, audioId, info.webpageUrl))
             saveState()
@@ -230,7 +247,12 @@ class VideoDownloadService(
      * 2. The finished file is served from this computer, and the download engine "downloads" it into the
      *    download folder. So it appears in the list like any other download.
      */
-    private suspend fun downloadWithYtDlp(info: YtDlpInfo, option: YtDlpQualityOption, folder: String) {
+    private suspend fun downloadWithYtDlp(
+        info: YtDlpInfo,
+        option: YtDlpQualityOption,
+        folder: String,
+        cookies: List<BrowserCookie>,
+    ) {
         val pageUrl = info.webpageUrl
             ?: throw YtDlpException("This page has no address that yt-dlp can use")
         // yt-dlp needs ffmpeg to read and join these streams
@@ -243,18 +265,21 @@ class VideoDownloadService(
         var handedOver = false
         _activeJobs.update { it + ActiveVideoJob(jobId, title, 0) }
         try {
-            val produced = streamRunner.download(
-                pageUrl = pageUrl,
-                formatIds = listOfNotNull(option.video?.formatId, option.audio?.formatId),
-                container = option.container,
-                outputDir = tempDir,
-                baseName = "video",
-                onProgress = { progress ->
-                    _activeJobs.update { jobs ->
-                        jobs.map { if (it.id == jobId) it.copy(percent = progress.percent) else it }
-                    }
-                },
-            )
+            val produced = withCookieFile(cookies) { cookiesFile ->
+                streamRunner.download(
+                    pageUrl = pageUrl,
+                    formatIds = listOfNotNull(option.video?.formatId, option.audio?.formatId),
+                    container = option.container,
+                    outputDir = tempDir,
+                    baseName = "video",
+                    cookiesFile = cookiesFile,
+                    onProgress = { progress ->
+                        _activeJobs.update { jobs ->
+                            jobs.map { if (it.id == jobId) it.copy(percent = progress.percent) else it }
+                        }
+                    },
+                )
+            }
             // the extension can differ from the planned one (mkv is used when mp4 does not fit)
             val finalName = uniqueFile(File(folder), title, produced.extension).name
             server = LocalFileServer(produced, finalName)
@@ -310,6 +335,29 @@ class VideoDownloadService(
         tempRoot.listFiles()?.filter { it.isDirectory && it.lastModified() < limit }?.forEach {
             it.deleteRecursively()
         }
+        // a cookie file is a secret: if one was left behind by a crash, it goes after an hour
+        val cookieLimit = System.currentTimeMillis() - 60L * 60 * 1000
+        tempRoot.listFiles()
+            ?.filter { it.isFile && it.name.startsWith("cookies-") && it.lastModified() < cookieLimit }
+            ?.forEach { it.delete() }
+    }
+
+    private suspend fun fetchInfoWithCookies(url: String, cookies: List<BrowserCookie>): YtDlpInfo =
+        withCookieFile(cookies) { cookiesFile -> ytDlpClient.fetchInfo(url, cookiesFile) }
+
+    /**
+     * Gives [block] a temporary cookie file for yt-dlp (or null when there are no cookies).
+     * The file is deleted when the work is over, because the cookies are the sign in of the user.
+     */
+    private suspend fun <T> withCookieFile(cookies: List<BrowserCookie>, block: suspend (File?) -> T): T {
+        if (cookies.isEmpty()) return block(null)
+        val file = File(tempRoot, "cookies-${UUID.randomUUID()}.txt")
+        CookieSupport.writeNetscapeFile(cookies, file)
+        try {
+            return block(file)
+        } finally {
+            file.delete()
+        }
     }
 
     private suspend fun addPart(
@@ -317,14 +365,20 @@ class VideoDownloadService(
         info: YtDlpInfo,
         folder: String,
         name: String,
+        cookies: List<BrowserCookie>,
     ): Long {
+        val headers = format.httpHeaders
+            .filterKeys { !it.equals("Accept-Encoding", ignoreCase = true) }
+            .toMutableMap()
+        // a website that needs a sign in also checks it for the video file itself
+        if (headers.keys.none { it.equals("Cookie", ignoreCase = true) }) {
+            CookieSupport.cookieHeaderFor(format.url.orEmpty(), cookies)?.let { headers["Cookie"] = it }
+        }
         return integrationHandler.addDownload(
             NewDownloadTask(
                 downloadSource = HttpDownloadCredentialsFromIntegration(
                     link = format.url.orEmpty(),
-                    headers = format.httpHeaders
-                        .filterKeys { !it.equals("Accept-Encoding", ignoreCase = true) }
-                        .ifEmpty { null },
+                    headers = headers.ifEmpty { null },
                     downloadPage = info.webpageUrl,
                     suggestedName = name,
                 ),

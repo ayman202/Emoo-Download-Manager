@@ -55,16 +55,17 @@ class IntegrationHandlerImp : IntegrationHandler, KoinComponent {
     }
 
     override suspend fun addVideo(request: VideoDownloadRequest) {
+        val cookies = request.cookies.orEmpty()
         if (request.quality != null) {
-            // the quality is already chosen by the caller
             videoDownloadService.requestDownload(
                 url = request.url,
                 qualityKey = request.quality,
                 folder = request.folder,
+                cookies = cookies,
             )
         } else {
-            videoDownloadService.requestWithChoice(request.url, request.folder) { info, folder ->
-                appComponent.openVideoQualityDialog(info, folder)
+            videoDownloadService.requestWithChoice(request.url, request.folder, cookies) { info, folder ->
+                appComponent.openVideoQualityDialog(info, folder, cookies)
             }
         }
     }

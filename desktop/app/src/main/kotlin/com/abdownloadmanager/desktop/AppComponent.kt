@@ -84,6 +84,7 @@ import com.abdownloadmanager.desktop.ytdlp.YtDlpInfo
 import com.abdownloadmanager.desktop.ytdlp.VideoErrorKind
 import com.abdownloadmanager.desktop.ytdlp.VideoEvent
 import com.abdownloadmanager.desktop.ytdlp.ToolDownloadState
+import com.abdownloadmanager.integration.model.BrowserCookie
 
 
 sealed interface AppEffects {
@@ -699,7 +700,7 @@ class AppComponent(
                 info = config.info,
                 onDownloadRequest = { option ->
                     applicationScope.launch {
-                        videoDownloadService.downloadOption(config.info, option, config.folder)
+                        videoDownloadService.downloadOption(config.info, option, config.folder, config.cookies)
                     }
                 },
                 onClose = ::closeVideoQualityDialog,
@@ -707,9 +708,9 @@ class AppComponent(
         }
     ).subscribeAsStateFlow()
 
-    fun openVideoQualityDialog(info: YtDlpInfo, folder: String) {
+    fun openVideoQualityDialog(info: YtDlpInfo, folder: String, cookies: List<BrowserCookie>) {
         scope.launch {
-            videoQualityDialogNavigation.activate(VideoQualityComponent.Config(info, folder))
+            videoQualityDialogNavigation.activate(VideoQualityComponent.Config(info, folder, cookies))
         }
     }
 

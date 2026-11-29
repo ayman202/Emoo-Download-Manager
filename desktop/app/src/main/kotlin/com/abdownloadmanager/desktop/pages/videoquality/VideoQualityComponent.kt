@@ -5,6 +5,7 @@ import com.abdownloadmanager.desktop.ytdlp.YtDlpFormatSelector
 import com.abdownloadmanager.desktop.ytdlp.YtDlpInfo
 import com.abdownloadmanager.desktop.ytdlp.YtDlpQualityOption
 import com.abdownloadmanager.desktop.ytdlp.YtDlpSizeProbe
+import com.abdownloadmanager.integration.model.BrowserCookie
 import com.abdownloadmanager.shared.util.BaseComponent
 import com.arkivanov.decompose.ComponentContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +29,8 @@ class VideoQualityComponent(
     data class Config(
         val info: YtDlpInfo,
         val folder: String,
+        /** The cookies of the browser (the sign in of the user) for this page. */
+        val cookies: List<BrowserCookie> = emptyList(),
     )
 
     val title: String = info.title.orEmpty()
