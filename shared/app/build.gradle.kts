@@ -165,6 +165,7 @@ buildConfig {
             "chrome-extension://bmbgaoiopidkepdnonaialipbchlodai/"
         }
     )
+
     buildConfigField(
         "TELEGRAM_GROUP",
         provider {

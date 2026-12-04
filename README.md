@@ -11,6 +11,7 @@ A fast, multi-platform download manager written in Kotlin, with apps for **Andro
 
 ## Features
 
+
 **Downloading**
 - Multi-part downloads with pause and resume
 - Batch download of multiple links
