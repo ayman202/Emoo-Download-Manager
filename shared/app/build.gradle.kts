@@ -162,7 +162,7 @@ buildConfig {
     buildConfigField(
         "INTEGRATION_CHROME_EXTENSION_ID",
         provider {
-            "integration@emoo-download-manager"
+            "chrome-extension://bmbgaoiopidkepdnonaialipbchlodai/"
         }
     )
     buildConfigField(
