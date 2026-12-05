@@ -144,13 +144,13 @@ buildConfig {
     buildConfigField(
         "INTEGRATION_CHROME_LINK",
         provider {
-            "https://github.com/ayman202"
+            "https://github.com/ayman202/emoo-extension-source/releases"
         }
     )
     buildConfigField(
         "INTEGRATION_FIREFOX_LINK",
         provider {
-            "https://github.com/ayman202/"
+            "https://github.com/ayman202/emoo-extension-source/releases"
         }
     )
     buildConfigField(

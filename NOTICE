@@ -1,0 +1,25 @@
+Emoo Download Manager
+Copyright (c) ayman202
+
+This product is a derivative work of AB Download Manager
+(https://github.com/amir1376/ab-download-manager),
+Copyright (c) amir1376 and contributors,
+licensed under the Apache License, Version 2.0.
+
+Changes made to the original work include rebranding (application name,
+package identifier, data directory, update/release source) and other
+modifications. See CHANGELOG.md and the git history for details.
+
+Third-party tools downloaded at runtime by the desktop application
+(not distributed in this repository), each under its own license:
+  - yt-dlp   (https://github.com/yt-dlp/yt-dlp)
+  - FFmpeg   (https://ffmpeg.org), builds by BtbN
+             (https://github.com/BtbN/FFmpeg-Builds)
+
+Third-party libraries used by the application are listed in the
+in-app "Third-party libraries" page.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may
+not use this work except in compliance with the License. You may obtain a
+copy of the License in the LICENSE file or at
+http://www.apache.org/licenses/LICENSE-2.0

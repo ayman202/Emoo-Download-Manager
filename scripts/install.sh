@@ -6,7 +6,7 @@
 set -euo pipefail
 
 DEPENDENCIES=(curl tar)
-LOG_FILE="/tmp/ab-dm-installer.log"
+LOG_FILE="/tmp/emoo-dm-installer.log"
 
 # --- Custom Logger
 logger() {
@@ -14,10 +14,10 @@ logger() {
 
   if [[ "$1" == "error" ]]; then
     # Red color for errors
-    echo -e "${timestamp} -- ABDM-Installer [Error]: \033[0;31m$@\033[0m" | tee -a ${LOG_FILE}
+    echo -e "${timestamp} -- EmooDM-Installer [Error]: \033[0;31m$@\033[0m" | tee -a ${LOG_FILE}
   else
     # Default color for non-error messages
-    echo -e "${timestamp} -- ABDM-Installer [Info]: $@" | tee -a ${LOG_FILE}
+    echo -e "${timestamp} -- EmooDM-Installer [Info]: $@" | tee -a ${LOG_FILE}
   fi
 }
 
@@ -224,7 +224,7 @@ install_app() {
     logger "it can be found in Applications menu or run '$APP_NAME' in terminal"
     logger "Make sure $HOME/.local/bin exists in PATH"
     logger "installation logs saved in: ${LOG_FILE}"
-    
+
 }
 
 # --- Check if the app is installed

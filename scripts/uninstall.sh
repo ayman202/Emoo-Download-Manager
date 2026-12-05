@@ -6,7 +6,7 @@ set -euo pipefail
 
 APP_NAME="EmooDownloadManager"
 
-LOG_FILE="/tmp/ab-dm-uninstaller.log"
+LOG_FILE="/tmp/emoo-dm-uninstaller.log"
 
 # --- Custom Logger
 logger() {
