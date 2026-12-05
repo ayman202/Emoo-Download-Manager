@@ -135,13 +135,13 @@ class VideoDownloadService(
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val info = fetchInfoWithCookies(url, cookies)
+                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies)
                 rejectLiveStream(info)
                 val options = YtDlpFormatSelector.buildOptions(info)
                 val option = qualityKey?.let { key -> options.firstOrNull { it.key == key } }
                     ?: YtDlpFormatSelector.defaultOption(options)
                     ?: throw YtDlpException("No downloadable video was found on this page")
-                downloadOption(info, option, folder ?: defaultFolder(), cookies)
+                downloadOption(info, option, folder ?: defaultFolder(), usableCookies)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -158,12 +158,12 @@ class VideoDownloadService(
         url: String,
         folder: String?,
         cookies: List<BrowserCookie>,
-        onReady: (info: YtDlpInfo, folder: String) -> Unit,
+        onReady: (info: YtDlpInfo, folder: String, cookies: List<BrowserCookie>) -> Unit,
     ) {
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val info = fetchInfoWithCookies(url, cookies)
+                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies)
                 rejectLiveStream(info)
                 if (YtDlpFormatSelector.buildOptions(info).isEmpty()) {
                     throw YtDlpException("No downloadable video was found on this page")
@@ -178,7 +178,7 @@ class VideoDownloadService(
                         e.printStackTrace()
                     }
                 }
-                onReady(info, folder ?: defaultFolder())
+                onReady(info, folder ?: defaultFolder(), usableCookies)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -340,6 +340,40 @@ class VideoDownloadService(
         tempRoot.listFiles()
             ?.filter { it.isFile && it.name.startsWith("cookies-") && it.lastModified() < cookieLimit }
             ?.forEach { it.delete() }
+    }
+
+    /**
+     * Reads the video with the cookies of the browser. When that fails it tries once more without them,
+     * because a browser that is signed in can make a website (YouTube, for example) refuse what it gives to everybody.
+     * It returns the info and the cookies that are still good to use for this video (none after the second try).
+     */
+    private suspend fun fetchInfoPreferCookies(
+        url: String,
+        cookies: List<BrowserCookie>,
+    ): Pair<YtDlpInfo, List<BrowserCookie>> {
+        if (cookies.isEmpty()) return fetchInfoWithCookies(url, cookies) to cookies
+        try {
+            return fetchInfoWithCookies(url, cookies) to cookies
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val kind = VideoErrors.classify(e)
+            // without the cookies the same thing would fail again
+            if (kind == VideoErrorKind.Network || kind == VideoErrorKind.ToolsDownload) throw e
+            System.err.println(
+                "Video: reading the page with the cookies of the browser failed " +
+                        "(${e.message?.lineSequence()?.firstOrNull { it.isNotBlank() }?.take(300)}). Trying again without cookies."
+            )
+            try {
+                return fetchInfoWithCookies(url, emptyList()) to emptyList()
+            } catch (second: CancellationException) {
+                throw second
+            } catch (second: Exception) {
+                // report the first error, the one of the user's own browser, and keep the second one for the log
+                e.addSuppressed(second)
+                throw e
+            }
+        }
     }
 
     private suspend fun fetchInfoWithCookies(url: String, cookies: List<BrowserCookie>): YtDlpInfo =

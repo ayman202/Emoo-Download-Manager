@@ -64,8 +64,8 @@ class IntegrationHandlerImp : IntegrationHandler, KoinComponent {
                 cookies = cookies,
             )
         } else {
-            videoDownloadService.requestWithChoice(request.url, request.folder, cookies) { info, folder ->
-                appComponent.openVideoQualityDialog(info, folder, cookies)
+            videoDownloadService.requestWithChoice(request.url, request.folder, cookies) { info, folder, usableCookies ->
+                appComponent.openVideoQualityDialog(info, folder, usableCookies)
             }
         }
     }
