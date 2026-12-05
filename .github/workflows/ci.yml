@@ -22,6 +22,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Make gradlew executable
+        shell: bash
+        run: chmod +x gradlew
+
       - name: Cache Gradle Dependencies
         uses: actions/cache@v4
         with:
