@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.FolderUnfinished: ImageVector
+val EmooDMIcons.FolderUnfinished: ImageVector
     get() {
         if (_FolderUnfinished != null) {
             return _FolderUnfinished!!

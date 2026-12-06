@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Scheduler: ImageVector
+val EmooDMIcons.Scheduler: ImageVector
     get() {
         if (_Scheduler != null) {
             return _Scheduler!!

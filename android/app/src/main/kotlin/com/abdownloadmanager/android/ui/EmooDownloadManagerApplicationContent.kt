@@ -26,7 +26,7 @@ import kotlin.collections.component1
 import kotlin.collections.component2
 
 @Composable
-fun ABDownloadManagerApplicationContent(
+fun EmooDownloadManagerApplicationContent(
     languageManager: LanguageManager,
     themeManager: ThemeManager,
     appSettingsStorage: BaseAppSettingsStorage,

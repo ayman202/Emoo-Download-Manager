@@ -4,7 +4,7 @@ import android.app.Service
 import android.content.Intent
 import android.util.Log
 import androidx.core.app.ServiceCompat
-import com.abdownloadmanager.android.util.ABDMServiceNotificationManager
+import com.abdownloadmanager.android.util.EmooDMServiceNotificationManager
 import com.abdownloadmanager.android.util.AndroidConstants
 import com.abdownloadmanager.android.util.AndroidUi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,27 +14,27 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 class DownloadSystemService : Service(), KoinComponent {
-    val abdmServiceNotificationManager: ABDMServiceNotificationManager by inject()
+    val emooDMServiceNotificationManager: EmooDMServiceNotificationManager by inject()
     override fun onCreate() {
         _isServiceRunningFlow.value = true
         AndroidUi.boot()
-        abdmServiceNotificationManager.initNotificationChannel()
+        emooDMServiceNotificationManager.initNotificationChannel()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Log.i("DownloadSystemService", "onStartCommand: at the beginning")
         startForeground(
             AndroidConstants.SERVICE_NOTIFICATION_ID,
-            abdmServiceNotificationManager.createMainNotification()
+            emooDMServiceNotificationManager.createMainNotification()
         )
-        abdmServiceNotificationManager.startUpdatingNotifications()
+        emooDMServiceNotificationManager.startUpdatingNotifications()
         Log.i("DownloadSystemService", "onStartCommand: service goes to foreground")
         return START_STICKY
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        abdmServiceNotificationManager.stopUpdatingNotifications()
+        emooDMServiceNotificationManager.stopUpdatingNotifications()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         _isServiceRunningFlow.value = false
     }

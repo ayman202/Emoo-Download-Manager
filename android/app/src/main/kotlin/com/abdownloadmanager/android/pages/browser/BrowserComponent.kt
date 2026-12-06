@@ -67,7 +67,7 @@ class BrowserComponent(
         SearchEngines.DuckDuckGo
     )
     val tabs = MutableStateFlow(
-        ABDMTabs.createDefault()
+        EmooDMTabs.createDefault()
     )
     val bookmarks = browserBookmarksStorage.bookmarksFlow
     private val _mainMenu: MutableStateFlow<MenuItem.SubMenu?> = MutableStateFlow(null)
@@ -102,12 +102,12 @@ class BrowserComponent(
     }
 
     fun newTab(
-        url: String? = ABDMBrowserTab.blankPage,
+        url: String? = EmooDMBrowserTab.blankPage,
         switch: Boolean = true,
         id: String = UUID.randomUUID().toString(),
-        openedBy: ABDMBrowserTabId? = null,
-    ): ABDMBrowserTab {
-        val browserTab = ABDMBrowserTab(
+        openedBy: EmooDMBrowserTabId? = null,
+    ): EmooDMBrowserTab {
+        val browserTab = EmooDMBrowserTab(
             tabId = id,
             tabState = WebViewState(WebContent.fromNullableUrl(url)),
         )
@@ -136,7 +136,7 @@ class BrowserComponent(
         return browserTab
     }
 
-    fun closeTab(tabId: ABDMBrowserTabId) {
+    fun closeTab(tabId: EmooDMBrowserTabId) {
         tabs.update {
             val newItems = it.tabs.filterNot { it.tabId == tabId }
             it.copy(
@@ -211,7 +211,7 @@ class BrowserComponent(
         } != null
     }
 
-    fun switchTab(tabId: ABDMBrowserTabId) {
+    fun switchTab(tabId: EmooDMBrowserTabId) {
         tabs.update {
             val tabIndex = it.tabs.indexOfFirst { it.tabId == tabId }
             val newIndex = if (tabIndex < 0) {
@@ -258,7 +258,7 @@ class BrowserComponent(
 
     fun onLinkSelected(
         link: String,
-        tab: ABDMBrowserTab,
+        tab: EmooDMBrowserTab,
     ) {
         contextMenu.value = MenuItem.SubMenu(
             title = link.asStringSource(),
@@ -355,7 +355,7 @@ class BrowserComponent(
         }
     }
 
-    fun createCloseTabAction(tab: ABDMBrowserTab): AnAction {
+    fun createCloseTabAction(tab: EmooDMBrowserTab): AnAction {
         return simpleAction(
             title = Res.string.browser_close_tab.asStringSource(),
             icon = MyIcons.close,
@@ -384,17 +384,17 @@ class BrowserComponent(
     }
 }
 
-typealias ABDMBrowserTabId = String
+typealias EmooDMBrowserTabId = String
 
 @Stable
-data class ABDMBrowserTab(
-    val tabId: ABDMBrowserTabId,
+data class EmooDMBrowserTab(
+    val tabId: EmooDMBrowserTabId,
     val tabState: WebViewState,
 ) {
     companion object {
         fun createDefaultTab(
             page: String = blankPage
-        ) = ABDMBrowserTab(
+        ) = EmooDMBrowserTab(
             tabId = UUID.randomUUID().toString(),
             tabState = WebViewState(WebContent.Url(page)),
         )
@@ -404,15 +404,15 @@ data class ABDMBrowserTab(
 }
 
 @Stable
-data class ABDMTabs(
-    val tabs: List<ABDMBrowserTab>,
+data class EmooDMTabs(
+    val tabs: List<EmooDMBrowserTab>,
     val activeTabIndex: Int,
 ) {
     val tabsSize = tabs.size
     val activeTab get() = if (activeTabIndex == -1) null else tabs[activeTabIndex]
 
     companion object {
-        fun createDefault(): ABDMTabs = ABDMTabs(
+        fun createDefault(): EmooDMTabs = EmooDMTabs(
             listOf(),
             -1,
         )

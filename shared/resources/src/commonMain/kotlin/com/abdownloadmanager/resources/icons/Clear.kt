@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Clear: ImageVector
+val EmooDMIcons.Clear: ImageVector
     get() {
         if (_Clear != null) {
             return _Clear!!

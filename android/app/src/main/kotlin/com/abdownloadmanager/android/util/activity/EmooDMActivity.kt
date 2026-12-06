@@ -15,8 +15,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.view.WindowInsetsControllerCompat
 import com.abdownloadmanager.android.storage.AndroidOnBoardingStorage
 import com.abdownloadmanager.android.storage.HomePageStorage
-import com.abdownloadmanager.android.ui.ABDownloadManagerApplicationContent
-import com.abdownloadmanager.android.util.ABDMAppManager
+import com.abdownloadmanager.android.ui.EmooDownloadManagerApplicationContent
+import com.abdownloadmanager.android.util.EmooDMAppManager
 import com.abdownloadmanager.android.util.AndroidUi
 import com.abdownloadmanager.shared.repository.BaseAppRepository
 import com.abdownloadmanager.shared.storage.appsettings.BaseAppSettingsStorage
@@ -33,7 +33,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import kotlin.getValue
 
-abstract class ABDMActivity : ComponentActivity(), KoinComponent {
+abstract class EmooDMActivity : ComponentActivity(), KoinComponent {
     val languageManager: LanguageManager by inject()
     val themeManager: ThemeManager by inject()
     val appSettingsStorage: BaseAppSettingsStorage by inject()
@@ -42,7 +42,7 @@ abstract class ABDMActivity : ComponentActivity(), KoinComponent {
     val notificationManager: NotificationManager by inject()
     val applicationScope: CoroutineScope by inject()
     val perHostSettingsManager: PerHostSettingsManager by inject()
-    val abdmAppManager: ABDMAppManager by inject()
+    val emooDMAppManager: EmooDMAppManager by inject()
     val onBoardingStorage: AndroidOnBoardingStorage by inject()
     val homePageStorage: HomePageStorage by inject()
 
@@ -74,7 +74,7 @@ abstract class ABDMActivity : ComponentActivity(), KoinComponent {
 
     override fun onStart() {
         super.onStart()
-        abdmAppManager.bootDownloadSystemAndService()
+        emooDMAppManager.bootDownloadSystemAndService()
     }
 
     @Composable
@@ -90,13 +90,13 @@ abstract class ABDMActivity : ComponentActivity(), KoinComponent {
         }
     }
 
-    fun setABDMContent(
+    fun setEmooDMContent(
         content: @Composable () -> Unit,
     ) {
         setContent {
             val theme by themeManager.currentThemeColor.collectAsState()
             UpdateSystemBarColors(theme)
-            ABDownloadManagerApplicationContent(
+            EmooDownloadManagerApplicationContent(
                 languageManager = languageManager,
                 themeManager = themeManager,
                 appSettingsStorage = appSettingsStorage,

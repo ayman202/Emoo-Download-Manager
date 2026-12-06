@@ -28,7 +28,6 @@ import ir.amirab.downloader.DownloadManagerMinimalControl
 import ir.amirab.downloader.downloaditem.DownloadJobStatus
 import ir.amirab.downloader.downloaditem.IDownloadItem
 import ir.amirab.downloader.downloaditem.contexts.ResumedBy
-import ir.amirab.downloader.downloaditem.contexts.StoppedBy
 import ir.amirab.downloader.downloaditem.contexts.User
 import ir.amirab.downloader.monitor.IDownloadMonitor
 import ir.amirab.downloader.monitor.ProcessingDownloadItemState
@@ -46,7 +45,7 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-class ABDMServiceNotificationManager(
+class EmooDMServiceNotificationManager(
     private val context: Context,
     private val downloadMonitor: IDownloadMonitor,
     private val scope: CoroutineScope,

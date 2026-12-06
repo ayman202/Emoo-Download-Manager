@@ -20,7 +20,7 @@ import com.abdownloadmanager.android.pages.singledownload.SingleDownloadPageActi
 import com.abdownloadmanager.android.storage.AndroidOnBoardingStorage
 import com.abdownloadmanager.android.storage.HomePageStorage
 import com.abdownloadmanager.android.ui.Screen.*
-import com.abdownloadmanager.android.util.ABDMAppManager
+import com.abdownloadmanager.android.util.EmooDMAppManager
 import com.abdownloadmanager.android.util.pagemanager.IBrowserPageManager
 import com.abdownloadmanager.android.util.pagemanager.PermissionsPageManager
 import com.abdownloadmanager.shared.downloaderinui.DownloaderInUiRegistry
@@ -154,7 +154,7 @@ class MainComponent(
     private val permissionManager: PermissionManager,
     private val languageManager: LanguageManager,
     private val themeManager: ThemeManager,
-    val abdmAppManager: ABDMAppManager,
+    val emooDMAppManager: EmooDMAppManager,
     val onBoardingStorage: AndroidOnBoardingStorage,
     val homePageStorage: HomePageStorage,
     private val json: Json,
@@ -418,8 +418,8 @@ class MainComponent(
         if (openHomeAfterFinish) {
             onBoardingStorage.permissionsPassedAtLeastOnce.value = true
             scope.launch {
-                abdmAppManager.startDownloadSystem()
-                abdmAppManager.startOurService()
+                emooDMAppManager.startDownloadSystem()
+                emooDMAppManager.startOurService()
                 initiallyGoToHome()
             }
         } else {

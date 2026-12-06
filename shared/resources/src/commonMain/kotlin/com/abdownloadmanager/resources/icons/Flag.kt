@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Flag: ImageVector
+val EmooDMIcons.Flag: ImageVector
     get() {
         if (_Flag != null) {
             return _Flag!!

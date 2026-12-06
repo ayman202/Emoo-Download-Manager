@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.BrowserMozillaFirefox: ImageVector
+val EmooDMIcons.BrowserMozillaFirefox: ImageVector
     get() {
         if (_BrowserMozillaFirefox != null) {
             return _BrowserMozillaFirefox!!

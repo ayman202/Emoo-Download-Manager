@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.abdownloadmanager.UpdateManager
 import com.abdownloadmanager.android.pages.onboarding.permissions.PermissionManager
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.android.util.activity.RetainedComponentContainer
 import com.abdownloadmanager.android.util.pagemanager.AndroidDownloadErrorPageManager
 import com.abdownloadmanager.shared.downloaderinui.DownloaderInUiRegistry
@@ -18,7 +18,7 @@ import ir.amirab.downloader.queue.QueueManager
 import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 
-class MainActivity : ABDMActivity() {
+class MainActivity : EmooDMActivity() {
 
     private val downloadItemOpener: DownloadItemOpener by inject()
     private val downloadSystem: DownloadSystem by inject()
@@ -58,7 +58,7 @@ class MainActivity : ABDMActivity() {
                 permissionManager = permissionManager,
                 languageManager = languageManager,
                 themeManager = themeManager,
-                abdmAppManager = abdmAppManager,
+                emooDMAppManager = emooDMAppManager,
                 onBoardingStorage = onBoardingStorage,
                 homePageStorage = homePageStorage,
                 downloadErrorDialogManager = downloadErrorPageManager,
@@ -68,7 +68,7 @@ class MainActivity : ABDMActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setABDMContent {
+        setEmooDMContent {
             MainContent(
                 mainComponent = retainedComponentContainer.component,
             )

@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Network: ImageVector
+val EmooDMIcons.Network: ImageVector
     get() {
         if (_Network != null) {
             return _Network!!

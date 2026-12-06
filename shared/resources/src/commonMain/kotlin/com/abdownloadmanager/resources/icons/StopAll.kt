@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.StopAll: ImageVector
+val EmooDMIcons.StopAll: ImageVector
     get() {
         if (_StopAll != null) {
             return _StopAll!!

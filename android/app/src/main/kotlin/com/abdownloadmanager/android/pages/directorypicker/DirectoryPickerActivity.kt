@@ -5,13 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Environment
 import androidx.activity.result.contract.ActivityResultContract
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import ir.amirab.util.compose.StringSource
 import ir.amirab.util.compose.asStringSource
 import okio.Path
 import okio.Path.Companion.toPath
 
-class DirectoryPickerActivity : ABDMActivity() {
+class DirectoryPickerActivity : EmooDMActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val title = DirectoryPickerActivity.getTitle(intent).orEmpty().asStringSource()
@@ -21,7 +21,7 @@ class DirectoryPickerActivity : ABDMActivity() {
                     ?: Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString()
                 ).toPath()
 
-        setABDMContent {
+        setEmooDMContent {
             DirectoryPicker(
                 title = title,
                 isVisible = true,

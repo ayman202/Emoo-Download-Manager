@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.SelectAll: ImageVector
+val EmooDMIcons.SelectAll: ImageVector
     get() {
         if (_SelectAll != null) {
             return _SelectAll!!

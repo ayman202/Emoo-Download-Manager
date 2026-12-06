@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import com.abdownloadmanager.android.util.AndroidIntentUtils
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.shared.util.mvi.HandleEffects
 import com.arkivanov.decompose.defaultComponentContext
 import ir.amirab.util.HttpUrlUtils
@@ -16,7 +16,7 @@ import org.koin.core.component.inject
 import androidx.core.net.toUri
 import com.abdownloadmanager.android.storage.BrowserBookmarksStorage
 
-class BrowserActivity : ABDMActivity() {
+class BrowserActivity : EmooDMActivity() {
     private val browserBookmarksStorage: BrowserBookmarksStorage by inject()
     private val json: Json by inject()
     val component by lazy {
@@ -30,7 +30,7 @@ class BrowserActivity : ABDMActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setABDMContent {
+        setEmooDMContent {
             HandleEffects(component) {
                 when (it) {
                     is BrowserComponent.Effects.StartActivity -> {

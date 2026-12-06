@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Settings: ImageVector
+val EmooDMIcons.Settings: ImageVector
     get() {
         if (_Settings != null) {
             return _Settings!!

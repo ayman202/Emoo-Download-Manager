@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.BrowserOpera: ImageVector
+val EmooDMIcons.BrowserOpera: ImageVector
     get() {
         if (_BrowserOpera != null) {
             return _BrowserOpera!!

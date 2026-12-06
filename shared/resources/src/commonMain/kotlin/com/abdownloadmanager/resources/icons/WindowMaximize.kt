@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.WindowMaximize: ImageVector
+val EmooDMIcons.WindowMaximize: ImageVector
     get() {
         if (_WindowMaximize != null) {
             return _WindowMaximize!!

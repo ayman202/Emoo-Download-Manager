@@ -175,7 +175,7 @@ fun BrowserPage(
         }
     ) {
         if (tabWebViewHolder != null) {
-            ABDMWebView(
+            EmooDMWebView(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(myColors.background)
@@ -302,7 +302,7 @@ fun EmptyPage(
 fun AddressBar(
     browserComponent: BrowserComponent,
     currentWebViewHolder: WebViewHolder?,
-    tabs: ABDMTabs,
+    tabs: EmooDMTabs,
     modifier: Modifier,
 ) {
     val webViewState = currentWebViewHolder?.tab?.tabState
@@ -427,10 +427,10 @@ fun AddressBar(
 private fun TabList(
     visible: Boolean,
     onDismissRequest: () -> Unit,
-    tabs: ABDMTabs,
+    tabs: EmooDMTabs,
     onRequestNewTab: (String?) -> Unit,
-    onTabClick: (ABDMBrowserTab) -> Unit,
-    onCloseTabRequest: (ABDMBrowserTab) -> Unit,
+    onTabClick: (EmooDMBrowserTab) -> Unit,
+    onCloseTabRequest: (EmooDMBrowserTab) -> Unit,
     currentTabId: String?,
 ) {
     val responsiveState = rememberResponsiveDialogState(visible)

@@ -63,9 +63,9 @@ object AppInfo {
             ?.parentFile // executable path
             ?.let {
                 when (Platform.getCurrentPlatform()) {
-                    Platform.Desktop.Linux -> it.parentFile // <installationFolder>/bin/ABDownloadManager
-                    Platform.Desktop.MacOS -> it.findAppFolder() // /Applications/ABDownloadManager.app
-                    Platform.Desktop.Windows -> it // <installationFolder>/ABDownloadManager.exe
+                    Platform.Desktop.Linux -> it.parentFile // <installationFolder>/bin/EmooDownloadManager
+                    Platform.Desktop.MacOS -> it.findAppFolder() // /Applications/EmooDownloadManager.app
+                    Platform.Desktop.Windows -> it // <installationFolder>/EmooDownloadManager.exe
                     else -> null
                 }?.path
             }

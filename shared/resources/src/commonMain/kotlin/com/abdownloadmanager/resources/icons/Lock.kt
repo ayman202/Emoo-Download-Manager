@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Lock: ImageVector
+val EmooDMIcons.Lock: ImageVector
     get() {
         if (_Lock != null) {
             return _Lock!!

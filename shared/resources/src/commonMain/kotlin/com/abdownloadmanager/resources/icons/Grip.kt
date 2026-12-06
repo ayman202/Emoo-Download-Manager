@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Grip: ImageVector
+val EmooDMIcons.Grip: ImageVector
     get() {
         if (_Grip != null) {
             return _Grip!!

@@ -7,7 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import com.abdownloadmanager.android.di.Di
-import com.abdownloadmanager.resources.ABDMResources
+import com.abdownloadmanager.resources.EmooDMResources
 import com.abdownloadmanager.shared.ui.widget.MaybeLinkText
 import kotlinx.coroutines.runBlocking
 
@@ -311,7 +311,7 @@ private fun rememberLanguageTranslationInfo(): List<LanguageTranslationInfo> {
     return remember {
         val json = Di.get<Json>()
         val translatorData = runBlocking {
-            ABDMResources.getTranslatorsContent()
+            EmooDMResources.getTranslatorsContent()
         }.let {
             json.decodeFromString<TranslatorData>(it)
         }

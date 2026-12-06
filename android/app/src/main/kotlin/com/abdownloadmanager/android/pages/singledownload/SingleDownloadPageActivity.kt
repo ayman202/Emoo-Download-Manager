@@ -6,7 +6,7 @@ import android.os.Bundle
 import com.abdownloadmanager.android.storage.AndroidExtraDownloadItemSettings
 import com.abdownloadmanager.android.ui.MainActivity
 import com.abdownloadmanager.android.util.AndroidDownloadItemOpener
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.android.util.activity.HandleActivityEffects
 import com.abdownloadmanager.android.util.activity.RetainedComponentContainer
 import com.abdownloadmanager.android.util.pagemanager.AndroidDownloadErrorPageManager
@@ -16,7 +16,7 @@ import com.abdownloadmanager.shared.util.FileIconProvider
 import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 
-class SingleDownloadPageActivity : ABDMActivity() {
+class SingleDownloadPageActivity : EmooDMActivity() {
     private val downloadSystem: DownloadSystem by inject()
     private val json: Json by inject()
     private val downloadItemOpener: AndroidDownloadItemOpener by inject()
@@ -53,7 +53,7 @@ class SingleDownloadPageActivity : ABDMActivity() {
             )
         }
         val singleDownloadComponent = myRetainedComponent.component
-        setABDMContent {
+        setEmooDMContent {
             myRetainedComponent.HandleActivityEffects()
             ShowDownloadDialog(
                 singleDownloadComponent = singleDownloadComponent,

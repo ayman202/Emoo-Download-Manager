@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.FileUnknown: ImageVector
+val EmooDMIcons.FileUnknown: ImageVector
     get() {
         if (_FileUnknown != null) {
             return _FileUnknown!!

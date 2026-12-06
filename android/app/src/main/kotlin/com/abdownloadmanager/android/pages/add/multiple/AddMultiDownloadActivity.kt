@@ -6,8 +6,8 @@ import android.os.Bundle
 import androidx.compose.runtime.collectAsState
 import com.abdownloadmanager.android.pages.category.CategorySheet
 import com.abdownloadmanager.android.pages.newqueue.NewQueueSheet
-import com.abdownloadmanager.android.util.ABDMAppManager
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.EmooDMAppManager
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.android.util.activity.HandleActivityEffects
 import com.abdownloadmanager.android.util.activity.getSerializedExtra
 import com.abdownloadmanager.android.util.activity.putSerializedExtra
@@ -23,10 +23,10 @@ import ir.amirab.downloader.queue.QueueManager
 import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 
-class AddMultiDownloadActivity : ABDMActivity() {
+class AddMultiDownloadActivity : EmooDMActivity() {
     private val json: Json by inject()
     private val downloadSystem: DownloadSystem by inject()
-    private val appManager: ABDMAppManager by inject()
+    private val appManager: EmooDMAppManager by inject()
     private val downloaderInUiRegistry: DownloaderInUiRegistry by inject()
     private val lastSavedLocationsStorage: ILastSavedLocationsStorage by inject()
     private val selectQueueStorage: ISelectQueueStorage by inject()
@@ -70,7 +70,7 @@ class AddMultiDownloadActivity : ABDMActivity() {
             ).apply { addItems(config.newDownloads) }
         }
         val addDownloadComponent = myRetainedComponent.component
-        setABDMContent {
+        setEmooDMContent {
             myRetainedComponent.HandleActivityEffects()
             AddMultiItemPage(addDownloadComponent)
             CategorySheet(

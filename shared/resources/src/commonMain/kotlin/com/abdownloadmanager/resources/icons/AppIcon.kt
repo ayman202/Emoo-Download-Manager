@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.AppIcon: ImageVector
+val EmooDMIcons.AppIcon: ImageVector
     get() {
         if (_AppIcon != null) {
             return _AppIcon!!

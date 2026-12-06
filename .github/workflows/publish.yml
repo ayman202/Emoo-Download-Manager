@@ -50,10 +50,10 @@ jobs:
       - name: Use Android Secrets
         if: matrix.os == 'ubuntu-latest'
         run: |
-          echo "ABDM_KEYSTORE_FILE=${{ secrets.ABDM_KEYSTORE_FILE }}" >> $GITHUB_ENV
-          echo "ABDM_KEYSTORE_FILE_PASSWORD=${{ secrets.ABDM_KEYSTORE_FILE_PASSWORD }}" >> $GITHUB_ENV
-          echo "ABDM_KEYSTORE_KEY_ALIAS=${{ secrets.ABDM_KEYSTORE_KEY_ALIAS }}" >> $GITHUB_ENV
-          echo "ABDM_KEYSTORE_KEY_PASSWORD=${{ secrets.ABDM_KEYSTORE_KEY_PASSWORD }}" >> $GITHUB_ENV
+          echo "EMOODM_KEYSTORE_FILE=${{ secrets.EMOODM_KEYSTORE_FILE }}" >> $GITHUB_ENV
+          echo "EMOODM_KEYSTORE_FILE_PASSWORD=${{ secrets.EMOODM_KEYSTORE_FILE_PASSWORD }}" >> $GITHUB_ENV
+          echo "EMOODM_KEYSTORE_KEY_ALIAS=${{ secrets.EMOODM_KEYSTORE_KEY_ALIAS }}" >> $GITHUB_ENV
+          echo "EMOODM_KEYSTORE_KEY_PASSWORD=${{ secrets.EMOODM_KEYSTORE_KEY_PASSWORD }}" >> $GITHUB_ENV
 
       # Steps specific to macOS (to create DMG for macOS)
       - name: Install create-dmg (for macOS)

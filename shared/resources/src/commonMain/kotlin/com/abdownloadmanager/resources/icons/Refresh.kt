@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Refresh: ImageVector
+val EmooDMIcons.Refresh: ImageVector
     get() {
         if (_Refresh != null) {
             return _Refresh!!

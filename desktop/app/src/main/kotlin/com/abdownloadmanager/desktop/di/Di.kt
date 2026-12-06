@@ -45,7 +45,7 @@ import ir.amirab.downloader.db.*
 import ir.amirab.downloader.monitor.DownloadMonitor
 import ir.amirab.downloader.utils.IDiskStat
 import com.abdownloadmanager.integration.Integration
-import com.abdownloadmanager.resources.ABDMLanguageResources
+import com.abdownloadmanager.resources.EmooDMLanguageResources
 import com.abdownloadmanager.shared.IApplicationBackgroundTracker
 import com.abdownloadmanager.shared.downloaderinui.DownloaderInUiRegistry
 import com.abdownloadmanager.shared.downloaderinui.hls.HLSDownloaderInUi
@@ -559,8 +559,8 @@ val appModule = module {
         LanguageManager(
             get(),
             LanguageSourceProvider(
-                ABDMLanguageResources.defaultLanguageResource,
-                ABDMLanguageResources.languages,
+                EmooDMLanguageResources.defaultLanguageResource,
+                EmooDMLanguageResources.languages,
             )
         )
     }

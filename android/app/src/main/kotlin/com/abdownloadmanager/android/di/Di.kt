@@ -6,9 +6,9 @@ import android.content.Context
 import com.abdownloadmanager.github.GithubApi
 import com.abdownloadmanager.UpdateDownloadLocationProvider
 import com.abdownloadmanager.UpdateManager
-import com.abdownloadmanager.android.ABDMApp
+import com.abdownloadmanager.android.EmooDMApp
 import com.abdownloadmanager.android.pages.home.HomePageStateToPersist
-import com.abdownloadmanager.android.pages.onboarding.permissions.ABDMPermissions
+import com.abdownloadmanager.android.pages.onboarding.permissions.EmooDMPermissions
 import com.abdownloadmanager.android.pages.onboarding.permissions.PermissionManager
 import com.abdownloadmanager.android.receiver.StartOnBootBroadcastReceiver
 import com.abdownloadmanager.android.repository.AppRepository
@@ -19,8 +19,8 @@ import com.abdownloadmanager.android.storage.AppSettingsStorage
 import com.abdownloadmanager.android.storage.BrowserBookmarksStorage
 import com.abdownloadmanager.android.storage.HomePageStorage
 import com.abdownloadmanager.android.storage.OnBoardingData
-import com.abdownloadmanager.android.util.ABDMAppManager
-import com.abdownloadmanager.android.util.ABDMServiceNotificationManager
+import com.abdownloadmanager.android.util.EmooDMAppManager
+import com.abdownloadmanager.android.util.EmooDMServiceNotificationManager
 import com.abdownloadmanager.android.util.AndroidDefinedPaths
 import com.abdownloadmanager.android.util.AndroidDownloadItemOpener
 import com.abdownloadmanager.android.util.AppInfo
@@ -36,7 +36,7 @@ import ir.amirab.downloader.connection.OkHttpHttpDownloaderClient
 import ir.amirab.downloader.db.*
 import ir.amirab.downloader.monitor.DownloadMonitor
 import ir.amirab.downloader.utils.IDiskStat
-import com.abdownloadmanager.resources.ABDMLanguageResources
+import com.abdownloadmanager.resources.EmooDMLanguageResources
 import com.abdownloadmanager.shared.IApplicationBackgroundTracker
 import com.abdownloadmanager.shared.downloaderinui.DownloaderInUiRegistry
 import com.abdownloadmanager.shared.downloaderinui.hls.HLSDownloaderInUi
@@ -371,7 +371,7 @@ val downloadSystemModule = module {
     }
     single {
         PermissionManager(
-            ABDMPermissions.importantPermissions,
+            EmooDMPermissions.importantPermissions,
             get(),
         )
     }
@@ -454,7 +454,7 @@ val startUpModule = module {
     }
 }
 
-fun getAppModule(context: ABDMApp) = module {
+fun getAppModule(context: EmooDMApp) = module {
     includes(downloaderModule)
     includes(downloadSystemModule)
     includes(coroutineModule)
@@ -496,8 +496,8 @@ fun getAppModule(context: ABDMApp) = module {
         LanguageManager(
             get(),
             LanguageSourceProvider(
-                ABDMLanguageResources.defaultLanguageResource,
-                ABDMLanguageResources.languages,
+                EmooDMLanguageResources.defaultLanguageResource,
+                EmooDMLanguageResources.languages,
             )
         )
     }
@@ -669,12 +669,12 @@ fun getAppModule(context: ABDMApp) = module {
         )
     }
     single { context }.apply {
-        bind<ABDMApp>()
+        bind<EmooDMApp>()
         bind<Application>()
         bind<Context>()
     }
     single {
-        ABDMAppManager(get(), get(), get(), get(), get(), get(), get(), get())
+        EmooDMAppManager(get(), get(), get(), get(), get(), get(), get(), get())
     }
     single {
         AndroidNetworkMonitor(get())
@@ -683,7 +683,7 @@ fun getAppModule(context: ABDMApp) = module {
         WifiOnlyDownloadGuard(get(), get(), get(), get())
     }
     single {
-        ABDMServiceNotificationManager(get(), get(), get(), get(), get(), get())
+        EmooDMServiceNotificationManager(get(), get(), get(), get(), get(), get())
     }
     single {
         AndroidDownloadItemOpener(get())
@@ -725,7 +725,7 @@ fun getAppModule(context: ABDMApp) = module {
 
 
 object Di : KoinComponent {
-    fun boot(applicationContext: ABDMApp) {
+    fun boot(applicationContext: EmooDMApp) {
         startKoin {
             modules(getAppModule(applicationContext))
         }

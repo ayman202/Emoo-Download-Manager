@@ -21,9 +21,9 @@ class WebViewRegistry(
     private val scope: CoroutineScope,
     private val browserComponent: BrowserComponent,
 ) : WebViewFactory {
-    val viewHolders = mutableMapOf<ABDMBrowserTabId, WebViewHolder>()
+    val viewHolders = mutableMapOf<EmooDMBrowserTabId, WebViewHolder>()
     fun onTabsUpdated(
-        webViewStates: ABDMTabs,
+        webViewStates: EmooDMTabs,
     ) {
         val webViewStateIds = webViewStates.tabs.map { it.tabId }.toSet()
         for (viewHolderKey in viewHolders.keys.toList()) {
@@ -34,15 +34,15 @@ class WebViewRegistry(
     }
 
     fun getWebViewHolder(
-        tab: ABDMBrowserTab
+        tab: EmooDMBrowserTab
     ): WebViewHolder {
         return viewHolders.getOrPut(tab.tabId, {
             WebViewHolder(
                 tab = tab,
                 navigator = WebViewNavigator(scope),
                 webView = null,
-                client = ABDMWebViewClient(browserComponent.downloadInterceptor, scope),
-                chromeClient = ABDMChromeClient(browserComponent, ::getWebViewHolder),
+                client = EmooDMWebViewClient(browserComponent.downloadInterceptor, scope),
+                chromeClient = EmooDMChromeClient(browserComponent, ::getWebViewHolder),
                 webViewFactory = this,
             )
         })
@@ -61,9 +61,9 @@ class WebViewRegistry(
 
     override fun createWebView(
         context: Context,
-        tab: ABDMBrowserTab,
-    ): ABDMWebView {
-        return ABDMWebView(context).apply {
+        tab: EmooDMBrowserTab,
+    ): EmooDMWebView {
+        return EmooDMWebView(context).apply {
             val webView = this
             webView.settings.javaScriptEnabled = true
             webView.settings.domStorageEnabled = true
@@ -109,15 +109,15 @@ class WebViewRegistry(
 }
 
 data class WebViewHolder(
-    val tab: ABDMBrowserTab,
-    var webView: ABDMWebView? = null,
+    val tab: EmooDMBrowserTab,
+    var webView: EmooDMWebView? = null,
     val navigator: WebViewNavigator,
-    val client: ABDMWebViewClient,
-    val chromeClient: ABDMChromeClient,
+    val client: EmooDMWebViewClient,
+    val chromeClient: EmooDMChromeClient,
     private val webViewFactory: WebViewFactory,
 ) {
 
-    fun activate(context: Context): ABDMWebView {
+    fun activate(context: Context): EmooDMWebView {
         return if (webView != null) {
             (webView!!).also {
                 it.onResume()
@@ -143,11 +143,11 @@ data class WebViewHolder(
 interface WebViewFactory {
     fun createWebView(
         context: Context,
-        tab: ABDMBrowserTab,
-    ): ABDMWebView
+        tab: EmooDMBrowserTab,
+    ): EmooDMWebView
 }
 
-class ABDMWebViewClient(
+class EmooDMWebViewClient(
     private val requestInterceptor: DownloadInterceptor,
     private val scope: CoroutineScope,
 ) : AccompanistWebViewClient() {
@@ -155,7 +155,7 @@ class ABDMWebViewClient(
         if (request != null) {
             scope.launch(Dispatchers.Main) {
                 requestInterceptor.interceptRequest(
-                    ABDMWebRequest(
+                    EmooDMWebRequest(
                         url = request.url.toString(),
                         headers = request.requestHeaders,
                         page = view?.originalUrl ?: view?.url
@@ -213,9 +213,9 @@ class ABDMWebViewClient(
     }
 }
 
-class ABDMChromeClient(
+class EmooDMChromeClient(
     private val browserComponent: BrowserComponent,
-    private val createWebViewHolder: (tab: ABDMBrowserTab) -> WebViewHolder,
+    private val createWebViewHolder: (tab: EmooDMBrowserTab) -> WebViewHolder,
 ) : AccompanistWebChromeClient() {
     override fun onCreateWindow(
         view: WebView?,
@@ -229,7 +229,7 @@ class ABDMChromeClient(
             id = UUID.randomUUID().toString(),
             switch = true,
             url = null,
-            openedBy = (view as? ABDMWebView)?.tabId
+            openedBy = (view as? EmooDMWebView)?.tabId
         )
         val newWebView = createWebViewHolder(newTab).activate(view.context)
         newWebView.openedBy = view.originalUrl ?: view.url
@@ -239,7 +239,7 @@ class ABDMChromeClient(
     }
 }
 
-class ABDMWebView(
+class EmooDMWebView(
     context: Context,
 ) : WebView(context) {
     var openedBy: String? = null

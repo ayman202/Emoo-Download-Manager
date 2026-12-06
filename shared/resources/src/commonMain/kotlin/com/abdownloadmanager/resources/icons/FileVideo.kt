@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.FileVideo: ImageVector
+val EmooDMIcons.FileVideo: ImageVector
     get() {
         if (_FileVideo != null) {
             return _FileVideo!!

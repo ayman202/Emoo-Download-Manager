@@ -3,13 +3,13 @@ package com.abdownloadmanager.android.pages.crashreport
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 
-class CrashReportActivity : ABDMActivity() {
+class CrashReportActivity : EmooDMActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val throwableData = getExceptionData(intent)
-        setABDMContent {
+        setEmooDMContent {
             ErrorWindow(throwableData) {
                 finish()
             }

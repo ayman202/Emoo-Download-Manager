@@ -4,14 +4,12 @@ import android.Manifest
 import android.content.Context
 import android.os.Build
 import android.os.Environment
-import android.os.PowerManager
 import androidx.annotation.RequiresApi
 import com.abdownloadmanager.resources.Res
-import com.abdownloadmanager.shared.util.EmptyStringSource
 import com.abdownloadmanager.shared.util.ui.icon.MyIcons
 import ir.amirab.util.compose.asStringSource
 
-object ABDMPermissions {
+object EmooDMPermissions {
     private fun getReadRightStorage(): AppPermission {
 
         return AppPermission(

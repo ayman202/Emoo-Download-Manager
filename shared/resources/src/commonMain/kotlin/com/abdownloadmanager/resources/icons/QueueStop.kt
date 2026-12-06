@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.QueueStop: ImageVector
+val EmooDMIcons.QueueStop: ImageVector
     get() {
         if (_QueueStop != null) {
             return _QueueStop!!

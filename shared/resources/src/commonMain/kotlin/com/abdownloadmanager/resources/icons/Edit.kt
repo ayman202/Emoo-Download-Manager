@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Edit: ImageVector
+val EmooDMIcons.Edit: ImageVector
     get() {
         if (_Edit != null) {
             return _Edit!!

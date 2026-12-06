@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.FileDocument: ImageVector
+val EmooDMIcons.FileDocument: ImageVector
     get() {
         if (_FileDocument != null) {
             return _FileDocument!!

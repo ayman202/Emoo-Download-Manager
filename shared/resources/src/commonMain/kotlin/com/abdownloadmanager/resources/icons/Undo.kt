@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Undo: ImageVector
+val EmooDMIcons.Undo: ImageVector
     get() {
         if (_Undo != null) {
             return _Undo!!

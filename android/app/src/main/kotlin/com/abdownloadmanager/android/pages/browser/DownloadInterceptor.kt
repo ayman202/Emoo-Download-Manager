@@ -10,31 +10,31 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-typealias ABDMWebRequestId = String
+typealias EmooDMWebRequestId = String
 
-data class ABDMWebRequest(
+data class EmooDMWebRequest(
     val url: String,
     val headers: Map<String, String>,
     val page: String?,
 ) {
-    val id: ABDMWebRequestId = url
+    val id: EmooDMWebRequestId = url
 }
 
 interface RequestInterceptor {
-    fun interceptRequest(request: ABDMWebRequest)
+    fun interceptRequest(request: EmooDMWebRequest)
 }
 
 class DownloadInterceptor(
     private val scope: CoroutineScope,
     private val onNewDownload: (newDownloads: List<AddDownloadCredentialsInUiProps>) -> Unit,
 ) : RequestInterceptor {
-    private val requests = mutableMapOf<String, ABDMWebRequest>()
+    private val requests = mutableMapOf<String, EmooDMWebRequest>()
 
     fun onDownloadStart(
         url: String?,
         userAgent: String?,
         page: String?,
-        tab: ABDMBrowserTab,
+        tab: EmooDMBrowserTab,
     ) {
         if (url == null) {
             return
@@ -63,12 +63,12 @@ class DownloadInterceptor(
     }
 
     override fun interceptRequest(
-        request: ABDMWebRequest,
+        request: EmooDMWebRequest,
     ) {
         addToHeaders(request)
     }
 
-    private fun addToHeaders(request: ABDMWebRequest) {
+    private fun addToHeaders(request: EmooDMWebRequest) {
         requests[request.id] = request
         scope.launch {
             delay(REMOVE_REQUESTS_DELAY.milliseconds)
@@ -81,10 +81,10 @@ class DownloadInterceptor(
         userAgent: String?,
         page: String?,
         webViewState: WebViewState,
-    ): ABDMWebRequest {
+    ): EmooDMWebRequest {
         var request = requests[url]
         if (request == null) {
-            request = ABDMWebRequest(
+            request = EmooDMWebRequest(
                 url = url,
                 headers = emptyMap(),
                 page = getPageUrl(webViewState) ?: page,
@@ -95,7 +95,7 @@ class DownloadInterceptor(
             .withCookieManagerCookies()
     }
 
-    private fun ABDMWebRequest.withUserAgent(userAgent: String?): ABDMWebRequest {
+    private fun EmooDMWebRequest.withUserAgent(userAgent: String?): EmooDMWebRequest {
         val request = this
         if (userAgent == null) {
             return request
@@ -111,7 +111,7 @@ class DownloadInterceptor(
         )
     }
 
-    private fun ABDMWebRequest.withCookieManagerCookies(): ABDMWebRequest {
+    private fun EmooDMWebRequest.withCookieManagerCookies(): EmooDMWebRequest {
         val request = this
         val cookieFromCookieManager =
             CookieManager.getInstance().getCookie(url)?.takeIf { it.isNotBlank() } ?: return request

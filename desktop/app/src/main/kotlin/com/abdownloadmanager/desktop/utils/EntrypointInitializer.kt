@@ -2,7 +2,7 @@ package com.abdownloadmanager.desktop.utils
 
 import com.abdownloadmanager.desktop.AppArguments
 import com.abdownloadmanager.desktop.NativeExtractor
-import com.abdownloadmanager.shared.util.schemakt.initializeForABDM
+import com.abdownloadmanager.shared.util.schemakt.initializeForEmooDM
 import io.github.amir1376.schemakt.Schema
 import io.github.vinceglb.filekit.FileKit
 import ir.amirab.util.guardedEntry
@@ -52,7 +52,7 @@ object EntrypointInitializer {
                         AppInfo.isInDebugMode()
                     },
             )
-            Schema.initializeForABDM()
+            Schema.initializeForEmooDM()
         }
     }
 }

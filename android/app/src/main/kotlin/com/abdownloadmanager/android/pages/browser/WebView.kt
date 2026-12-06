@@ -7,7 +7,7 @@ import com.abdownloadmanager.android.ui.widget.WebView
 
 
 @Composable
-fun ABDMWebView(
+fun EmooDMWebView(
     modifier: Modifier = Modifier,
     webViewHolder: WebViewHolder,
 ) {

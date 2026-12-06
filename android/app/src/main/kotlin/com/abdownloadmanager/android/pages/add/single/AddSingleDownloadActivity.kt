@@ -9,9 +9,9 @@ import com.abdownloadmanager.android.pages.browser.BrowserActivity
 import com.abdownloadmanager.android.pages.category.CategorySheet
 import com.abdownloadmanager.android.pages.newqueue.NewQueueSheet
 import com.abdownloadmanager.android.pages.singledownload.SingleDownloadPageActivity
-import com.abdownloadmanager.android.util.ABDMAppManager
+import com.abdownloadmanager.android.util.EmooDMAppManager
 import com.abdownloadmanager.android.util.AndroidDownloadItemOpener
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.android.util.activity.HandleActivityEffects
 import com.abdownloadmanager.android.util.activity.RetainedComponentContainer
 import com.abdownloadmanager.android.util.activity.getSerializedExtra
@@ -38,10 +38,10 @@ import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 import kotlin.time.Duration.Companion.milliseconds
 
-class AddSingleDownloadActivity : ABDMActivity() {
+class AddSingleDownloadActivity : EmooDMActivity() {
     private val json: Json by inject()
     private val downloadSystem: DownloadSystem by inject()
-    private val appManager: ABDMAppManager by inject()
+    private val appManager: EmooDMAppManager by inject()
     private val downloadItemOpener: AndroidDownloadItemOpener by inject()
     private val downloaderInUiRegistry: DownloaderInUiRegistry by inject()
     private val lastSavedLocationsStorage: ILastSavedLocationsStorage by inject()
@@ -133,7 +133,7 @@ class AddSingleDownloadActivity : ABDMActivity() {
             )
         }
         val addDownloadComponent = myRetainedComponent.component
-        setABDMContent {
+        setEmooDMContent {
             myRetainedComponent.HandleActivityEffects()
             HandleEffects(addDownloadComponent) {
                 if (it is AndroidAddSingleDownloadComponent.Effects.OpenInBrowser) {

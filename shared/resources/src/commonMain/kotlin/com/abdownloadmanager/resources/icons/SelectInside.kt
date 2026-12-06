@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.SelectInside: ImageVector
+val EmooDMIcons.SelectInside: ImageVector
     get() {
         if (_SelectInside != null) {
             return _SelectInside!!

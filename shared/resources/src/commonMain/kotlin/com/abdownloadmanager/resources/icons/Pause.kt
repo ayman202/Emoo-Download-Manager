@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Pause: ImageVector
+val EmooDMIcons.Pause: ImageVector
     get() {
         if (_Pause != null) {
             return _Pause!!

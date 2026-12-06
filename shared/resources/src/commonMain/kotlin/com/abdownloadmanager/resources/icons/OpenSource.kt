@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.OpenSource: ImageVector
+val EmooDMIcons.OpenSource: ImageVector
     get() {
         if (_OpenSource != null) {
             return _OpenSource!!

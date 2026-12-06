@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.WindowClose: ImageVector
+val EmooDMIcons.WindowClose: ImageVector
     get() {
         if (_WindowClose != null) {
             return _WindowClose!!

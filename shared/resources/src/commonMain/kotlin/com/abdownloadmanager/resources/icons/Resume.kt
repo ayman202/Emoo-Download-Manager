@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Resume: ImageVector
+val EmooDMIcons.Resume: ImageVector
     get() {
         if (_Resume != null) {
             return _Resume!!

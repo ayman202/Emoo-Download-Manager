@@ -33,7 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.abdownloadmanager.android.pages.onboarding.permissions.ABDMPermissions
+import com.abdownloadmanager.android.pages.onboarding.permissions.EmooDMPermissions
 import com.abdownloadmanager.android.pages.onboarding.permissions.rememberAppPermissionState
 import com.abdownloadmanager.android.ui.SheetHeader
 import com.abdownloadmanager.android.ui.SheetTitleWithDescription
@@ -111,7 +111,7 @@ fun DirectoryPicker(
             updateDirectories++
         }
 
-        val storagePermissionState = rememberAppPermissionState(ABDMPermissions.StoragePermission)
+        val storagePermissionState = rememberAppPermissionState(EmooDMPermissions.StoragePermission)
         val directoryList = remember(
             currentDirectory,
             updateDirectories,

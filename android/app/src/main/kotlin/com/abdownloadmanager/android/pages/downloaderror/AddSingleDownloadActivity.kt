@@ -4,9 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.runtime.LaunchedEffect
-import com.abdownloadmanager.android.util.ABDMAppManager
+import com.abdownloadmanager.android.util.EmooDMAppManager
 import com.abdownloadmanager.android.util.AndroidDownloadItemOpener
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.android.util.activity.HandleActivityEffects
 import com.abdownloadmanager.android.util.activity.getSerializedExtra
 import com.abdownloadmanager.android.util.activity.putSerializedExtra
@@ -23,10 +23,10 @@ import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 import kotlin.time.Duration.Companion.milliseconds
 
-class DownloadErrorActivity : ABDMActivity() {
+class DownloadErrorActivity : EmooDMActivity() {
     private val json: Json by inject()
     private val downloadSystem: DownloadSystem by inject()
-    private val appManager: ABDMAppManager by inject()
+    private val appManager: EmooDMAppManager by inject()
     private val downloadItemOpener: AndroidDownloadItemOpener by inject()
     private val downloadErrorDialogManager: DownloadErrorDialogManager by inject()
     private val downloaderInUiRegistry: DownloaderInUiRegistry by inject()
@@ -57,7 +57,7 @@ class DownloadErrorActivity : ABDMActivity() {
             )
         }
         val downloadErrorComponent = myRetainedComponent.component
-        setABDMContent {
+        setEmooDMContent {
             myRetainedComponent.HandleActivityEffects()
             val dialogState = rememberResponsiveDialogState(false)
             dialogState.OnFullyDismissed {

@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Hearth: ImageVector
+val EmooDMIcons.Hearth: ImageVector
     get() {
         if (_Hearth != null) {
             return _Hearth!!

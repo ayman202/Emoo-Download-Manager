@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Sort321: ImageVector
+val EmooDMIcons.Sort321: ImageVector
     get() {
         if (_Sort321 != null) {
             return _Sort321!!

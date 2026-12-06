@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Queue: ImageVector
+val EmooDMIcons.Queue: ImageVector
     get() {
         if (_Queue != null) {
             return _Queue!!

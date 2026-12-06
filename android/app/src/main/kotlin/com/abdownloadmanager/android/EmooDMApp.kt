@@ -3,21 +3,21 @@ package com.abdownloadmanager.android
 import android.app.Application
 import co.touchlab.kermit.Severity
 import com.abdownloadmanager.android.di.Di
-import com.abdownloadmanager.android.util.ABDMAppManager
+import com.abdownloadmanager.android.util.EmooDMAppManager
 import com.abdownloadmanager.android.util.AndroidGlobalExceptionHandler
 import com.abdownloadmanager.android.util.AppInfo
 import com.abdownloadmanager.shared.ApplicationBackgroundTracker
 import com.abdownloadmanager.shared.repository.BaseAppRepository
 import com.abdownloadmanager.shared.util.appinfo.PreviousVersion
-import com.abdownloadmanager.shared.util.schemakt.initializeForABDM
+import com.abdownloadmanager.shared.util.schemakt.initializeForEmooDM
 import io.github.amir1376.schemakt.Schema
 import ir.amirab.util.logger.AppLogger
 import kotlinx.coroutines.CoroutineScope
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class ABDMApp : Application(), KoinComponent {
-    val appManager: ABDMAppManager by inject()
+class EmooDMApp : Application(), KoinComponent {
+    val appManager: EmooDMAppManager by inject()
     val appRepository: BaseAppRepository by inject()
     val previousVersion: PreviousVersion by inject()
     val scope: CoroutineScope by inject()
@@ -30,7 +30,7 @@ class ABDMApp : Application(), KoinComponent {
             minSeverity = Severity.Verbose,
         )
         Di.boot(this)
-        Schema.initializeForABDM()
+        Schema.initializeForEmooDM()
         ApplicationBackgroundTracker.boot(this)
         appRepository.boot()
         previousVersion.boot()

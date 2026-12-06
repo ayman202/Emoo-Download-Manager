@@ -1,3 +1,3 @@
 package com.abdownloadmanager.resources.icons
 
-object ABDMIcons
+object EmooDMIcons

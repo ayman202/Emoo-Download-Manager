@@ -4,7 +4,7 @@ import ir.amirab.resources.contracts.MyLanguageResource
 import okio.FileSystem
 import okio.Path.Companion.toPath
 
-object ABDMLanguageResources {
+object EmooDMLanguageResources {
     private const val LOCALES_DIRECTORY = "com/abdownloadmanager/resources/locales/"
     val defaultLanguageResource = run {
         val defaultName = "en_US"
@@ -42,7 +42,7 @@ internal object ResourceUtil {
 
 
 
-object ABDMResources {
+object EmooDMResources {
     fun getTranslatorsContent(): String {
         return ResourceUtil
             .readResourceAsString("com/abdownloadmanager/resources/credits/translators.json")

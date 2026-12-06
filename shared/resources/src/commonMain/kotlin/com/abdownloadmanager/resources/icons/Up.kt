@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Up: ImageVector
+val EmooDMIcons.Up: ImageVector
     get() {
         if (_Up != null) {
             return _Up!!

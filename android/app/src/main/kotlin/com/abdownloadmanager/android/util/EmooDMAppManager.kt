@@ -44,14 +44,14 @@ import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.seconds
 import org.koin.core.component.inject
 
-class ABDMAppManager(
+class EmooDMAppManager(
     private val context: Context,
     private val scope: CoroutineScope,
     val downloadSystem: DownloadSystem,
     val keepAwakeManager: KeepAwakeManager,
     val permissionManager: PermissionManager,
     val notificationManager: NotificationManager,
-    val serviceNotificationManager: ABDMServiceNotificationManager,
+    val serviceNotificationManager: EmooDMServiceNotificationManager,
     private val appSettingsStorage: AppSettingsStorage,
 ) : KoinComponent, NotificationSender {
     private var booted = guardedEntry()

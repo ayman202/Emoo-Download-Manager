@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.BrowserMicrosoftEdge: ImageVector
+val EmooDMIcons.BrowserMicrosoftEdge: ImageVector
     get() {
         if (_BrowserMicrosoftEdge != null) {
             return _BrowserMicrosoftEdge!!

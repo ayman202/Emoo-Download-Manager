@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.BrowserGoogleChrome: ImageVector
+val EmooDMIcons.BrowserGoogleChrome: ImageVector
     get() {
         if (_BrowserGoogleChrome != null) {
             return _BrowserGoogleChrome!!

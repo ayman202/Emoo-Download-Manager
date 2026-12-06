@@ -210,8 +210,8 @@ installerPlugin {
             "source_code_url" to "https://github.com/ayman202/Emoo-Download-Manager",
             "project_website" to "https://github.com/ayman202/Emoo-Download-Manager",
             "copyright" to "© 2026-present Emoo Download Manager App",
-            "header_image_file" to project.file("resources/installer/abdm-header-image.bmp"),
-            "sidebar_image_file" to project.file("resources/installer/abdm-sidebar-image.bmp")
+            "header_image_file" to project.file("resources/installer/emoodm-header-image.bmp"),
+            "sidebar_image_file" to project.file("resources/installer/emoodm-sidebar-image.bmp")
         )
     }
     macos {

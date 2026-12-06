@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Permission: ImageVector
+val EmooDMIcons.Permission: ImageVector
     get() {
         if (_Permission != null) {
             return _Permission!!

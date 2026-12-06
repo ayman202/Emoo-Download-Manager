@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Copy: ImageVector
+val EmooDMIcons.Copy: ImageVector
     get() {
         if (_Copy != null) {
             return _Copy!!

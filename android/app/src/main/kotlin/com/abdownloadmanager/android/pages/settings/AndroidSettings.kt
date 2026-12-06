@@ -1,6 +1,6 @@
 package com.abdownloadmanager.android.pages.settings
 
-import com.abdownloadmanager.android.pages.onboarding.permissions.ABDMPermissions
+import com.abdownloadmanager.android.pages.onboarding.permissions.EmooDMPermissions
 import com.abdownloadmanager.android.storage.AppSettingsStorage
 import com.abdownloadmanager.android.ui.configurable.android.item.PermissionConfigurable
 import com.abdownloadmanager.android.util.pagemanager.PermissionsPageManager
@@ -27,7 +27,7 @@ object AndroidSettings {
     }
 
     fun ignoreBatteryOptimizations(): PermissionConfigurable {
-        val permission = ABDMPermissions.BatteryOptimizationPermission
+        val permission = EmooDMPermissions.BatteryOptimizationPermission
         return PermissionConfigurable(
             title = permission.title,
             description = permission.description,
@@ -35,7 +35,7 @@ object AndroidSettings {
         )
     }
     fun cameraPermission(): PermissionConfigurable {
-        val permission = ABDMPermissions.cameraPermission
+        val permission = EmooDMPermissions.cameraPermission
         return PermissionConfigurable(
             title = permission.title,
             description = permission.description,

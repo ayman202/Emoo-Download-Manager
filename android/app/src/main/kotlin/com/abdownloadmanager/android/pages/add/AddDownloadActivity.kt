@@ -8,7 +8,7 @@ import com.abdownloadmanager.android.pages.add.multiple.AddMultiDownloadActivity
 import com.abdownloadmanager.android.pages.add.single.AddSingleDownloadActivity
 import com.abdownloadmanager.android.pages.onboarding.permissions.PermissionManager
 import com.abdownloadmanager.android.ui.MainActivity
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.shared.pages.adddownload.AddDownloadConfig
 import com.abdownloadmanager.shared.pages.adddownload.AddDownloadCredentialsInUiProps
 import com.abdownloadmanager.shared.pages.adddownload.ImportOptions
@@ -18,7 +18,7 @@ import ir.amirab.downloader.downloaditem.http.HttpDownloadCredentials
 import kotlinx.serialization.json.Json
 import org.koin.core.component.inject
 
-class AddDownloadActivity : ABDMActivity() {
+class AddDownloadActivity : EmooDMActivity() {
     val json: Json by inject()
     val permissionManager: PermissionManager by inject()
     private fun createDownloaderInUiProps(

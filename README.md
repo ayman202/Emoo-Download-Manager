@@ -75,7 +75,7 @@ Requirements: **JDK 25** (JetBrains Runtime recommended) and, for Android, the A
 
 ### Releasing
 
-Push a tag like `v1.0.0`. The `publish` workflow builds all platforms and creates a **draft** release for you to review and publish. Android signing needs these repository secrets: `ABDM_KEYSTORE_FILE`, `ABDM_KEYSTORE_FILE_PASSWORD`, `ABDM_KEYSTORE_KEY_ALIAS`, `ABDM_KEYSTORE_KEY_PASSWORD`.
+Push a tag like `v1.0.0`. The `publish` workflow builds all platforms and creates a **draft** release for you to review and publish. Android signing needs these repository secrets: `EMOODM_KEYSTORE_FILE`, `EMOODM_KEYSTORE_FILE_PASSWORD`, `EMOODM_KEYSTORE_KEY_ALIAS`, `EMOODM_KEYSTORE_KEY_PASSWORD`.
 
 ## Third-party tools
 

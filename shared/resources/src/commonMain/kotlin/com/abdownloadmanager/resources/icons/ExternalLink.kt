@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.ExternalLink: ImageVector
+val EmooDMIcons.ExternalLink: ImageVector
     get() {
         if (_ExternalLink != null) {
             return _ExternalLink!!

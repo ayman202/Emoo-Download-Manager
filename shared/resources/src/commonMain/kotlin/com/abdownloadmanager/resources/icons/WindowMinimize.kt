@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.WindowMinimize: ImageVector
+val EmooDMIcons.WindowMinimize: ImageVector
     get() {
         if (_WindowMinimize != null) {
             return _WindowMinimize!!

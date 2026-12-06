@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-val ABDMIcons.Search: ImageVector
+val EmooDMIcons.Search: ImageVector
     get() {
         if (_Search != null) {
             return _Search!!

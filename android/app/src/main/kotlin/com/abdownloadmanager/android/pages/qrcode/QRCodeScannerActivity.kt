@@ -68,11 +68,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.abdownloadmanager.android.pages.onboarding.permissions.ABDMPermissions
+import com.abdownloadmanager.android.pages.onboarding.permissions.EmooDMPermissions
 import com.abdownloadmanager.android.pages.onboarding.permissions.rememberAppPermissionState
 import com.abdownloadmanager.android.ui.SheetHeader
 import com.abdownloadmanager.android.ui.SheetTitle
-import com.abdownloadmanager.android.util.activity.ABDMActivity
+import com.abdownloadmanager.android.util.activity.EmooDMActivity
 import com.abdownloadmanager.resources.Res
 import com.abdownloadmanager.shared.ui.theme.ABDownloaderTheme
 import com.abdownloadmanager.shared.ui.theme.DefaultThemes
@@ -96,7 +96,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-class ScannerActivity : ABDMActivity() {
+class ScannerActivity : EmooDMActivity() {
 
     companion object {
         private const val SCANNED_DATA = "scanned-data"
@@ -123,7 +123,7 @@ class ScannerActivity : ABDMActivity() {
         val component = retainedComponent {
             ScannerComponent(it)
         }
-        setABDMContent {
+        setEmooDMContent {
             ScannerSheet(
                 component = component,
                 onClose = {
@@ -173,7 +173,7 @@ private fun ScannerSheet(
         CompletableDeferred<Boolean>()
     }
     val permission = rememberAppPermissionState(
-        ABDMPermissions.cameraPermission,
+        EmooDMPermissions.cameraPermission,
         onNewResult = {
             shouldProceedWithCamera.complete(it)
         }

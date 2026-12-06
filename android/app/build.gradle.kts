@@ -90,16 +90,16 @@ androidComponents.onVariants { variant ->
         outputDIr.set(project.layout.buildDirectory.dir("generatedSignedApks"))
         platformToolsVersion.set("36.1.0")
         keystoreUri.set(provider {
-            getFromEnvOrProperties("ABDM_KEYSTORE_FILE")
+            getFromEnvOrProperties("EMOODM_KEYSTORE_FILE")
         })
         keystorePassword.set(provider {
-            getFromEnvOrProperties("ABDM_KEYSTORE_FILE_PASSWORD")
+            getFromEnvOrProperties("EMOODM_KEYSTORE_FILE_PASSWORD")
         })
         keyPassword.set(provider {
-            getFromEnvOrProperties("ABDM_KEYSTORE_KEY_PASSWORD")
+            getFromEnvOrProperties("EMOODM_KEYSTORE_KEY_PASSWORD")
         })
         keyAlias.set(provider {
-            getFromEnvOrProperties("ABDM_KEYSTORE_KEY_ALIAS")
+            getFromEnvOrProperties("EMOODM_KEYSTORE_KEY_ALIAS")
         })
     }
 }
