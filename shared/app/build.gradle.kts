@@ -17,7 +17,7 @@ kotlin {
     jvm("desktop")
     android {
         compileSdk = libs.versions.androidCompileSdk.get().toInt()
-        namespace = "com.abdownloadmanager.shared"
+        namespace = "com.emoodownloadmanager.emoo.shared"
         minSdk = 26
     }
     sourceSets {
@@ -82,7 +82,7 @@ dependencies {
 
 // generate a file with these constants
 buildConfig {
-    packageName = "com.abdownloadmanager.shared"
+    packageName = "com.emoodownloadmanager.emoo.shared"
     buildConfigField(
         "PACKAGE_NAME",
         provider {

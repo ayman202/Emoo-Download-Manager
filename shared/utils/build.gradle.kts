@@ -7,7 +7,7 @@ kotlin {
     jvm("desktop")
     android {
         compileSdk = libs.versions.androidCompileSdk.get().toInt()
-        namespace = "ir.amirab.util"
+        namespace = "com.emoodownloadmanager.emoo.util"
         minSdk = 26
     }
     sourceSets {
@@ -20,7 +20,7 @@ kotlin {
             api(libs.semver)
             api(libs.arrow.optics)
             api(libs.kermit)
-            api("ir.amirab.util:platform:1")
+            api("com.emoodownloadmanager.emoo.util:platform:1")
         }
         val desktopMain = getByName("desktopMain")
         desktopMain.dependencies {

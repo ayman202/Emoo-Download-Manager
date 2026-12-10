@@ -1,6 +1,6 @@
 import buildlogic.HashUtils
-import ir.amirab.util.platform.Platform
-import ir.amirab.util.platform.isMac
+import com.emoodownloadmanager.emoo.util.platform.Platform
+import com.emoodownloadmanager.emoo.util.platform.isMac
 
 plugins {
     id(MyPlugins.kotlin)

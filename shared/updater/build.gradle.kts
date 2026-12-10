@@ -6,7 +6,7 @@ plugins {
 kotlin {
     jvm("desktop")
     android {
-        namespace = "com.abdownloadmanager.updater"
+        namespace = "com.emoodownloadmanager.emoo.updater"
         compileSdk = libs.versions.androidCompileSdk.get().toInt()
         minSdk = 26
     }
@@ -17,7 +17,7 @@ kotlin {
             api(libs.kotlin.coroutines.core)
             implementation(project(":shared:utils"))
             implementation(libs.semver)
-            implementation("ir.amirab.util:platform:1")
+            implementation("com.emoodownloadmanager.emoo.util:platform:1")
         }
         val desktopMain = getByName("desktopMain")
         desktopMain.dependencies {

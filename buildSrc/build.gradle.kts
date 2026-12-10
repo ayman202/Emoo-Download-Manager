@@ -19,8 +19,8 @@ dependencies {
     implementation(libs.nucleus.plugin)
     implementation(libs.kotlinx.rpc.gradlePlugin)
     implementation(libs.semver)
-    implementation("ir.amirab.util:platform:1")
-    implementation("ir.amirab.plugin:git-version-plugin:1")
-    implementation("ir.amirab.plugin:installer-plugin:1")
-    implementation("ir.amirab.plugin:common-android:1")
+    implementation("com.emoodownloadmanager.emoo.util:platform:1")
+    implementation("com.emoodownloadmanager.emoo.plugin:git-version-plugin:1")
+    implementation("com.emoodownloadmanager.emoo.plugin:installer-plugin:1")
+    implementation("com.emoodownloadmanager.emoo.plugin:common-android:1")
 }

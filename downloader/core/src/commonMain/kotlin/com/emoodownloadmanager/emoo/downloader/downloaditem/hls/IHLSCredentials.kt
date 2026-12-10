@@ -1,0 +1,5 @@
+package com.emoodownloadmanager.emoo.downloader.downloaditem.hls
+
+import com.emoodownloadmanager.emoo.downloader.downloaditem.http.IHttpBasedDownloadCredentials
+
+interface IHLSCredentials : IHttpBasedDownloadCredentials

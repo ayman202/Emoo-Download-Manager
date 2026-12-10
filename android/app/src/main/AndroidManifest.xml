@@ -68,7 +68,7 @@
             </intent-filter>
         </activity>
         <activity-alias
-                android:name="com.abdownloadmanager.browser.BrowserIconInLauncher"
+                android:name="com.emoodownloadmanager.emoo.browser.BrowserIconInLauncher"
                 android:enabled="false"
                 android:exported="true"
                 android:targetActivity=".pages.browser.BrowserActivity">

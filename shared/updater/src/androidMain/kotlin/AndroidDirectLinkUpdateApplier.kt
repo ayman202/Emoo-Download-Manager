@@ -1,10 +1,10 @@
-import com.abdownloadmanager.InstallableArch
-import com.abdownloadmanager.updateapplier.BaseUpdateApplier
-import com.abdownloadmanager.updateapplier.UpdateDownloader
-import com.abdownloadmanager.updateapplier.UpdateInstaller
-import com.abdownloadmanager.updateapplier.UpdatePreparer
-import com.abdownloadmanager.updatechecker.UpdateInfo
-import com.abdownloadmanager.updatechecker.UpdateSource
+import com.emoodownloadmanager.emoo.InstallableArch
+import com.emoodownloadmanager.emoo.updateapplier.BaseUpdateApplier
+import com.emoodownloadmanager.emoo.updateapplier.UpdateDownloader
+import com.emoodownloadmanager.emoo.updateapplier.UpdateInstaller
+import com.emoodownloadmanager.emoo.updateapplier.UpdatePreparer
+import com.emoodownloadmanager.emoo.updatechecker.UpdateInfo
+import com.emoodownloadmanager.emoo.updatechecker.UpdateSource
 
 /**
  * this update applier works for direct downloads!

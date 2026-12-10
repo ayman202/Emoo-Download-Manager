@@ -1,0 +1,3 @@
+package com.emoodownloadmanager.emoo.downloader.downloaditem
+
+interface DownloadJobExtraConfig

@@ -8,7 +8,7 @@ kotlin {
     jvm("desktop")
     android {
         compileSdk = libs.versions.androidCompileSdk.get().toInt()
-        namespace = "ir.amirab.downloader.monitor"
+        namespace = "com.emoodownloadmanager.emoo.downloader.monitor"
         minSdk = 26
     }
     sourceSets {

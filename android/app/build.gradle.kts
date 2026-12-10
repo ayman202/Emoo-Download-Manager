@@ -7,9 +7,9 @@ import buildlogic.versioning.getApplicationPackageName
 import com.android.build.api.artifact.SingleArtifact
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import com.mikepenz.aboutlibraries.plugin.DuplicateRule
-import ir.amirab.installer.InstallerTargetFormat
-import ir.amirab.plugin.common_android.task.SignApkTask
-import ir.amirab.plugin.common_android.task.androidEnableFileTypesGeneratorForManifest
+import com.emoodownloadmanager.emoo.installer.InstallerTargetFormat
+import com.emoodownloadmanager.emoo.plugin.common_android.task.SignApkTask
+import com.emoodownloadmanager.emoo.plugin.common_android.task.androidEnableFileTypesGeneratorForManifest
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 import java.util.Properties
 
@@ -32,7 +32,7 @@ android {
         versionName = getAppVersionString()
     }
     compileSdk = compileSdkVersion
-    namespace = "com.abdownloadmanager.android"
+    namespace = "com.emoodownloadmanager.emoo.android"
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

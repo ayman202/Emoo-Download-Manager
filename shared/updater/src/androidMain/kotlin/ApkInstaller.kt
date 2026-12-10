@@ -1,5 +1,5 @@
-import com.abdownloadmanager.updateapplier.UpdateInstaller
-import ir.amirab.util.osfileutil.FileUtils
+import com.emoodownloadmanager.emoo.updateapplier.UpdateInstaller
+import com.emoodownloadmanager.emoo.util.osfileutil.FileUtils
 import java.io.File
 
 class ApkInstaller(

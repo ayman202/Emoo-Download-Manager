@@ -181,7 +181,7 @@ Exec="$BINARY_PATH"
 Icon=$ICON_PATH
 Terminal=false
 Type=Application
-StartupWMClass=com-abdownloadmanager-desktop-AppKt
+StartupWMClass=com-emoodownloadmanager-emoo-desktop-AppKt
 EOF
 }
 
