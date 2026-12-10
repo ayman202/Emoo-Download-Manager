@@ -33,6 +33,7 @@ gitVersion {
 version = (runCatching { gitVersion.getVersion() }.getOrNull() ?: fallBackVersion).toVersion()
 logger.lifecycle("version: $version")
 
+
 tasks.dependencyUpdates {
     revision = "release"
     outputFormatter = "html"
