@@ -12,7 +12,7 @@ import com.emoodownloadmanager.emoo.shared.storage.appsettings.BaseAppSettingsSt
 import com.emoodownloadmanager.emoo.shared.ui.ProvideCommonSettings
 import com.emoodownloadmanager.emoo.shared.ui.ProvideSizeUnits
 import com.emoodownloadmanager.emoo.shared.ui.configurable.ConfigurableRendererRegistry
-import com.emoodownloadmanager.emoo.shared.ui.theme.ABDownloaderTheme
+import com.emoodownloadmanager.emoo.shared.ui.theme.EmooDownloaderTheme
 import com.emoodownloadmanager.emoo.shared.ui.theme.ThemeManager
 import com.emoodownloadmanager.emoo.shared.ui.widget.NotificationManager
 import com.emoodownloadmanager.emoo.shared.ui.widget.ProvideLanguageManager
@@ -57,7 +57,7 @@ fun EmooDownloadManagerApplicationContent(
                 ProvideNotificationManager(notificationManager) {
                     val myColors by themeManager.currentThemeColor.collectAsState()
                     val uiScale by appSettingsStorage.uiScale.collectAsState()
-                    ABDownloaderTheme(
+                    EmooDownloaderTheme(
                         myColors = myColors,
                         fontFamily = null,
                         uiScale = uiScale,

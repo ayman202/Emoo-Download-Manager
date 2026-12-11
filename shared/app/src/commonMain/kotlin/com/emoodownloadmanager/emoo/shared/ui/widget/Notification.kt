@@ -286,7 +286,7 @@ class NotificationManager {
 /*
 fun main() {
     application {
-        ABDownloaderTheme("dark") {
+        EmooDownloaderTheme("dark") {
             ProvideNotificationManager {
                 CustomWindow(
                     rememberWindowState(

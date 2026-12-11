@@ -74,7 +74,7 @@ import com.emoodownloadmanager.emoo.android.ui.SheetHeader
 import com.emoodownloadmanager.emoo.android.ui.SheetTitle
 import com.emoodownloadmanager.emoo.android.util.activity.EmooDMActivity
 import com.emoodownloadmanager.emoo.resources.Res
-import com.emoodownloadmanager.emoo.shared.ui.theme.ABDownloaderTheme
+import com.emoodownloadmanager.emoo.shared.ui.theme.EmooDownloaderTheme
 import com.emoodownloadmanager.emoo.shared.ui.theme.DefaultThemes
 import com.emoodownloadmanager.emoo.shared.ui.widget.TransparentIconActionButton
 import com.emoodownloadmanager.emoo.shared.util.OnFullyDismissed
@@ -575,7 +575,7 @@ private fun ResponsiveDialogScope.CameraSheetUi(
     header: @Composable () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    ABDownloaderTheme(myColors = DefaultThemes.black) {
+    EmooDownloaderTheme(myColors = DefaultThemes.black) {
         Box(
             Modifier
                 .fillMaxWidth()

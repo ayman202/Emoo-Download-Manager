@@ -45,7 +45,7 @@ import com.emoodownloadmanager.emoo.desktop.utils.isInDebugMode
 import com.emoodownloadmanager.emoo.shared.ui.ProvideCommonSettings
 import com.emoodownloadmanager.emoo.shared.ui.ProvideSizeUnits
 import com.emoodownloadmanager.emoo.shared.ui.configurable.ConfigurableRendererRegistry
-import com.emoodownloadmanager.emoo.shared.ui.theme.ABDownloaderTheme
+import com.emoodownloadmanager.emoo.shared.ui.theme.EmooDownloaderTheme
 import com.emoodownloadmanager.emoo.shared.ui.theme.ThemeManager
 import com.emoodownloadmanager.emoo.shared.ui.widget.NotificationManager
 import com.emoodownloadmanager.emoo.shared.ui.widget.ProvideLanguageManager
@@ -175,7 +175,7 @@ private fun ProvideLocalProviders(
                 iconProvider = appComponent.iconFromUriResolver
             ) {
                 ProvideNotificationManager(notificationManager) {
-                    ABDownloaderTheme(
+                    EmooDownloaderTheme(
                         myColors = theme,
                         fontFamily = fontFamily,
                         uiScale = appComponent.uiScale.collectAsState().value

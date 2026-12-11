@@ -12,7 +12,7 @@ import com.emoodownloadmanager.emoo.shared.util.ui.theme.UiScaledContent
 
 
 @Composable
-fun ABDownloaderTheme(
+fun EmooDownloaderTheme(
     myColors: MyColors,
     fontFamily: FontFamily? = null,
     uiScale: Float = DEFAULT_UI_SCALE,

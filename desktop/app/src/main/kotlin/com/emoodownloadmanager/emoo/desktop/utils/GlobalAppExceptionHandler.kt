@@ -9,7 +9,7 @@ import androidx.compose.ui.window.WindowExceptionHandler
 import androidx.compose.ui.window.WindowExceptionHandlerFactory
 import androidx.compose.ui.window.application
 import com.emoodownloadmanager.emoo.desktop.ui.error.ErrorWindow
-import com.emoodownloadmanager.emoo.shared.ui.theme.ABDownloaderTheme
+import com.emoodownloadmanager.emoo.shared.ui.theme.EmooDownloaderTheme
 import com.emoodownloadmanager.emoo.shared.ui.theme.ThemeManager
 import com.emoodownloadmanager.emoo.util.logger.appLogger
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,7 +70,7 @@ private class GlobalExceptionHandlerImpl : GlobalAppExceptionHandler {
                         exitApplication()
                     }
                 }
-                ABDownloaderTheme(
+                EmooDownloaderTheme(
                     ThemeManager.DefaultTheme,
                 ) {
                     ErrorWindow(throwable, close)
