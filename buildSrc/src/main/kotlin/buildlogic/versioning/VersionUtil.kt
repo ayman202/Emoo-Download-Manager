@@ -33,7 +33,7 @@ fun Project.getAppDataDirName(): String {
 }
 
 fun Project.getApplicationPackageName(): String {
-    return "com.emoo.downloadmanager"
+    return "com.emoodownloadmanager.emoo"
 }
 
 fun Project.getAppVersionStringForPackaging(targetFormat: TargetFormat? = null): String {

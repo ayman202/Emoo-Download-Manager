@@ -171,7 +171,7 @@ delete_old_version() {
 
 # --- Generate a .desktop file for the app
 generate_desktop_file() {
-    cat <<EOF > "$HOME/.local/share/applications/com.emoo.downloadmanager.desktop"
+    cat <<EOF > "$HOME/.local/share/applications/com.emoodownloadmanager.emoo.desktop"
 [Desktop Entry]
 Name=Emoo Download Manager
 Comment=Manage and organize your download files better than before

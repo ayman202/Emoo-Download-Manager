@@ -85,7 +85,7 @@ delete_app() {
 
     logger "removing $APP_NAME desktop file ..."
     # --- Remove the .desktop file in ~/.local/share/applications
-    remove_if_exists "$HOME/.local/share/applications/com.emoo.downloadmanager.desktop"
+    remove_if_exists "$HOME/.local/share/applications/com.emoodownloadmanager.emoo.desktop"
 
     logger "removing $APP_NAME link ..."
     remove_if_exists "$HOME/.local/bin/$APP_NAME"
@@ -94,7 +94,7 @@ delete_app() {
     remove_if_exists "$HOME/.local/$APP_NAME"
 
     logger "removing $APP_NAME autostart at boot file ..."
-    remove_if_exists "$HOME/.config/autostart/com.emoo.downloadmanager.desktop"
+    remove_if_exists "$HOME/.config/autostart/com.emoodownloadmanager.emoo.desktop"
 
     if [ -e "$HOME/.emoodm" ]; then
         logger "removing $APP_NAME settings and download lists $HOME/.emoodm"
