@@ -153,12 +153,12 @@ fun MainContent(
         )
         val isUiVisible = rememberIsUiVisible()
         LaunchedEffect(isUiVisible) {
-            mainComponent.emoodmAppManager.setNotificationsHandledInUi(isUiVisible)
+            mainComponent.emooDMAppManager.setNotificationsHandledInUi(isUiVisible)
         }
         // is this really necessary?
         DisposableEffect(Unit) {
             onDispose {
-                mainComponent.emoodmAppManager.setNotificationsHandledInUi(false)
+                mainComponent.emooDMAppManager.setNotificationsHandledInUi(false)
             }
         }
         if (isUiVisible) {
