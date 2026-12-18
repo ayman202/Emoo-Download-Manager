@@ -2,6 +2,7 @@ package com.emoodownloadmanager.emoo.desktop.ytdlp
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /**
  * The part of the `yt-dlp -J` output that we care about.
@@ -20,6 +21,8 @@ data class YtDlpInfo(
     @SerialName("_type") val type: String? = null,
     @SerialName("is_live") val isLive: Boolean? = null,
     val formats: List<YtDlpFormat> = emptyList(),
+    /** Not part of the yt-dlp output: what the browser sent with the request. The download needs the same. */
+    @Transient val requestHeaders: VideoRequestHeaders = VideoRequestHeaders(),
 )
 
 @Serializable

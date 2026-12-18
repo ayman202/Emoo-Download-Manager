@@ -131,11 +131,12 @@ class VideoDownloadService(
         qualityKey: String?,
         folder: String?,
         cookies: List<BrowserCookie> = emptyList(),
+        requestHeaders: VideoRequestHeaders = VideoRequestHeaders(),
     ) {
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies)
+                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies, requestHeaders)
                 rejectLiveStream(info)
                 val options = YtDlpFormatSelector.buildOptions(info)
                 val option = qualityKey?.let { key -> options.firstOrNull { it.key == key } }
@@ -158,12 +159,13 @@ class VideoDownloadService(
         url: String,
         folder: String?,
         cookies: List<BrowserCookie>,
+        requestHeaders: VideoRequestHeaders = VideoRequestHeaders(),
         onReady: (info: YtDlpInfo, folder: String, cookies: List<BrowserCookie>) -> Unit,
     ) {
         _events.tryEmit(VideoEvent.Searching)
         scope.launch {
             try {
-                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies)
+                val (info, usableCookies) = fetchInfoPreferCookies(url, cookies, requestHeaders)
                 rejectLiveStream(info)
                 if (YtDlpFormatSelector.buildOptions(info).isEmpty()) {
                     throw YtDlpException("No downloadable video was found on this page")
@@ -273,6 +275,7 @@ class VideoDownloadService(
                     outputDir = tempDir,
                     baseName = "video",
                     cookiesFile = cookiesFile,
+                    requestHeaders = info.requestHeaders,
                     onProgress = { progress ->
                         _activeJobs.update { jobs ->
                             jobs.map { if (it.id == jobId) it.copy(percent = progress.percent) else it }
@@ -350,10 +353,11 @@ class VideoDownloadService(
     private suspend fun fetchInfoPreferCookies(
         url: String,
         cookies: List<BrowserCookie>,
+        requestHeaders: VideoRequestHeaders,
     ): Pair<YtDlpInfo, List<BrowserCookie>> {
-        if (cookies.isEmpty()) return fetchInfoWithCookies(url, cookies) to cookies
+        if (cookies.isEmpty()) return fetchInfoWithCookies(url, cookies, requestHeaders) to cookies
         try {
-            return fetchInfoWithCookies(url, cookies) to cookies
+            return fetchInfoWithCookies(url, cookies, requestHeaders) to cookies
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -365,7 +369,7 @@ class VideoDownloadService(
                         "(${e.message?.lineSequence()?.firstOrNull { it.isNotBlank() }?.take(300)}). Trying again without cookies."
             )
             try {
-                return fetchInfoWithCookies(url, emptyList()) to emptyList()
+                return fetchInfoWithCookies(url, emptyList(), requestHeaders) to emptyList()
             } catch (second: CancellationException) {
                 throw second
             } catch (second: Exception) {
@@ -376,8 +380,12 @@ class VideoDownloadService(
         }
     }
 
-    private suspend fun fetchInfoWithCookies(url: String, cookies: List<BrowserCookie>): YtDlpInfo =
-        withCookieFile(cookies) { cookiesFile -> ytDlpClient.fetchInfo(url, cookiesFile) }
+    private suspend fun fetchInfoWithCookies(
+        url: String,
+        cookies: List<BrowserCookie>,
+        requestHeaders: VideoRequestHeaders,
+    ): YtDlpInfo =
+        withCookieFile(cookies) { cookiesFile -> ytDlpClient.fetchInfo(url, cookiesFile, requestHeaders) }
 
     /**
      * Gives [block] a temporary cookie file for yt-dlp (or null when there are no cookies).
@@ -404,6 +412,13 @@ class VideoDownloadService(
         val headers = format.httpHeaders
             .filterKeys { !it.equals("Accept-Encoding", ignoreCase = true) }
             .toMutableMap()
+        // the page and the browser that the extension named: the stream may be tied to them
+        info.requestHeaders.referer?.takeIf { it.isNotBlank() }?.let { page ->
+            if (headers.keys.none { it.equals("Referer", ignoreCase = true) }) headers["Referer"] = page
+        }
+        info.requestHeaders.userAgent?.takeIf { it.isNotBlank() }?.let { browser ->
+            if (headers.keys.none { it.equals("User-Agent", ignoreCase = true) }) headers["User-Agent"] = browser
+        }
         // a website that needs a sign in also checks it for the video file itself
         if (headers.keys.none { it.equals("Cookie", ignoreCase = true) }) {
             CookieSupport.cookieHeaderFor(format.url.orEmpty(), cookies)?.let { headers["Cookie"] = it }

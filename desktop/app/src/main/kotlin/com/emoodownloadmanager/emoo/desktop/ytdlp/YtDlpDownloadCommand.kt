@@ -31,6 +31,7 @@ object YtDlpDownloadCommand {
         outputDir: File,
         baseName: String,
         cookiesFile: File? = null,
+        requestHeaders: VideoRequestHeaders = VideoRequestHeaders(),
     ): List<String> = buildList {
         add(ytDlp.absolutePath)
         add("--no-playlist")
@@ -65,6 +66,7 @@ object YtDlpDownloadCommand {
             add("--cookies")
             add(cookiesFile.absolutePath)
         }
+        addAll(requestHeaders.toYtDlpArguments())
         // everything after "--" is an address, never an option
         add("--")
         add(pageUrl)

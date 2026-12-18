@@ -27,6 +27,7 @@ class YtDlpDownloadRunner(
         outputDir: File,
         baseName: String,
         cookiesFile: File? = null,
+        requestHeaders: VideoRequestHeaders = VideoRequestHeaders(),
         onProgress: (YtDlpProgress) -> Unit,
     ): File {
         val ytDlp = toolManager.ensureYtDlp()
@@ -37,7 +38,7 @@ class YtDlpDownloadRunner(
         // mkv accepts any codec, so it is the second try when the first container does not fit the stream
         for (candidate in listOf(container, "mkv").distinct()) {
             try {
-                return runOnce(ytDlp, ffmpeg, pageUrl, formatIds, candidate, outputDir, baseName, cookiesFile, onProgress)
+                return runOnce(ytDlp, ffmpeg, pageUrl, formatIds, candidate, outputDir, baseName, cookiesFile, requestHeaders, onProgress)
             } catch (e: YtDlpException) {
                 failure = e
                 val text = listOfNotNull(e.message, e.details).joinToString("\n")
@@ -57,10 +58,11 @@ class YtDlpDownloadRunner(
         outputDir: File,
         baseName: String,
         cookiesFile: File?,
+        requestHeaders: VideoRequestHeaders,
         onProgress: (YtDlpProgress) -> Unit,
     ): File = withContext(Dispatchers.IO) {
         val command = YtDlpDownloadCommand.build(
-            ytDlp, ffmpeg, pageUrl, formatIds, container, outputDir, baseName, cookiesFile,
+            ytDlp, ffmpeg, pageUrl, formatIds, container, outputDir, baseName, cookiesFile, requestHeaders,
         )
         val process = ProcessBuilder(command).redirectErrorStream(true).start()
         process.outputStream.close()

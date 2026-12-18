@@ -3,6 +3,7 @@ package com.emoodownloadmanager.emoo.desktop.integration
 import com.emoodownloadmanager.emoo.desktop.AppComponent
 import com.emoodownloadmanager.emoo.desktop.repository.AppRepository
 import com.emoodownloadmanager.emoo.desktop.ytdlp.VideoDownloadService
+import com.emoodownloadmanager.emoo.desktop.ytdlp.VideoRequestHeaders
 import com.emoodownloadmanager.emoo.integration.IntegrationHandler
 import com.emoodownloadmanager.emoo.integration.model.*
 import com.emoodownloadmanager.emoo.shared.downloaderinui.BasicDownloadItem
@@ -56,15 +57,17 @@ class IntegrationHandlerImp : IntegrationHandler, KoinComponent {
 
     override suspend fun addVideo(request: VideoDownloadRequest) {
         val cookies = request.cookies.orEmpty()
+        val requestHeaders = VideoRequestHeaders(referer = request.referer, userAgent = request.userAgent)
         if (request.quality != null) {
             videoDownloadService.requestDownload(
                 url = request.url,
                 qualityKey = request.quality,
                 folder = request.folder,
                 cookies = cookies,
+                requestHeaders = requestHeaders,
             )
         } else {
-            videoDownloadService.requestWithChoice(request.url, request.folder, cookies) { info, folder, usableCookies ->
+            videoDownloadService.requestWithChoice(request.url, request.folder, cookies, requestHeaders) { info, folder, usableCookies ->
                 appComponent.openVideoQualityDialog(info, folder, usableCookies)
             }
         }
