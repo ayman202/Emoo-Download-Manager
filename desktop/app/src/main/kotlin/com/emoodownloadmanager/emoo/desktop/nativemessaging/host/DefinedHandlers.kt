@@ -3,6 +3,7 @@ package com.emoodownloadmanager.emoo.desktop.nativemessaging.host
 import com.emoodownloadmanager.emoo.desktop.utils.singleInstance.IPCServiceProviderAwakerSupport
 import com.emoodownloadmanager.emoo.desktop.utils.singleInstance.service.IDefaultAppIPCService
 import com.emoodownloadmanager.emoo.integration.model.AddDownloadsFromIntegration
+import com.emoodownloadmanager.emoo.integration.model.VideoDownloadRequest
 import kotlinx.serialization.json.Json
 
 class AddDownloadNativeRequestHandler(
@@ -17,6 +18,25 @@ class AddDownloadNativeRequestHandler(
         val integrationRequest = json.decodeFromString<AddDownloadsFromIntegration>(request.payload)
         appIPC.getService().useService {
             it.addDownloadByGui(integrationRequest)
+        }
+        return context(json) {
+            NativeMessagingMessage.Content.boolean(true)
+        }
+    }
+}
+
+class AddVideoNativeRequestHandler(
+    private val json: Json,
+    private val appIPC: IPCServiceProviderAwakerSupport<IDefaultAppIPCService>,
+) : NativeMessagingMessageHandler {
+    override fun accept(request: NativeMessagingMessage.Content): Boolean {
+        return request.action == "addVideo"
+    }
+
+    override suspend fun handle(request: NativeMessagingMessage.Content): NativeMessagingMessage.Content {
+        val videoRequest = json.decodeFromString<VideoDownloadRequest>(request.payload)
+        appIPC.getService().useService {
+            it.addVideo(videoRequest)
         }
         return context(json) {
             NativeMessagingMessage.Content.boolean(true)
@@ -44,7 +64,8 @@ object DefinedNativeMessagingHandlers {
     ): List<NativeMessagingMessageHandler> {
         return listOf(
             AddDownloadNativeRequestHandler(json, appIPC),
-            PingNativeRequestHandler(json)
+            AddVideoNativeRequestHandler(json, appIPC),
+            PingNativeRequestHandler(json),
         )
     }
 }

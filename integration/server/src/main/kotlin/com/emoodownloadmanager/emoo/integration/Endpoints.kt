@@ -3,6 +3,8 @@ package com.emoodownloadmanager.emoo.integration
 import com.emoodownloadmanager.emoo.integration.model.AddDownloadsFromIntegration
 import com.emoodownloadmanager.emoo.integration.model.ApiQueueModel
 import com.emoodownloadmanager.emoo.integration.model.NewDownloadTask
+import com.emoodownloadmanager.emoo.integration.model.VideoDownloadRequest
+import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
@@ -15,7 +17,6 @@ import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import com.emoodownloadmanager.emoo.integration.model.VideoDownloadRequest
 
 private data class AppPrincipal(val key: String)
 
@@ -50,34 +51,36 @@ internal fun Application.setupRouting(
     routing {
         authenticate(AuthOptional) {
             post("/add") {
-                val itemsToAdd = kotlin.runCatching {
+                val newImportRequest = kotlin.runCatching {
                     val message = call.receiveText()
                     AddDownloadsFromIntegration.createFromRequest(
                         json = json,
                         jsonData = message
                     )
+                }.getOrElse { error ->
+                    error.printStackTrace()
+                    call.respondText("Invalid request body", status = HttpStatusCode.BadRequest)
+                    return@post
                 }
-                itemsToAdd.onFailure { it.printStackTrace() }
-                itemsToAdd.getOrThrow().let { newImportRequest ->
-                    integrationHandler.addDownloadByGui(
-                        AddDownloadsFromIntegration(
-                            newImportRequest.items,
-                            newImportRequest.options,
-                        )
+                integrationHandler.addDownloadByGui(
+                    AddDownloadsFromIntegration(
+                        newImportRequest.items,
+                        newImportRequest.options,
                     )
-                }
+                )
                 call.respondText("OK")
             }
-
             post("/video") {
                 val request = kotlin.runCatching {
                     json.decodeFromString<VideoDownloadRequest>(call.receiveText())
+                }.getOrElse { error ->
+                    error.printStackTrace()
+                    call.respondText("Invalid request body", status = HttpStatusCode.BadRequest)
+                    return@post
                 }
-                request.onFailure { it.printStackTrace() }
-                integrationHandler.addVideo(request.getOrThrow())
+                integrationHandler.addVideo(request)
                 call.respondText("OK")
             }
-
             get("/queues") {
                 val queues = integrationHandler.listQueues()
                 val jsonResponse = json.encodeToString(ListSerializer(ApiQueueModel.serializer()), queues)
@@ -89,12 +92,15 @@ internal fun Application.setupRouting(
         }
         authenticate(AuthRequired) {
             post("/start-headless-download") {
-                val itemsToAdd = kotlin.runCatching {
+                val task = kotlin.runCatching {
                     val message = call.receiveText()
                     json.decodeFromString<NewDownloadTask>(message)
+                }.getOrElse { error ->
+                    error.printStackTrace()
+                    call.respondText("Invalid request body", status = HttpStatusCode.BadRequest)
+                    return@post
                 }
-                itemsToAdd.onFailure { it.printStackTrace() }
-                integrationHandler.addDownload(itemsToAdd.getOrThrow())
+                integrationHandler.addDownload(task)
                 call.respondText("OK")
             }
         }

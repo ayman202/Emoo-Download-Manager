@@ -31,6 +31,6 @@ class AndroidDownloadErrorPageManager(
     }
 
     override fun closeDownloadErrorDialog() {
-        TODO("Not yet implemented")
+        // On Android, DownloadErrorActivity is a separate Activity and closes itself.
     }
 }

@@ -54,37 +54,53 @@ class WindowsNativeMessagingManifestApplier(json: Json) : NativeMessagingManifes
     private val firefoxManifestFile get() = baseNativeMessagingDir / "firefox" / "${AppInfo.packageName}.json"
     private val chromeManifestFile get() = baseNativeMessagingDir / "chrome" / "${AppInfo.packageName}.json"
     private val firefoxRegistryPath get() = "HKCU\\SOFTWARE\\Mozilla\\NativeMessagingHosts\\${AppInfo.packageName}"
-    private val chromeRegistryPath get() = "HKCU\\SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\${AppInfo.packageName}"
+    private val chromiumRegistryPaths get() = listOf(
+        "HKCU\\SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\${AppInfo.packageName}",
+        "HKCU\\SOFTWARE\\Microsoft\\Edge\\NativeMessagingHosts\\${AppInfo.packageName}",
+        "HKCU\\SOFTWARE\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts\\${AppInfo.packageName}",
+        "HKCU\\SOFTWARE\\Vivaldi\\NativeMessagingHosts\\${AppInfo.packageName}",
+        "HKCU\\SOFTWARE\\Chromium\\NativeMessagingHosts\\${AppInfo.packageName}",
+    )
 
     override fun updateManifests(
         manifests: NativeMessagingManifests
     ) {
         writeManifestContent(firefoxManifestFile, serialize(manifests.firefoxNativeMessagingManifest))
-        WindowsRegistry.setValueInRegistry(
-            path = firefoxRegistryPath,
-            key = null,
-            value = firefoxManifestFile.toString()
-        )
-
+        runCatching {
+            WindowsRegistry.setValueInRegistry(
+                path = firefoxRegistryPath,
+                key = null,
+                value = firefoxManifestFile.toString()
+            )
+        }
         writeManifestContent(chromeManifestFile, serialize(manifests.chromeNativeMessagingManifest))
-        WindowsRegistry.setValueInRegistry(
-            path = chromeRegistryPath,
-            key = null,
-            value = chromeManifestFile.toString()
-        )
+        chromiumRegistryPaths.forEach { registryPath ->
+            runCatching {
+                WindowsRegistry.setValueInRegistry(
+                    path = registryPath,
+                    key = null,
+                    value = chromeManifestFile.toString()
+                )
+            }
+        }
     }
 
     override fun removeManifests() {
         firefoxManifestFile.deleteIfExists()
-        WindowsRegistry.removePathInRegistry(
-            path = firefoxRegistryPath,
-        )
+        runCatching {
+            WindowsRegistry.removePathInRegistry(
+                path = firefoxRegistryPath,
+            )
+        }
         chromeManifestFile.deleteIfExists()
-        WindowsRegistry.removePathInRegistry(
-            path = chromeRegistryPath,
-        )
+        chromiumRegistryPaths.forEach { registryPath ->
+            runCatching {
+                WindowsRegistry.removePathInRegistry(
+                    path = registryPath,
+                )
+            }
+        }
     }
-
 }
 
 class MacosNativeMessagingManifestApplier(

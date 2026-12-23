@@ -243,9 +243,18 @@ class EmooDMAppManager(
                         intent
                             .getLongExtra(AndroidConstants.Intents.TOGGLE_DOWNLOAD_ACTION_DOWNLOAD_ID, -1)
                             .takeIf { it > -1 }
-                            ?.let {
+                            ?.let { downloadId ->
                                 scope.launch {
-                                    TODO("Toggle action not implemented yet")
+                                    val isActive = downloadSystem.downloadMonitor
+                                        .activeDownloadListFlow
+                                        .value
+                                        .find { item -> item.id == downloadId }
+                                        ?.canBePaused() == true
+                                    if (isActive) {
+                                        downloadSystem.manualPause(downloadId)
+                                    } else {
+                                        downloadSystem.userManualResume(downloadId)
+                                    }
                                 }
                             }
                     }

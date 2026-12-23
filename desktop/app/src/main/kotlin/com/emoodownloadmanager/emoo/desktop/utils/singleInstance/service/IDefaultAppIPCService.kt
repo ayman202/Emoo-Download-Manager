@@ -8,6 +8,7 @@ import com.emoodownloadmanager.emoo.downloader.utils.ExceptionUtils
 import kotlinx.coroutines.flow.Flow
 import kotlinx.rpc.annotations.Rpc
 import kotlinx.serialization.Serializable
+import com.emoodownloadmanager.emoo.integration.model.VideoDownloadRequest
 import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadStatus as DownloadItemStatus
 
 @Rpc
@@ -16,6 +17,7 @@ interface IDefaultAppIPCService {
     suspend fun addDownloadByGui(request: AddDownloadsFromIntegration)
     suspend fun addDownload(request: NewDownloadTask): Long
 
+    suspend fun addVideo(request: VideoDownloadRequest)
     suspend fun pauseDownload(ids: List<Long>)
     suspend fun resumeDownload(ids: List<Long>)
 

@@ -466,7 +466,7 @@ class MainComponent(
     }
 
     override fun closeDownloadDialog() {
-        TODO("Not yet implemented")
+        // On Android, SingleDownloadPageActivity is a separate Activity and closes itself.
     }
 
     override fun openEditDownloadDialog(id: Long) {
@@ -482,7 +482,7 @@ class MainComponent(
     }
 
     override fun closeAddDownloadDialog() {
-        TODO("Not yet implemented")
+        // On Android, AddSingleDownloadActivity / AddMultiDownloadActivity close themselves.
     }
 
     override fun openAddDownloadDialog(

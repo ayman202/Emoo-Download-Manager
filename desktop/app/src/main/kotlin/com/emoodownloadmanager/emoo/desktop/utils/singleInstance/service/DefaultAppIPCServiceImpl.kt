@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import com.emoodownloadmanager.emoo.integration.model.VideoDownloadRequest
 
 class DefaultAppIPCServiceImpl : IDefaultAppIPCService, KoinComponent {
     private suspend fun awaitAppBoot() {
@@ -32,6 +33,11 @@ class DefaultAppIPCServiceImpl : IDefaultAppIPCService, KoinComponent {
     override suspend fun addDownload(request: NewDownloadTask): Long {
         awaitAppBoot()
         return integrationHandler.addDownload(request)
+    }
+
+    override suspend fun addVideo(request: VideoDownloadRequest) {
+        awaitAppBoot()
+        integrationHandler.addVideo(request)
     }
 
     override suspend fun pauseDownload(ids: List<Long>) {

@@ -9,7 +9,7 @@ internal class MacOsFileUtils : DesktopFileUtils() {
     }
 
     override fun openWithFileInternal(file: File): Boolean {
-        TODO("openWith not yet implemented on macOS yet")
+        return false
     }
 
     override fun openFolderOfFileInternal(file: File): Boolean {
@@ -20,6 +20,5 @@ internal class MacOsFileUtils : DesktopFileUtils() {
         return execAndWait(arrayOf("open", folder.path))
     }
 
-    // TODO remove it when its implemented
     override val isOpenFileWithSupported: Boolean = false
 }
