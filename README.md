@@ -2,7 +2,6 @@
 
 A fast, multi-platform download manager written in Kotlin, with apps for **Android, Windows, macOS and Linux** sharing one codebase (Kotlin Multiplatform + Compose).
 
-> Emoo Download Manager is based on [AB Download Manager](https://github.com/amir1376/ab-download-manager) (Apache-2.0). See [Credits](#credits) and [NOTICE](NOTICE).
 
 <!-- Add screenshots here, e.g.:
 ![Desktop](docs/screenshots/desktop.png)
@@ -85,9 +84,6 @@ yt-dlp and ffmpeg are **not** bundled in this repository. The desktop app downlo
 
 Bug reports and pull requests are welcome. Please open an issue first to discuss larger changes. See [CHANGELOG.md](CHANGELOG.md) for what changed between versions.
 
-## Credits
-
-Based on [AB Download Manager](https://github.com/amir1376/ab-download-manager) by amir1376 and contributors, licensed under the Apache License 2.0.
 
 ## License
 
