@@ -139,12 +139,33 @@ data class YtDlpDownloadItem(
     override fun copy(
         link: Option<String>,
         downloadPage: Option<String?>,
-    ): IDownloadCredentials {
+    ): YtDlpDownloadItem {
         return copy(
             link = link.getOrElse { this.link },
             downloadPage = downloadPage.getOrElse { this.downloadPage },
         )
     }
+
+    fun snapshot(): YtDlpDownloadItem = YtDlpDownloadItem(
+        id = id,
+        folder = folder,
+        name = name,
+        link = link,
+        contentLength = contentLength,
+        downloadPage = downloadPage,
+        dateAdded = dateAdded,
+        startTime = startTime,
+        completeTime = completeTime,
+        status = status,
+        preferredConnectionCount = preferredConnectionCount,
+        speedLimit = speedLimit,
+        fileChecksum = fileChecksum,
+        formatIds = formatIds,
+        container = container,
+        cookies = cookies,
+        referer = referer,
+        userAgent = userAgent,
+    )
 
     override fun validateCredentials() {
         HttpUrlUtils.isValidUrl(link)
@@ -481,7 +502,7 @@ class YtDlpDownloadJob(
 
     override suspend fun saveState() {
         saveLock.withLock {
-            val copy = downloadItem.copy()
+            val copy = downloadItem.snapshot()
             if (lastSavedItem != copy) {
                 downloadManager.dlListDb.update(copy)
                 lastSavedItem = copy
@@ -498,8 +519,8 @@ class YtDlpDownloadJob(
         extraConfig: DownloadJobExtraConfig?,
     ): IDownloadItem {
         boot()
-        val previousItem = downloadItem.copy()
-        val newItem = previousItem.copy().apply(updater)
+        val previousItem = downloadItem.snapshot()
+        val newItem = previousItem.snapshot().apply(updater)
         val previousDestination = downloadManager.calculateOutputFile(previousItem)
         val newDestination = downloadManager.calculateOutputFile(newItem)
         if (previousDestination != newDestination) {
