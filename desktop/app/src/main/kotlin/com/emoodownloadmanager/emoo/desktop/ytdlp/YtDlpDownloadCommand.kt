@@ -50,10 +50,16 @@ object YtDlpDownloadCommand {
                     "%(progress.downloaded_bytes)s|%(progress.total_bytes)s|%(progress.total_bytes_estimate)s|" +
                     "%(progress.speed)s|%(progress.eta)s|%(progress.fragment_index)s|%(progress.fragment_count)s"
         )
+
         add("--concurrent-fragments")
-        add("4")
+        add("16")
+        add("--http-chunk-size")
+        add("10M")
+        add("--buffer-size")
+        add("64K")
         add("--print")
         add("after_move:${FILE_PREFIX}%(filepath)s")
+
         if (ffmpeg != null) {
             add("--ffmpeg-location")
             add(ffmpeg.absolutePath)
