@@ -48,8 +48,16 @@ class VideoDownloadService(
     private val tempRoot: File,
 ) {
     /** A video that yt-dlp is downloading (HLS or DASH), for the progress notification. */
-    data class ActiveVideoJob(val id: String, val title: String, val percent: Int)
-
+    /** A video that yt-dlp is downloading (HLS, DASH, or merged video+audio), for the progress notification. */
+    data class ActiveVideoJob(
+        val id: String,
+        val title: String,
+        val percent: Int,
+        val downloadedBytes: Long? = null,
+        val totalBytes: Long? = null,
+        val speedBytesPerSecond: Long? = null,
+        val etaSeconds: Long? = null,
+    )
     private val _activeJobs = MutableStateFlow<List<ActiveVideoJob>>(emptyList())
     val activeJobs: StateFlow<List<ActiveVideoJob>> get() = _activeJobs
 
@@ -231,6 +239,12 @@ class VideoDownloadService(
             return
         }
 
+        if (option.needsYtDlp || option.needsMerge) {
+            // HLS, DASH, and merged video+audio are downloaded and muxed by yt-dlp into one file
+            downloadWithYtDlp(info, option, folder, cookies)
+            return
+        }
+
         val video = option.video ?: return
         val audio = option.audio ?: return
         // fail now, not after the whole video was downloaded
@@ -278,7 +292,17 @@ class VideoDownloadService(
                     requestHeaders = info.requestHeaders,
                     onProgress = { progress ->
                         _activeJobs.update { jobs ->
-                            jobs.map { if (it.id == jobId) it.copy(percent = progress.percent) else it }
+                            jobs.map {
+                                if (it.id == jobId) {
+                                    it.copy(
+                                        percent = progress.percent,
+                                        downloadedBytes = progress.downloadedBytes,
+                                        totalBytes = progress.totalBytes,
+                                        speedBytesPerSecond = progress.speedBytesPerSecond,
+                                        etaSeconds = progress.etaSeconds,
+                                    )
+                                } else it
+                            }
                         }
                     },
                 )

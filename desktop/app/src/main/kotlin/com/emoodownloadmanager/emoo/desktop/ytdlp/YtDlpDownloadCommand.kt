@@ -7,21 +7,19 @@ data class YtDlpProgress(
     /** 0 to 99. It becomes 100 only when the file is finished. */
     val percent: Int,
     val speedBytesPerSecond: Long?,
+    val downloadedBytes: Long? = null,
+    val totalBytes: Long? = null,
+    val etaSeconds: Long? = null,
 )
 
 /**
- * Builds the command line that makes yt-dlp download a stream (HLS or DASH), and reads its output.
- * It is separate from the code that runs the process, so that it can be tested without starting anything.
+ * Builds the command line that makes yt-dlp download a stream (HLS, DASH, or merged video+audio), and reads its output.
  */
 object YtDlpDownloadCommand {
 
     private const val PROGRESS_PREFIX = "EMOOP|"
     private const val FILE_PREFIX = "EMOOFILE|"
 
-    /**
-     * @param formatIds the formats to download. Two ids (video and audio) are joined by yt-dlp.
-     * @param container the type of the final file: mp4, mkv, webm...
-     */
     fun build(
         ytDlp: File,
         ffmpeg: File?,
@@ -43,7 +41,6 @@ object YtDlpDownloadCommand {
         add("--merge-output-format")
         add(container)
         add("-o")
-        // "%" has a meaning in yt-dlp templates, so the folder and the name must not contain a single one
         add(File(outputDir, baseName).absolutePath.replace("%", "%%") + ".%(ext)s")
         add("--newline")
         add("--progress")
@@ -55,7 +52,6 @@ object YtDlpDownloadCommand {
         )
         add("--concurrent-fragments")
         add("4")
-        // the real path of the finished file, after merging
         add("--print")
         add("after_move:${FILE_PREFIX}%(filepath)s")
         if (ffmpeg != null) {
@@ -67,7 +63,6 @@ object YtDlpDownloadCommand {
             add(cookiesFile.absolutePath)
         }
         addAll(requestHeaders.toYtDlpArguments())
-        // everything after "--" is an address, never an option
         add("--")
         add(pageUrl)
     }
@@ -81,6 +76,8 @@ object YtDlpDownloadCommand {
 
         val downloaded = number(0)
         val total = number(1) ?: number(2)
+        val speed = number(3)?.toLong()
+        val eta = number(4)?.toLong()
         val fragmentIndex = number(5)
         val fragmentCount = number(6)
 
@@ -91,18 +88,16 @@ object YtDlpDownloadCommand {
         }
         return YtDlpProgress(
             percent = percent.toInt().coerceIn(0, 99),
-            speedBytesPerSecond = number(3)?.toLong(),
+            speedBytesPerSecond = speed,
+            downloadedBytes = downloaded?.toLong(),
+            totalBytes = total?.toLong(),
+            etaSeconds = eta,
         )
     }
 
-    /** The path of the finished file, from the line that yt-dlp prints at the end. */
     fun parseFinalPath(line: String): String? =
         line.takeIf { it.startsWith(FILE_PREFIX) }?.removePrefix(FILE_PREFIX)?.trim()?.takeIf { it.isNotEmpty() }
 
-    /**
-     * Some streams can not be put in an mp4 file (for example when the codecs do not fit).
-     * Then the same download is tried again with mkv, which accepts everything.
-     */
     fun looksLikeConversionFailure(output: String): Boolean {
         val text = output.lowercase()
         return "postprocessing" in text || "conversion failed" in text || "could not write header" in text

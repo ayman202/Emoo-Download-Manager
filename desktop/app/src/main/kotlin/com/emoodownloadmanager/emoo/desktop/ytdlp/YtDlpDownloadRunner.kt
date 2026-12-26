@@ -75,16 +75,20 @@ class YtDlpDownloadRunner(
         try {
             val tail = ArrayDeque<String>()
             var finalPath: String? = null
-            var best = -1
+            var best = 0
+            var lastEmitMs = 0L
 
             process.inputStream.bufferedReader(Charsets.UTF_8).useLines { lines ->
                 for (line in lines) {
                     job.ensureActive()
                     YtDlpDownloadCommand.parseProgress(line)?.let { progress ->
-                        // with several fragments in parallel the numbers jump, so it only moves forward
+                        val now = System.currentTimeMillis()
                         if (progress.percent > best) {
                             best = progress.percent
-                            onProgress(progress)
+                        }
+                        if (progress.percent >= best || now - lastEmitMs >= 400L) {
+                            lastEmitMs = now
+                            onProgress(progress.copy(percent = best))
                         }
                     }
                     YtDlpDownloadCommand.parseFinalPath(line)?.let { finalPath = it }
