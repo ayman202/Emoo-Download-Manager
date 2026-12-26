@@ -83,10 +83,11 @@ class YtDlpDownloadRunner(
                     job.ensureActive()
                     YtDlpDownloadCommand.parseProgress(line)?.let { progress ->
                         val now = System.currentTimeMillis()
-                        if (progress.percent > best) {
+                        val improved = progress.percent > best
+                        if (improved) {
                             best = progress.percent
                         }
-                        if (progress.percent >= best || now - lastEmitMs >= 400L) {
+                        if (improved || now - lastEmitMs >= 400L) {
                             lastEmitMs = now
                             onProgress(progress.copy(percent = best))
                         }

@@ -224,34 +224,16 @@ class VideoDownloadService(
         folder: String,
         cookies: List<BrowserCookie>,
     ) {
-
-        val title = sanitizeFileName(info.title)
-        val finalFile = uniqueFile(File(folder), title, option.container)
-
-        if (!option.needsMerge) {
-            // one file that already contains everything: it is just a normal download
-            val format = option.video ?: option.audio ?: return
-            addPart(format, info, folder, finalFile.name, cookies)
-            return
-        }
-
         if (option.needsYtDlp || option.needsMerge) {
             // HLS, DASH, and merged video+audio are downloaded and muxed by yt-dlp into one file
             downloadWithYtDlp(info, option, folder, cookies)
             return
         }
-
-        val video = option.video ?: return
-        val audio = option.audio ?: return
-        // fail now, not after the whole video was downloaded
-        ytDlpClient.requireFfmpeg()
-        val baseName = finalFile.nameWithoutExtension
-        val videoId = addPart(video, info, folder, "$baseName.f${video.formatId}.${video.ext}", cookies)
-        val audioId = addPart(audio, info, folder, "$baseName.f${audio.formatId}.${audio.ext}", cookies)
-        lock.withLock {
-            jobs.add(VideoJob(finalFile.absolutePath, videoId, audioId, info.webpageUrl))
-            saveState()
-        }
+        val title = sanitizeFileName(info.title)
+        val finalFile = uniqueFile(File(folder), title, option.container)
+        // one file that already contains everything: it is just a normal download
+        val format = option.video ?: option.audio ?: return
+        addPart(format, info, folder, finalFile.name, cookies)
     }
 
     /**
