@@ -26,6 +26,12 @@ import java.io.File
 import java.util.UUID
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import com.emoodownloadmanager.emoo.downloader.NewDownloadItemProps
+import com.emoodownloadmanager.emoo.downloader.downloaditem.IDownloadItem
+import com.emoodownloadmanager.emoo.downloader.utils.OnDuplicateStrategy
+import com.emoodownloadmanager.emoo.shared.util.category.CategorySelectionMode
+
+
 
 /**
  * Downloads a video from a web page:
@@ -251,63 +257,36 @@ class VideoDownloadService(
         ytDlpClient.requireFfmpeg()
 
         val title = sanitizeFileName(info.title)
-        val jobId = UUID.randomUUID().toString()
-        val tempDir = File(tempRoot, jobId)
-        var server: LocalFileServer? = null
-        var handedOver = false
-        _activeJobs.update { it + ActiveVideoJob(jobId, title, 0) }
-        try {
-            val produced = withCookieFile(cookies) { cookiesFile ->
-                streamRunner.download(
-                    pageUrl = pageUrl,
-                    formatIds = listOfNotNull(option.video?.formatId, option.audio?.formatId),
-                    container = option.container,
-                    outputDir = tempDir,
-                    baseName = "video",
-                    cookiesFile = cookiesFile,
-                    requestHeaders = info.requestHeaders,
-                    onProgress = { progress ->
-                        _activeJobs.update { jobs ->
-                            jobs.map {
-                                if (it.id == jobId) {
-                                    it.copy(
-                                        percent = progress.percent,
-                                        downloadedBytes = progress.downloadedBytes,
-                                        totalBytes = progress.totalBytes,
-                                        speedBytesPerSecond = progress.speedBytesPerSecond,
-                                        etaSeconds = progress.etaSeconds,
-                                    )
-                                } else it
-                            }
-                        }
-                    },
+        val finalName = uniqueFile(File(folder), title, option.container).name
+        val item = YtDlpDownloadItem(
+            id = -1,
+            folder = folder,
+            name = finalName,
+            link = pageUrl,
+            contentLength = option.estimatedSizeBytes ?: IDownloadItem.LENGTH_UNKNOWN,
+            downloadPage = pageUrl,
+            dateAdded = System.currentTimeMillis(),
+            status = DownloadStatus.Added,
+            formatIds = listOfNotNull(option.video?.formatId, option.audio?.formatId),
+            container = option.container,
+            cookies = cookies,
+            referer = info.requestHeaders.referer,
+            userAgent = info.requestHeaders.userAgent,
+        )
+        val ids = downloadSystem.addDownload(
+            newItemsToAdd = listOf(
+                NewDownloadItemProps(
+                    downloadItem = item,
+                    extraConfig = null,
+                    onDuplicateStrategy = OnDuplicateStrategy.AddNumbered,
+                    context = EmptyContext,
                 )
-            }
-            // the extension can differ from the planned one (mkv is used when mp4 does not fit)
-            val finalName = uniqueFile(File(folder), title, produced.extension).name
-            server = LocalFileServer(produced, finalName)
-            val id = integrationHandler.addDownload(
-                NewDownloadTask(
-                    downloadSource = HttpDownloadCredentialsFromIntegration(
-                        link = server.url,
-                        headers = null,
-                        downloadPage = pageUrl,
-                        suggestedName = finalName,
-                    ),
-                    folder = folder,
-                    name = finalName,
-                    startDownload = false,
-                )
-            )
-            lock.withLock { handovers[id] = Handover(server, tempDir, pageUrl, finalName) }
-            handedOver = true
+            ),
+            queueId = null,
+            categorySelectionMode = CategorySelectionMode.Auto,
+        )
+        ids.firstOrNull()?.let { id ->
             downloadSystem.userManualResume(id)
-        } finally {
-            _activeJobs.update { jobs -> jobs.filterNot { it.id == jobId } }
-            if (!handedOver) {
-                server?.close()
-                tempDir.deleteRecursively()
-            }
         }
     }
 

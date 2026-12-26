@@ -151,6 +151,8 @@ import com.emoodownloadmanager.emoo.desktop.ytdlp.VideoDownloadService
 import com.emoodownloadmanager.emoo.desktop.ytdlp.YtDlpClient
 import com.emoodownloadmanager.emoo.desktop.ytdlp.YtDlpToolManager
 import com.emoodownloadmanager.emoo.desktop.ytdlp.YtDlpDownloadRunner
+import com.emoodownloadmanager.emoo.desktop.ytdlp.YtDlpDownloader
+import com.emoodownloadmanager.emoo.desktop.ytdlp.YtDlpDownloaderInUi
 
 
 val downloaderModule = module {
@@ -247,16 +249,25 @@ val downloaderModule = module {
     single {
         HttpDownloaderInUi(get(), get())
     }
+
+    single {
+        YtDlpDownloader(inject())
+    }
+    single {
+        YtDlpDownloaderInUi(get())
+    }
     single {
         DownloaderInUiRegistry().apply {
             add(get<HttpDownloaderInUi>())
             add(get<HLSDownloaderInUi>())
+            add(get<YtDlpDownloaderInUi>())
         }
     }.bind<DownloadItemStateFactory<IDownloadItem, DownloadJob>>()
     single {
         DownloaderRegistry().apply {
             add(get<HttpDownloader>())
             add(get<HLSDownloader>())
+            add(get<YtDlpDownloader>())
         }
     }
     single {
