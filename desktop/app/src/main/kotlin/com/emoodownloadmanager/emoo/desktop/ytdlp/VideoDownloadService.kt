@@ -224,11 +224,7 @@ class VideoDownloadService(
         folder: String,
         cookies: List<BrowserCookie>,
     ) {
-        if (option.needsYtDlp) {
-            // HLS and DASH are downloaded by yt-dlp itself
-            downloadWithYtDlp(info, option, folder, cookies)
-            return
-        }
+
         val title = sanitizeFileName(info.title)
         val finalFile = uniqueFile(File(folder), title, option.container)
 
