@@ -144,6 +144,8 @@ nucleus {
             }
             modules(
                 "java.instrument",
+                "java.net.http",
+                "jdk.httpserver",
                 "jdk.unsupported",
                 "jdk.accessibility",
             )
