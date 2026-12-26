@@ -10,7 +10,7 @@ import com.emoodownloadmanager.emoo.shared.ApplicationBackgroundTracker
 import com.emoodownloadmanager.emoo.shared.repository.BaseAppRepository
 import com.emoodownloadmanager.emoo.shared.util.appinfo.PreviousVersion
 import com.emoodownloadmanager.emoo.shared.util.schemakt.initializeForEmooDM
-import io.github.emoo.schemakt.Schema
+import io.github.amir1376.schemakt.Schema
 import com.emoodownloadmanager.emoo.util.logger.AppLogger
 import kotlinx.coroutines.CoroutineScope
 import org.koin.core.component.KoinComponent

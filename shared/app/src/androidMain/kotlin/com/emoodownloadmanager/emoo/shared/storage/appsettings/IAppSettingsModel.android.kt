@@ -3,11 +3,11 @@ package com.emoodownloadmanager.emoo.shared.storage.appsettings
 import arrow.optics.optics
 import com.emoodownloadmanager.emoo.shared.storage.SpeedLimitMode
 import com.emoodownloadmanager.emoo.shared.storage.SupportedSizeUnits
-import io.github.emoo.schemakt.S
-import io.github.emoo.schemakt.schema.composite.TypeSafeObjectSchema
-import io.github.emoo.schemakt.schema.composite.typeSafeObject
-import io.github.emoo.schemakt.schema.modifier.catch
-import io.github.emoo.schemakt.schema.primitive.boolean
+import io.github.amir1376.schemakt.S
+import io.github.amir1376.schemakt.schema.composite.TypeSafeObjectSchema
+import io.github.amir1376.schemakt.schema.composite.typeSafeObject
+import io.github.amir1376.schemakt.schema.modifier.catch
+import io.github.amir1376.schemakt.schema.primitive.boolean
 import com.emoodownloadmanager.emoo.util.config.datastore.asSettingsSchema
 import kotlinx.serialization.Serializable
 import kotlin.math.min
