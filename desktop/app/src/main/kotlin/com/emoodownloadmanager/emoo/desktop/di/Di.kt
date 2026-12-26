@@ -485,9 +485,7 @@ val updaterModule = module {
             githubApi = GithubApi(
                 owner = SharedConstants.projectGithubOwner,
                 repo = SharedConstants.projectGithubRepo,
-                client = OkHttpClient
-                    .Builder()
-                    .build()
+                client = get(),
             )
         )
     }

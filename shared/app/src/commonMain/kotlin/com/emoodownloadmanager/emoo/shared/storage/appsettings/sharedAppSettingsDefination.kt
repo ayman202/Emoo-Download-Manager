@@ -4,18 +4,18 @@ import com.emoodownloadmanager.emoo.shared.storage.SpeedLimitMode
 import com.emoodownloadmanager.emoo.shared.storage.SupportedSizeUnits
 import com.emoodownloadmanager.emoo.shared.util.MaximumDownloadRetriesLimitation
 import com.emoodownloadmanager.emoo.shared.util.schemakt.enum
-import io.github.amir1376.schemakt.S
-import io.github.amir1376.schemakt.schema.composite.TypeSafeObjectSchemaBuilder
-import io.github.amir1376.schemakt.schema.modifier.catch
-import io.github.amir1376.schemakt.schema.modifier.max
-import io.github.amir1376.schemakt.schema.modifier.min
-import io.github.amir1376.schemakt.schema.modifier.nullable
-import io.github.amir1376.schemakt.schema.modifier.range
-import io.github.amir1376.schemakt.schema.primitive.boolean
-import io.github.amir1376.schemakt.schema.primitive.float
-import io.github.amir1376.schemakt.schema.primitive.int
-import io.github.amir1376.schemakt.schema.primitive.long
-import io.github.amir1376.schemakt.schema.primitive.string
+import io.github.emoo.schemakt.S
+import io.github.emoo.schemakt.schema.composite.TypeSafeObjectSchemaBuilder
+import io.github.emoo.schemakt.schema.modifier.catch
+import io.github.emoo.schemakt.schema.modifier.max
+import io.github.emoo.schemakt.schema.modifier.min
+import io.github.emoo.schemakt.schema.modifier.nullable
+import io.github.emoo.schemakt.schema.modifier.range
+import io.github.emoo.schemakt.schema.primitive.boolean
+import io.github.emoo.schemakt.schema.primitive.float
+import io.github.emoo.schemakt.schema.primitive.int
+import io.github.emoo.schemakt.schema.primitive.long
+import io.github.emoo.schemakt.schema.primitive.string
 import com.emoodownloadmanager.emoo.downloader.DownloadSettings
 
 object BaseAppSettingsDefinition {

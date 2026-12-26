@@ -9,9 +9,8 @@ abstract class UpdateChecker(
     abstract suspend fun getMyPlatformLatestVersion(): UpdateInfo
     suspend fun check(): UpdateInfo? {
         val latest = getMyPlatformLatestVersion()
+        if (latest.version <= currentVersion) return null
         require(latest.updateSource.isNotEmpty()) { "There is no release for this platform" }
-        return latest.takeIf {
-            it.version > currentVersion
-        }
+        return latest
     }
 }

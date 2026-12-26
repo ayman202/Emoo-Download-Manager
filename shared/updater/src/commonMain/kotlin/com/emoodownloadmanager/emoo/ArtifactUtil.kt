@@ -18,6 +18,7 @@ sealed interface InstallableArch {
         override fun isCompatible(arch: Arch): Boolean {
             return true
         }
+
         private val possibleNames = listOf(
             "universal",
             null,
@@ -44,7 +45,6 @@ sealed interface InstallableArch {
                     ?.let(::SomeArch)
             }
         }
-
     }
 
     companion object {
@@ -52,7 +52,7 @@ sealed interface InstallableArch {
             return listOf(
                 Universal::fromString,
                 SomeArch::fromString,
-            ).firstNotNullOf {
+            ).firstNotNullOfOrNull {
                 it(archName)
             }
         }
@@ -66,7 +66,6 @@ fun InstallableArch.isUniversal(): Boolean {
     }
     return this is InstallableArch.Universal
 }
-
 
 object ArtifactUtil {
     val artifactRegex =

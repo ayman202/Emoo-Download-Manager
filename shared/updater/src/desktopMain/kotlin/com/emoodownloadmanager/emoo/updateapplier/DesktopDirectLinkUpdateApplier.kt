@@ -16,6 +16,7 @@ class DesktopDirectLinkUpdateApplier(
     override fun getUpdatePreparer(): UpdatePreparer {
         return updatePreparer
     }
+
     override fun updateSupported(): Boolean {
         val installationFolder = installationFolder ?: return false
         return File(installationFolder).canWrite()
@@ -47,8 +48,8 @@ class DesktopDirectLinkUpdateApplier(
     }
 
     override fun getUpdateInstaller(preparedUpdate: UpdatePreparer.PreparedUpdate): UpdateInstaller {
-        requireNotNull(preparedUpdate is UpdateDownloader.PreparedUpdateFile)
-        val downloadedFile = (preparedUpdate as UpdateDownloader.PreparedUpdateFile).file
+        require(preparedUpdate is UpdateDownloader.PreparedUpdateFile)
+        val downloadedFile = preparedUpdate.file
         return when {
             isArchiveFile(downloadedFile.name) -> {
                 val appFolderInArchive = when {
@@ -63,11 +64,9 @@ class DesktopDirectLinkUpdateApplier(
                     logDir = logDir,
                 )
             }
-
             isExeFile(downloadedFile.name) -> {
                 UpdateInstallerByWindowsExecutable(downloadedFile)
             }
-
             else -> {
                 // should not happen btw
                 error("can't install ${extension(downloadedFile.name)} format automatically! please update it manually!")
@@ -78,7 +77,6 @@ class DesktopDirectLinkUpdateApplier(
     private fun isAppInstalledWithNSIS(): Boolean {
         return File(installationFolder, "uninstall.exe").exists()
     }
-
 
     private fun isArchiveFile(name: String): Boolean {
         return name.endsWith(".tar.gz") || name.endsWith(".zip")

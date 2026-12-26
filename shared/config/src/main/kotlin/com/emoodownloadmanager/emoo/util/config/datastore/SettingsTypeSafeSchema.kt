@@ -1,8 +1,8 @@
 package com.emoodownloadmanager.emoo.util.config.datastore
 
-import io.github.amir1376.schemakt.Schema
-import io.github.amir1376.schemakt.ValidationResult
-import io.github.amir1376.schemakt.schema.composite.TypeSafeObjectSchema
+import io.github.emoo.schemakt.Schema
+import io.github.emoo.schemakt.ValidationResult
+import io.github.emoo.schemakt.schema.composite.TypeSafeObjectSchema
 
 /**
  * the [TypeSafeObjectSchema] must catch all props!

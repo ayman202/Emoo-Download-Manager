@@ -47,8 +47,6 @@ class VideoDownloadService(
     /** A folder for the files that yt-dlp downloads before they are handed to the download list. */
     private val tempRoot: File,
 ) {
-    /** A video that yt-dlp is downloading (HLS or DASH), for the progress notification. */
-    /** A video that yt-dlp is downloading (HLS, DASH, or merged video+audio), for the progress notification. */
     data class ActiveVideoJob(
         val id: String,
         val title: String,
@@ -298,11 +296,12 @@ class VideoDownloadService(
                     ),
                     folder = folder,
                     name = finalName,
-                    startDownload = true,
+                    startDownload = false,
                 )
             )
             lock.withLock { handovers[id] = Handover(server, tempDir, pageUrl, finalName) }
             handedOver = true
+            downloadSystem.userManualResume(id)
         } finally {
             _activeJobs.update { jobs -> jobs.filterNot { it.id == jobId } }
             if (!handedOver) {

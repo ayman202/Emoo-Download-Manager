@@ -3,7 +3,7 @@ package com.emoodownloadmanager.emoo.desktop.utils
 import com.emoodownloadmanager.emoo.desktop.AppArguments
 import com.emoodownloadmanager.emoo.desktop.NativeExtractor
 import com.emoodownloadmanager.emoo.shared.util.schemakt.initializeForEmooDM
-import io.github.amir1376.schemakt.Schema
+import io.github.emoo.schemakt.Schema
 import io.github.vinceglb.filekit.FileKit
 import com.emoodownloadmanager.emoo.util.guardedEntry
 import com.emoodownloadmanager.emoo.util.logger.AppLogger
