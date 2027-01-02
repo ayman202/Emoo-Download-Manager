@@ -216,17 +216,6 @@ fun createOpenOpenSourceThirdPartyLibrariesPage(
     }
 }
 
-fun createOpenTranslatorsPageAction(
-    opeTranslatorsPageManager: TranslatorsPageManager,
-): AnAction {
-    return simpleAction(
-        title = Res.string.meet_the_translators.asStringSource(),
-        icon = MyIcons.language,
-    ) {
-        opeTranslatorsPageManager.openTranslatorsPage()
-    }
-}
-
 val donate = simpleAction(
     title = Res.string.donate.asStringSource(),
     icon = MyIcons.hearth,
@@ -240,9 +229,6 @@ val supportActionGroup = MenuItem.SubMenu(
     items = buildMenu {
         item(Res.string.website.asStringSource(), MyIcons.appIcon) {
             URLOpener.openUrl(SharedConstants.projectWebsite)
-        }
-        item(Res.string.source_code.asStringSource(), MyIcons.openSource) {
-            URLOpener.openUrl(SharedConstants.projectSourceCode)
         }
         subMenu(Res.string.telegram.asStringSource(), MyIcons.telegram) {
             item(Res.string.channel.asStringSource(), MyIcons.speaker) {

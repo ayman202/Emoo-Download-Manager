@@ -19,7 +19,6 @@ import com.emoodownloadmanager.emoo.shared.action.createOpenAboutPage
 import com.emoodownloadmanager.emoo.shared.action.createOpenBatchDownloadAction
 import com.emoodownloadmanager.emoo.shared.action.createOpenOpenSourceThirdPartyLibrariesPage
 import com.emoodownloadmanager.emoo.shared.action.createOpenSettingsAction
-import com.emoodownloadmanager.emoo.shared.action.createOpenTranslatorsPageAction
 import com.emoodownloadmanager.emoo.shared.action.createPerHostSettingsPage
 import com.emoodownloadmanager.emoo.shared.action.createStartQueueGroupAction
 import com.emoodownloadmanager.emoo.shared.action.createStopAllAction
@@ -40,7 +39,6 @@ import com.emoodownloadmanager.emoo.shared.pagemanager.OpenSourceLibrariesPageMa
 import com.emoodownloadmanager.emoo.shared.pagemanager.PerHostSettingsPageManager
 import com.emoodownloadmanager.emoo.shared.pagemanager.QueuePageManager
 import com.emoodownloadmanager.emoo.shared.pagemanager.SettingsPageManager
-import com.emoodownloadmanager.emoo.shared.pagemanager.TranslatorsPageManager
 import com.emoodownloadmanager.emoo.shared.pages.adddownload.AddDownloadCredentialsInUiProps
 import com.emoodownloadmanager.emoo.shared.pages.home.BaseHomeComponent
 import com.emoodownloadmanager.emoo.shared.pages.home.category.DefinedStatusCategories
@@ -97,7 +95,6 @@ class HomeComponent(
     categoryManager: CategoryManager,
     queueManager: QueueManager,
     openSourceLibrariesPageManager: OpenSourceLibrariesPageManager,
-    translatorsPageManager: TranslatorsPageManager,
     settingsPageManager: SettingsPageManager,
     perHostSettingsPageManager: PerHostSettingsPageManager,
     browserPageManager: IBrowserPageManager,
@@ -372,7 +369,6 @@ class HomeComponent(
             +supportActionGroup
             separator()
             +createOpenOpenSourceThirdPartyLibrariesPage(openSourceLibrariesPageManager = openSourceLibrariesPageManager)
-            +createOpenTranslatorsPageAction(opeTranslatorsPageManager = translatorsPageManager)
             +donate
             separator()
             +createCheckForUpdateAction(updateComponent)

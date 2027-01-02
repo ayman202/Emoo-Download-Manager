@@ -14,20 +14,24 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.arkivanov.decompose.extensions.compose.stack.Children
+import com.arkivanov.decompose.extensions.compose.stack.animation.fade
+import com.arkivanov.decompose.extensions.compose.stack.animation.plus
+import com.arkivanov.decompose.extensions.compose.stack.animation.scale
+import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.emoodownloadmanager.emoo.android.pages.about.AboutPage
 import com.emoodownloadmanager.emoo.android.pages.batchdownload.BatchDownloadSheet
 import com.emoodownloadmanager.emoo.android.pages.category.CategorySheet
 import com.emoodownloadmanager.emoo.android.pages.checksum.FileChecksumPage
-import com.emoodownloadmanager.emoo.android.pages.home.HomePage
-import com.emoodownloadmanager.emoo.android.pages.settings.SettingsPage
 import com.emoodownloadmanager.emoo.android.pages.credits.thirdpartylibraries.ThirdPartyLibrariesPage
-import com.emoodownloadmanager.emoo.android.pages.credits.translators.TranslatorsPage
 import com.emoodownloadmanager.emoo.android.pages.editdownload.EditDownloadSheet
+import com.emoodownloadmanager.emoo.android.pages.home.HomePage
 import com.emoodownloadmanager.emoo.android.pages.newqueue.NewQueueSheet
 import com.emoodownloadmanager.emoo.android.pages.onboarding.initialsetup.InitialSetupPage
 import com.emoodownloadmanager.emoo.android.pages.onboarding.permissions.PermissionsPage
 import com.emoodownloadmanager.emoo.android.pages.perhostsettings.PerHostSettingsPage
 import com.emoodownloadmanager.emoo.android.pages.queue.QueueConfigSheet
+import com.emoodownloadmanager.emoo.android.pages.settings.SettingsPage
 import com.emoodownloadmanager.emoo.android.pages.updater.UpdaterSheet
 import com.emoodownloadmanager.emoo.android.util.compose.rememberIsUiVisible
 import com.emoodownloadmanager.emoo.shared.ui.widget.NotificationArea
@@ -36,15 +40,9 @@ import com.emoodownloadmanager.emoo.shared.util.mvi.HandleEffects
 import com.emoodownloadmanager.emoo.shared.util.rememberChild
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.ScreenSurface
-import com.arkivanov.decompose.extensions.compose.stack.Children
-import com.arkivanov.decompose.extensions.compose.stack.animation.fade
-import com.arkivanov.decompose.extensions.compose.stack.animation.plus
-import com.arkivanov.decompose.extensions.compose.stack.animation.scale
-import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlin.time.Duration.Companion.seconds
-
 
 @Composable
 fun MainContent(
@@ -56,7 +54,7 @@ fun MainContent(
     ScreenSurface(
         modifier = Modifier.fillMaxSize(),
         background = myColors.background,
-        contentColor = myColors.onBackground
+        contentColor = myColors.onBackground,
     ) {
         HandleEffects(mainComponent) { effect ->
             when (effect) {
@@ -92,22 +90,11 @@ fun MainContent(
                         onRequestShowOpenSourceLibraries = {
                             mainComponent.openOpenSourceLibrariesPage()
                         },
-                        onRequestShowTranslators = {
-                            mainComponent.openTranslatorsPage()
-                        }
                     )
                 }
 
                 Screen.OpenSourceThirdPartyLibraries -> {
                     ThirdPartyLibrariesPage()
-                }
-
-                Screen.Translators -> {
-                    TranslatorsPage(
-                        onBack = {
-                            mainComponent.closeTranslatorsPage()
-                        }
-                    )
                 }
 
                 is Screen.PerHostSettings -> {
@@ -129,11 +116,11 @@ fun MainContent(
         }
         CategorySheet(
             mainComponent.categorySlot.rememberChild(),
-            mainComponent::closeCategoryDialog
+            mainComponent::closeCategoryDialog,
         )
         QueueConfigSheet(
             mainComponent.queueConfigSlot.rememberChild(),
-            mainComponent::closeQueues
+            mainComponent::closeQueues,
         )
         NewQueueSheet(
             onQueueCreate = mainComponent::createQueueWithName,
@@ -142,7 +129,7 @@ fun MainContent(
         )
         BatchDownloadSheet(
             component = mainComponent.batchDownloadSlot.rememberChild(),
-            onDismiss = mainComponent::closeBatchDownload
+            onDismiss = mainComponent::closeBatchDownload,
         )
         EditDownloadSheet(
             component = mainComponent.editDownloadSlot.rememberChild(),
@@ -155,7 +142,6 @@ fun MainContent(
         LaunchedEffect(isUiVisible) {
             mainComponent.emooDMAppManager.setNotificationsHandledInUi(isUiVisible)
         }
-        // is this really necessary?
         DisposableEffect(Unit) {
             onDispose {
                 mainComponent.emooDMAppManager.setNotificationsHandledInUi(false)
@@ -168,7 +154,7 @@ fun MainContent(
                     .align(Alignment.BottomEnd)
                     .padding(bottom = 96.dp)
                     .padding(horizontal = 24.dp)
-                    .navigationBarsPadding()
+                    .navigationBarsPadding(),
             )
         }
     }

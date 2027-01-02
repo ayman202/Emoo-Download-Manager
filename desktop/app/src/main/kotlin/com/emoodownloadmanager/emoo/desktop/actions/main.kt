@@ -1,18 +1,12 @@
 package com.emoodownloadmanager.emoo.desktop.actions
 
 import com.emoodownloadmanager.emoo.desktop.AppComponent
-import com.emoodownloadmanager.emoo.shared.util.SharedConstants
 import com.emoodownloadmanager.emoo.desktop.di.Di
-import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.desktop.utils.AppInfo
 import com.emoodownloadmanager.emoo.desktop.utils.DesktopEntryCreator
 import com.emoodownloadmanager.emoo.desktop.utils.isAppInstalled
 import com.emoodownloadmanager.emoo.desktop.window.Browser
-import com.emoodownloadmanager.emoo.util.compose.action.MenuItem
-import com.emoodownloadmanager.emoo.util.compose.action.buildMenu
-import com.emoodownloadmanager.emoo.util.compose.action.simpleAction
-import com.emoodownloadmanager.emoo.shared.util.getIcon
-import com.emoodownloadmanager.emoo.shared.util.getName
+import com.emoodownloadmanager.emoo.downloader.queue.activeQueuesFlow
 import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.shared.action.createCheckForUpdateAction
 import com.emoodownloadmanager.emoo.shared.action.createDownloadFromClipboardAction
@@ -23,14 +17,19 @@ import com.emoodownloadmanager.emoo.shared.action.createOpenBatchDownloadAction
 import com.emoodownloadmanager.emoo.shared.action.createOpenOpenSourceThirdPartyLibrariesPage
 import com.emoodownloadmanager.emoo.shared.action.createOpenQueuesAction
 import com.emoodownloadmanager.emoo.shared.action.createOpenSettingsAction
-import com.emoodownloadmanager.emoo.shared.action.createOpenTranslatorsPageAction
 import com.emoodownloadmanager.emoo.shared.action.createPerHostSettingsPage
 import com.emoodownloadmanager.emoo.shared.action.createRequestExitAction
 import com.emoodownloadmanager.emoo.shared.action.createSpeedLimitGroupAction
 import com.emoodownloadmanager.emoo.shared.action.createStartQueueGroupAction
 import com.emoodownloadmanager.emoo.shared.action.createStopQueueGroupAction
-import com.emoodownloadmanager.emoo.downloader.queue.activeQueuesFlow
+import com.emoodownloadmanager.emoo.shared.util.SharedConstants
+import com.emoodownloadmanager.emoo.shared.util.getIcon
+import com.emoodownloadmanager.emoo.shared.util.getName
+import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.util.URLOpener
+import com.emoodownloadmanager.emoo.util.compose.action.MenuItem
+import com.emoodownloadmanager.emoo.util.compose.action.buildMenu
+import com.emoodownloadmanager.emoo.util.compose.action.simpleAction
 import com.emoodownloadmanager.emoo.util.compose.asStringSource
 import com.emoodownloadmanager.emoo.util.desktop.PlatformAppActivator
 import kotlinx.coroutines.CoroutineScope
@@ -88,11 +87,9 @@ val browserIntegrations = MenuItem.SubMenu(
     }
 )
 
-
 // commonUsage but with desktop implementations
 val newQueueAction = createNewQueueAction(scope, appComponent)
 val openQueuesAction = createOpenQueuesAction(appComponent)
-val openTranslators = createOpenTranslatorsPageAction(appComponent)
 val openAboutAction = createOpenAboutPage(appComponent)
 val checkForUpdateAction = createCheckForUpdateAction(appComponent.updater)
 val gotoSettingsAction = createOpenSettingsAction(appComponent)

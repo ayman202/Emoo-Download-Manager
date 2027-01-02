@@ -1,22 +1,20 @@
 package com.emoodownloadmanager.emoo.desktop.pages.about
 
-import com.emoodownloadmanager.emoo.desktop.AppComponent
-import com.emoodownloadmanager.emoo.desktop.window.custom.CustomWindow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.v2.WindowBoundsProvider
 import androidx.compose.ui.window.v2.WindowPositionProvider
 import androidx.compose.ui.window.v2.WindowSizeProvider
 import androidx.compose.ui.window.v2.rememberWindowState
+import com.emoodownloadmanager.emoo.desktop.AppComponent
+import com.emoodownloadmanager.emoo.desktop.window.custom.CustomWindow
 import com.emoodownloadmanager.emoo.desktop.window.custom.WindowIcon
 import com.emoodownloadmanager.emoo.desktop.window.custom.rememberWindowController
+import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.LocalUiScale
-import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.util.compose.resources.myStringResource
 import com.emoodownloadmanager.emoo.util.desktop.screen.applyUiScale
 
@@ -30,9 +28,6 @@ fun ShowAboutDialog(appComponent: AppComponent) {
             onRequestShowOpenSourceLibraries = {
                 appComponent.openOpenSourceLibrariesPage()
             },
-            onRequestShowTranslators = {
-                appComponent.openTranslatorsPage()
-            }
         )
     }
 }
@@ -41,7 +36,6 @@ fun ShowAboutDialog(appComponent: AppComponent) {
 fun AboutDialog(
     onClose: () -> Unit,
     onRequestShowOpenSourceLibraries: () -> Unit,
-    onRequestShowTranslators: () -> Unit,
 ) {
     CustomWindow(
         resizable = false,
@@ -51,7 +45,7 @@ fun AboutDialog(
         state = rememberWindowState(
             initialBoundsProvider = WindowBoundsProvider(
                 sizeProvider = WindowSizeProvider.Fixed(
-                    DpSize(600.dp, 310.dp)
+                    DpSize(620.dp, 340.dp)
                         .applyUiScale(LocalUiScale.current)
                 ),
                 positionProvider = WindowPositionProvider.CenteredOnScreen
@@ -65,7 +59,6 @@ fun AboutDialog(
         WindowIcon(MyIcons.info)
         AboutPage(
             onRequestShowOpenSourceLibraries = onRequestShowOpenSourceLibraries,
-            onRequestShowTranslators = onRequestShowTranslators
         )
     }
 }

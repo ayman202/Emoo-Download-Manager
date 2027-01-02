@@ -19,7 +19,6 @@ import com.emoodownloadmanager.emoo.desktop.pages.batchdownload.BatchDownloadWin
 import com.emoodownloadmanager.emoo.desktop.pages.category.ShowCategoryDialogs
 import com.emoodownloadmanager.emoo.desktop.pages.checksum.FileChecksumWindow
 import com.emoodownloadmanager.emoo.desktop.pages.confirmexit.ConfirmExit
-import com.emoodownloadmanager.emoo.desktop.pages.credits.translators.ShowTranslators
 import com.emoodownloadmanager.emoo.desktop.pages.downloaderror.DownloadErrorDialog
 import com.emoodownloadmanager.emoo.desktop.pages.editdownload.EditDownloadWindow
 import com.emoodownloadmanager.emoo.desktop.pages.enterurl.EnterNewDownloadWindow
@@ -34,6 +33,7 @@ import com.emoodownloadmanager.emoo.desktop.pages.settings.SettingWindow
 import com.emoodownloadmanager.emoo.desktop.pages.singleDownloadPage.ShowDownloadDialogs
 import com.emoodownloadmanager.emoo.desktop.pages.updater.ShowUpdaterDialog
 import com.emoodownloadmanager.emoo.desktop.pages.videoquality.ToolDownloadNotification
+import com.emoodownloadmanager.emoo.desktop.pages.videoquality.VideoQualityDialog
 import com.emoodownloadmanager.emoo.desktop.ui.configurable.comon.CommonConfigurableRenderersForDesktop
 import com.emoodownloadmanager.emoo.desktop.ui.configurable.platform.PlatformConfigurableRenderersForDesktop
 import com.emoodownloadmanager.emoo.desktop.ui.widget.ShowMessageDialogs
@@ -67,8 +67,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 import kotlin.time.Duration.Companion.seconds
-import com.emoodownloadmanager.emoo.desktop.pages.videoquality.VideoQualityDialog
-import com.emoodownloadmanager.emoo.desktop.pages.videoquality.VideoJobsNotification
 
 object Ui : KoinComponent {
     val scope: CoroutineScope by inject()
@@ -130,14 +128,12 @@ object Ui : KoinComponent {
                 NewQueueDialog(appComponent)
                 ShowMessageDialogs(appComponent)
                 ShowOpenSourceLibraries(appComponent)
-                ShowTranslators(appComponent)
                 ConfirmExit(appComponent)
                 PowerActionAlert(appComponent)
                 PerHostSettingsWindow(appComponent)
                 DownloadErrorDialog(appComponent)
                 VideoQualityDialog(appComponent)
                 ToolDownloadNotification(appComponent)
-                VideoJobsNotification(appComponent)
             }
         }
     }
@@ -151,7 +147,7 @@ private fun ProvideLocalProviders(
     appComponent: AppComponent,
     notificationManager: NotificationManager,
     globalAppExceptionHandler: GlobalAppExceptionHandler,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val theme by themeManager.currentThemeColor.collectAsState()
     val fontFamily by fontManager.currentFontFamily.collectAsState()

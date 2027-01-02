@@ -110,7 +110,6 @@ class AppComponent(
     EnterNewURLDialogManager,
     SettingsPageManager,
     OpenSourceLibrariesPageManager,
-    TranslatorsPageManager,
     AboutPageManager,
     BatchDownloadPageManager,
     ExitApplicationRequestManager,
@@ -1092,7 +1091,7 @@ class AppComponent(
 
     fun startNewDownloads(
         items: List<NewDownloadItemProps>,
-        categorySelectionMode: CategorySelectionMode??,
+        categorySelectionMode: CategorySelectionMode?,
     ): Deferred<List<Long>> {
         return scope.launchWithDeferred {
             downloadSystem.addDownload(
@@ -1146,14 +1145,6 @@ class AppComponent(
 
     fun closeOpenSourceLibraries() {
         showOpenSourceLibraries.update { false }
-    }
-
-    override fun openTranslatorsPage() {
-        showTranslators.update { true }
-    }
-
-    override fun closeTranslatorsPage() {
-        showTranslators.update { false }
     }
 
     override fun openQueues(
@@ -1374,7 +1365,6 @@ class AppComponent(
 
     val showAboutPage = MutableStateFlow(false)
     val showOpenSourceLibraries = MutableStateFlow(false)
-    val showTranslators = MutableStateFlow(false)
     val theme = appRepository.theme
     val uiScale = appRepository.uiScale
 }
@@ -1397,4 +1387,3 @@ interface PowerActionManager {
 
     fun dismissPowerAction()
 }
-

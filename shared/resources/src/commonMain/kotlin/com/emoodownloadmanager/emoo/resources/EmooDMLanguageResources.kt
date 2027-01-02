@@ -23,7 +23,6 @@ object EmooDMLanguageResources {
                     getData = suspend { ResourceUtil.readResourceAsByteArray(it) }
                 )
             }
-
 }
 
 internal object ResourceUtil {
@@ -37,14 +36,5 @@ internal object ResourceUtil {
         return FileSystem.RESOURCES.read(path.toPath()) {
             readUtf8()
         }
-    }
-}
-
-
-
-object EmooDMResources {
-    fun getTranslatorsContent(): String {
-        return ResourceUtil
-            .readResourceAsString("com/emoodownloadmanager/emoo/resources/credits/translators.json")
     }
 }
