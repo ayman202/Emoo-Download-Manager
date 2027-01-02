@@ -23,6 +23,7 @@ plugins {
     id(Plugins.aboutLibrariesAndroid)
 }
 android {
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
     defaultConfig {
         minSdk = 26
