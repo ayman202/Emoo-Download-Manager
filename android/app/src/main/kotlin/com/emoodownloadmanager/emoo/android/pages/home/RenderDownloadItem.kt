@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,7 +16,15 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadJobStatus
+import com.emoodownloadmanager.emoo.downloader.monitor.CompletedDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.monitor.IDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.monitor.ProcessingDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.monitor.statusOrFinished
+import com.emoodownloadmanager.emoo.downloader.utils.ExceptionUtils
 import com.emoodownloadmanager.emoo.shared.singledownloadpage.createStatusStringWithReason
 import com.emoodownloadmanager.emoo.shared.ui.widget.CheckBox
 import com.emoodownloadmanager.emoo.shared.ui.widget.Text
@@ -23,15 +32,8 @@ import com.emoodownloadmanager.emoo.shared.util.*
 import com.emoodownloadmanager.emoo.shared.util.downloaderror.DownloadErrorReason
 import com.emoodownloadmanager.emoo.shared.util.ui.*
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myShapes
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadJobStatus
-import com.emoodownloadmanager.emoo.downloader.monitor.CompletedDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.monitor.IDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.monitor.ProcessingDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.monitor.statusOrFinished
-import com.emoodownloadmanager.emoo.downloader.utils.ExceptionUtils
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.datetime.TimeZone
@@ -43,7 +45,35 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
-private const val PROGRESS_HEIGHT = 6
+private const val PROGRESS_HEIGHT = 7
+
+@Composable
+private fun statusAccentColor(status: DownloadJobStatus): Color {
+    return when (status) {
+        is DownloadJobStatus.Finished -> myColors.success
+        is DownloadJobStatus.Canceled -> if (ExceptionUtils.isNormalCancellation(status.e)) {
+            myColors.warning
+        } else {
+            myColors.error
+        }
+        DownloadJobStatus.IDLE -> myColors.warning
+        is DownloadJobStatus.Retrying -> myColors.error
+        is DownloadJobStatus.PreparingFile -> myColors.info
+        DownloadJobStatus.Resuming,
+        DownloadJobStatus.Downloading,
+            -> myColors.primary
+    }
+}
+
+private fun itemPercent(itemState: IDownloadItemState): Int? {
+    return when (itemState) {
+        is CompletedDownloadItemState -> 100
+        is ProcessingDownloadItemState -> when (val status = itemState.status) {
+            is DownloadJobStatus.PreparingFile -> status.percent
+            else -> itemState.percent
+        }
+    }
+}
 
 @Composable
 fun RenderDownloadItem(
@@ -55,75 +85,136 @@ fun RenderDownloadItem(
     fileIconProvider: FileIconProvider,
     modifier: Modifier,
 ) {
-    Row(
-        modifier
-    ) {
-        WithContentColor(
-            myColors.onSurface,
+    val cardShape = RoundedCornerShape(18.dp)
+    val status = downloadItem.statusOrFinished()
+    val accent = statusAccentColor(status)
+    val isSelected = checked == true
+    val borderColor = if (isSelected) {
+        myColors.primary / 0.65f
+    } else {
+        myColors.onSurface / 0.08f
+    }
+
+    WithContentColor(myColors.onSurface) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(cardShape)
+                .background(myColors.surface)
+                .let {
+                    if (isSelected) {
+                        it.background(
+                            myColors.selectionGradient(0.16f, 0.05f, myColors.primary)
+                        )
+                    } else {
+                        it
+                    }
+                }
+                .border(if (isSelected) 1.5.dp else 1.dp, borderColor, cardShape)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                )
+                .padding(horizontal = 14.dp, vertical = 12.dp)
         ) {
-            Column(
-                Modifier
-                    .weight(1f)
-                    .let {
-                        if (checked == true) {
-                            val selectionColor = myColors.onBackground
-                            it.background(myColors.selectionGradient(0.15f, 0.03f, selectionColor))
-                        } else {
-                            it.border(1.dp, Color.Transparent)
-                        }
-                    }
-                    .combinedClickable(
-                        onClick = onClick,
-                        onLongClick = onLongClick,
-                    )
-                    .padding(16.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    AnimatedVisibility(
-                        checked != null
-                    ) {
-                        Row {
-                            val isChecked = checked ?: false
-                            CheckBox(
-                                value = isChecked,
-                                onValueChange = { onLongClick() },
-                                size = 18.dp,
-                            )
-                            Spacer(Modifier.width(8.dp))
-                        }
+                AnimatedVisibility(checked != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CheckBox(
+                            value = isSelected,
+                            onValueChange = { onLongClick() },
+                            size = 18.dp,
+                        )
+                        Spacer(Modifier.width(10.dp))
                     }
+                }
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(accent / 0.12f)
+                        .border(1.dp, accent / 0.22f, RoundedCornerShape(14.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
                     RenderFileIcon(
                         downloadItem = downloadItem,
                         fileIconProvider = fileIconProvider,
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Column(Modifier.weight(1f)) {
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
-                            downloadItem.name,
+                            text = downloadItem.name,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = myTextSizes.base,
+                            color = myColors.onSurface,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
                         )
-                        Spacer(Modifier.height(8.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RenderProgressBar(
-                                downloadItem, Modifier
-                                    .weight(1f)
-                                    .height(PROGRESS_HEIGHT.dp)
-                            )
-                            if (downloadItem is ProcessingDownloadItemState) {
-                                Spacer(Modifier.width(2.dp))
-                                RenderProgressLight(downloadItem)
-                            }
+                        Spacer(Modifier.width(8.dp))
+                        RenderPercentBadge(downloadItem, accent)
+                    }
+                    Spacer(Modifier.height(9.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RenderProgressBar(
+                            downloadItem,
+                            Modifier
+                                .weight(1f)
+                                .height(PROGRESS_HEIGHT.dp)
+                        )
+                        if (downloadItem is ProcessingDownloadItemState) {
+                            Spacer(Modifier.width(6.dp))
+                            RenderProgressLight(downloadItem)
                         }
                     }
                 }
-                Spacer(Modifier.height(8.dp))
-                RenderSubTexts(downloadItem, errorReason)
             }
+            Spacer(Modifier.height(10.dp))
+            RenderSubTexts(downloadItem, errorReason)
         }
+    }
+}
+
+@Composable
+private fun RenderPercentBadge(
+    itemState: IDownloadItemState,
+    accent: Color,
+) {
+    val percent = itemPercent(itemState)
+    val isFinished = itemState.statusOrFinished() is DownloadJobStatus.Finished
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(accent / 0.14f)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        if (isFinished) {
+            MyIcon(
+                MyIcons.check,
+                contentDescription = null,
+                modifier = Modifier.size(11.dp),
+                tint = accent,
+            )
+        }
+        Text(
+            text = if (percent != null) "$percent%" else "•••",
+            fontSize = myTextSizes.xs,
+            fontWeight = FontWeight.Bold,
+            color = accent,
+            maxLines = 1,
+        )
     }
 }
 
@@ -148,7 +239,7 @@ fun RenderProgressLight(itemState: IDownloadItemState) {
     }
     Box(
         modifier = Modifier
-            .size((PROGRESS_HEIGHT).dp)
+            .size(PROGRESS_HEIGHT.dp)
             .background(color, CircleShape),
     )
 }
@@ -157,7 +248,7 @@ fun RenderProgressLight(itemState: IDownloadItemState) {
 fun RenderSubTexts(itemState: IDownloadItemState, errorReason: DownloadErrorReason?) {
     CompositionLocalProvider(
         LocalTextStyle provides LocalTextStyle.current.copy(fontSize = myTextSizes.xs),
-        LocalContentAlpha provides 0.8f
+        LocalContentAlpha provides 0.78f
     ) {
         Box(
             Modifier.fillMaxWidth()
@@ -179,7 +270,7 @@ private fun RenderEta(itemState: ProcessingDownloadItemState, modifier: Modifier
             )
         }.orEmpty()
     }
-    Text(eta, modifier)
+    Text(eta, modifier, fontWeight = FontWeight.Medium)
 }
 
 @OptIn(ExperimentalTime::class)
@@ -243,6 +334,7 @@ fun RenderTextStatus(
         } else {
             LocalContentColor.current
         },
+        fontWeight = if (errorReason != null) FontWeight.SemiBold else FontWeight.Medium,
         modifier = modifier,
     )
 }
@@ -253,7 +345,12 @@ fun RenderSpeed(speed: Long, modifier: Modifier) {
     val speedString = remember(speed) {
         convertPositiveSpeedToHumanReadable(speed, target)
     }
-    Text(speedString, modifier)
+    Text(
+        text = speedString,
+        color = myColors.primary,
+        fontWeight = FontWeight.SemiBold,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -269,16 +366,12 @@ fun RenderLeftSubText(itemState: IDownloadItemState, modifier: Modifier) {
             convertPositiveSizeToHumanReadable(progress, sizeUnit, true)
         }
     }
-    val text = when {
-        else -> {
-            buildString {
-                progressStringOrNull?.let {
-                    append(it.rememberString())
-                    append("/")
-                }
-                append(totalSizeString.rememberString())
-            }
+    val text = buildString {
+        progressStringOrNull?.let {
+            append(it.rememberString())
+            append(" / ")
         }
+        append(totalSizeString.rememberString())
     }
     Row(
         modifier = modifier,
@@ -291,6 +384,7 @@ fun RenderLeftSubText(itemState: IDownloadItemState, modifier: Modifier) {
                 modifier = Modifier.size(12.dp),
                 tint = myColors.error,
             )
+            Spacer(Modifier.width(3.dp))
         }
         Text(text)
     }
@@ -305,7 +399,7 @@ private fun RenderFileIcon(
     MyIcon(
         icon = fileIconProvider.rememberIcon(downloadItem.name),
         contentDescription = null,
-        modifier = Modifier.size(24.dp),
+        modifier = Modifier.size(22.dp),
     )
 }
 
@@ -314,13 +408,7 @@ private fun RenderProgressBar(
     itemState: IDownloadItemState,
     modifier: Modifier,
 ) {
-    val progress = when (itemState) {
-        is CompletedDownloadItemState -> 100
-        is ProcessingDownloadItemState -> when (val status = itemState.status) {
-            is DownloadJobStatus.PreparingFile -> status.percent
-            else -> itemState.percent
-        }
-    }?.let {
+    val progress = itemPercent(itemState)?.let {
         it / 100f
     }
 
@@ -335,7 +423,6 @@ private fun RenderProgressBar(
 
         DownloadJobStatus.IDLE -> myColors.warningGradient
         is DownloadJobStatus.Retrying -> myColors.errorGradient
-        DownloadJobStatus.Finished -> myColors.successGradient
         is DownloadJobStatus.PreparingFile -> myColors.infoGradient
         DownloadJobStatus.Resuming,
         DownloadJobStatus.Downloading,
@@ -345,30 +432,22 @@ private fun RenderProgressBar(
     Box(
         modifier
             .fillMaxSize()
-            .clip(myShapes.defaultRounded)
+            .clip(CircleShape)
             .background(myColors.onBackground / 15)
     ) {
-        progress?.let { progress ->
+        progress?.let { p ->
             Box(
                 Modifier
-                    .clip(myShapes.defaultRounded)
+                    .clip(CircleShape)
                     .background(background)
                     .fillMaxHeight()
                     .fillMaxWidth(
                         animateFloatAsState(
-                            progress,
-                            tween(100, easing = LinearEasing)
+                            p,
+                            tween(120, easing = LinearEasing)
                         ).value
                     )
-            ) {
-//                if (status is DownloadJobStatus.Downloading) {
-//                    JetFade(
-//                        Modifier
-//                            .fillMaxSize()
-//                            .padding(end = 1.dp)
-//                    )
-//                }
-            }
+            )
         }
         if (progress == null && status is DownloadJobStatus.IsActive) {
             val anim = rememberInfiniteTransition()
@@ -396,6 +475,7 @@ private fun RenderProgressBar(
             ) {
                 Box(
                     Modifier
+                        .clip(CircleShape)
                         .background(background)
                         .fillMaxHeight()
                         .align(Alignment.CenterEnd)

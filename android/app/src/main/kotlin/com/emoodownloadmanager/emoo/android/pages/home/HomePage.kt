@@ -11,10 +11,14 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,6 +27,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,12 +40,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -53,8 +63,6 @@ import com.emoodownloadmanager.emoo.android.pages.qrcode.rememberQrCodeScannerLa
 import com.emoodownloadmanager.emoo.android.ui.menu.RenderMenuInSinglePage
 import com.emoodownloadmanager.emoo.android.ui.page.PageFooter
 import com.emoodownloadmanager.emoo.android.ui.page.PageUi
-import com.emoodownloadmanager.emoo.android.ui.page.PageHeader
-import com.emoodownloadmanager.emoo.android.ui.page.PageTitle
 import com.emoodownloadmanager.emoo.android.ui.page.rememberHeaderAlpha
 import com.emoodownloadmanager.emoo.android.util.AndroidIntentUtils
 import com.emoodownloadmanager.emoo.resources.Res
@@ -62,15 +70,20 @@ import com.emoodownloadmanager.emoo.shared.pages.home.BaseHomeComponent
 import com.emoodownloadmanager.emoo.shared.pages.home.CategoryDeletePromptState
 import com.emoodownloadmanager.emoo.shared.pages.home.ConfirmPromptState
 import com.emoodownloadmanager.emoo.shared.pages.home.DeletePromptState
+import com.emoodownloadmanager.emoo.shared.ui.widget.Text
 import com.emoodownloadmanager.emoo.shared.ui.widget.rememberMyComponentCustomRectPositionProvider
+import com.emoodownloadmanager.emoo.shared.util.LocalSpeedUnit
 import com.emoodownloadmanager.emoo.shared.util.OnFullyDismissed
 import com.emoodownloadmanager.emoo.shared.util.ResponsiveDialog
+import com.emoodownloadmanager.emoo.shared.util.convertPositiveSpeedToHumanReadable
+import com.emoodownloadmanager.emoo.shared.util.div
 import com.emoodownloadmanager.emoo.shared.util.mvi.HandleEffects
 import com.emoodownloadmanager.emoo.shared.util.rememberChild
 import com.emoodownloadmanager.emoo.shared.util.rememberResponsiveDialogState
+import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.mySpacings
+import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
 import com.emoodownloadmanager.emoo.util.compose.asStringSource
 import com.emoodownloadmanager.emoo.util.compose.modifiers.silentClickable
@@ -98,6 +111,8 @@ fun HomePage(component: HomeComponent) {
     }
     val lazyListState = rememberLazyListState()
     val downloadList by component.sortedDownloadList.collectAsState()
+    val activeCount by component.activeDownloadCountFlow.collectAsState()
+    val globalSpeed by component.globalSpeedFlow.collectAsState(0L)
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
     val direction = LocalLayoutDirection.current
@@ -185,28 +200,12 @@ fun HomePage(component: HomeComponent) {
                     density.run {
                         topPaddingInDp.toPx()
                     },
-                ).value * 0.75f
-                PageHeader(
-                    modifier = Modifier
-                        .background(
-                            myColors.background.copy(
-                                alpha = headerAlpha
-                            )
-                        )
-                        .statusBarsPadding()
-                        .padding(horizontal = mySpacings.largeSpace),
-                    leadingIcon = {
-                        MyIcon(
-                            MyIcons.appIcon,
-                            null,
-                            Modifier.size(mySpacings.iconSize),
-                        )
-                    },
-                    headerTitle = {
-                        PageTitle(
-                            myStringResource(Res.string.app_title)
-                        )
-                    }
+                ).value
+                FloatingHomeHeader(
+                    scrollFraction = headerAlpha,
+                    activeCount = activeCount,
+                    totalCount = downloadList.size,
+                    globalSpeed = globalSpeed,
                 )
             },
             footer = {
@@ -272,7 +271,7 @@ fun HomePage(component: HomeComponent) {
                             Brush.verticalGradient(
                                 listOf(
                                     Color.Transparent,
-                                    myColors.background,
+                                    myColors.background / 0.92f,
                                 )
                             )
                         )
@@ -337,6 +336,123 @@ fun HomePage(component: HomeComponent) {
             data = it,
             onClose = component::closeQRCodeScreen
         )
+    }
+}
+
+@Composable
+private fun FloatingHomeHeader(
+    scrollFraction: Float,
+    activeCount: Int,
+    totalCount: Int,
+    globalSpeed: Long,
+) {
+    val speedUnit = LocalSpeedUnit.current
+    val speedText = remember(globalSpeed, speedUnit) {
+        if (globalSpeed > 0L) {
+            convertPositiveSpeedToHumanReadable(globalSpeed, speedUnit)
+        } else {
+            null
+        }
+    }
+    val cardShape = RoundedCornerShape(22.dp)
+    val bgAlpha = (0.88f + scrollFraction * 0.10f).coerceIn(0f, 1f)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        myColors.background / 0.94f,
+                        myColors.background / 0.55f,
+                        Color.Transparent,
+                    )
+                )
+            )
+            .statusBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow((2f + scrollFraction * 6f).dp, cardShape)
+                .clip(cardShape)
+                .background(myColors.surface / bgAlpha)
+                .border(1.dp, myColors.onSurface / 0.10f, cardShape)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(myColors.background / 0.65f)
+                    .border(1.dp, myColors.onSurface / 0.08f, RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                MyIcon(
+                    MyIcons.appIcon,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(RoundedCornerShape(8.dp)),
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = myStringResource(Res.string.app_title),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = myTextSizes.lg,
+                    color = myColors.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                WithContentAlpha(0.65f) {
+                    val subtitle = if (activeCount > 0) {
+                        "$activeCount ${myStringResource(Res.string.downloading)}"
+                    } else {
+                        "$totalCount"
+                    }
+                    Text(
+                        text = subtitle,
+                        fontSize = myTextSizes.xs,
+                        color = if (activeCount > 0) myColors.primary else myColors.onSurface,
+                        fontWeight = if (activeCount > 0) FontWeight.SemiBold else FontWeight.Normal,
+                        maxLines = 1,
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = activeCount > 0 && speedText != null,
+                enter = fadeIn(),
+                exit = fadeOut(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(myColors.primary / 0.14f)
+                        .border(1.dp, myColors.primary / 0.30f, CircleShape)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    MyIcon(
+                        MyIcons.speed,
+                        contentDescription = null,
+                        modifier = Modifier.size(13.dp),
+                        tint = myColors.primary,
+                    )
+                    Text(
+                        text = speedText.orEmpty(),
+                        fontSize = myTextSizes.xs,
+                        fontWeight = FontWeight.SemiBold,
+                        color = myColors.primary,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -33,10 +35,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.emoodownloadmanager.emoo.android.pages.home.sections.sort.DownloadSortBy
+import com.emoodownloadmanager.emoo.downloader.db.QueueModel
 import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.shared.ui.widget.MyTextField
 import com.emoodownloadmanager.emoo.shared.ui.widget.sort.Sort
@@ -44,9 +46,7 @@ import com.emoodownloadmanager.emoo.shared.util.div
 import com.emoodownloadmanager.emoo.shared.util.ui.LocalContentColor
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myShapes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.downloader.db.QueueModel
 import com.emoodownloadmanager.emoo.util.compose.IconSource
 import com.emoodownloadmanager.emoo.util.compose.StringSource
 import com.emoodownloadmanager.emoo.util.compose.asStringSource
@@ -67,17 +67,18 @@ fun BottomNavigation(
     val isShowingAddMenu by component.isAddMenuShowing.collectAsState()
     Row(
         modifier
-            .padding(16.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val shape = myShapes.defaultRounded
+        val shape = RoundedCornerShape(28.dp)
         Box(
             Modifier
                 .weight(1f)
+                .heightIn(min = 58.dp)
                 .height(IntrinsicSize.Max)
-                .shadow(4.dp, shape)
+                .shadow(10.dp, shape)
                 .clip(shape)
-                .border(1.dp, myColors.onSurface / 0.1f, shape)
+                .border(1.dp, myColors.onSurface / 0.10f, shape)
                 .background(myColors.surface)
         ) {
             AnimatedContent(
@@ -86,7 +87,8 @@ fun BottomNavigation(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .height(IntrinsicSize.Max),
+                        .height(IntrinsicSize.Max)
+                        .padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (it) {
@@ -110,7 +112,7 @@ fun BottomNavigation(
             shouldShowMainButton
         ) {
             Row {
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(10.dp))
                 Column {
                     RenderAddMenu(component)
                     MainBottonNavigationItem(
@@ -207,14 +209,9 @@ fun RowScope.DefaultItems(
             component.setIsShowingSearch(true)
         },
         modifier = modifier,
-        isSelected = false, // search bar replaced with total bottomNavigation
+        isSelected = false,
     )
-    Spacer(
-        Modifier
-            .fillMaxHeight()
-            .width(1.dp)
-            .background(myColors.onSurface / 0.1f)
-    )
+    DockDivider()
     val filterMode = component.filterMode.value
     when (filterMode) {
         is HomeComponent.FilterMode.Queue -> {
@@ -243,12 +240,7 @@ fun RowScope.DefaultItems(
             )
         }
     }
-    Spacer(
-        Modifier
-            .fillMaxHeight()
-            .width(1.dp)
-            .background(myColors.onSurface / 0.1f)
-    )
+    DockDivider()
     when (filterMode) {
         is HomeComponent.FilterMode.Status -> {
             SortIndicator(
@@ -265,6 +257,17 @@ fun RowScope.DefaultItems(
             ToggleQueueStatus(component, filterMode.queue)
         }
     }
+}
+
+@Composable
+private fun DockDivider() {
+    Box(
+        Modifier
+            .padding(horizontal = 2.dp)
+            .height(24.dp)
+            .width(1.dp)
+            .background(myColors.onSurface / 0.12f)
+    )
 }
 
 @Composable
@@ -304,30 +307,21 @@ private fun MainBottonNavigationItem(
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
-    Box(modifier) {
-        val shape = myShapes.defaultRounded
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = modifier
+            .size(58.dp)
+            .shadow(10.dp, shape)
+            .clip(shape)
+            .background(myColors.primaryGradient)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
         MyIcon(
             icon = icon,
             contentDescription = contentDescription.rememberString(),
-            modifier = Modifier
-                .shadow(4.dp, shape)
-                .border(
-                    1.dp,
-                    myColors.primaryGradient,
-                    shape,
-                )
-                .clip(shape)
-                .background(myColors.surface)
-                .background(
-                    Brush.linearGradient(
-                        myColors.primaryGradientColors.map {
-                            it / 0.25f
-                        }
-                    )
-                )
-                .clickable(onClick = onClick)
-                .padding(BottomNavigationConstants.DEFAULT_ICON_PADDING.dp)
-                .size(BottomNavigationConstants.DEFAULT_ICON_SIZE.dp)
+            modifier = Modifier.size(22.dp),
+            tint = myColors.onPrimaryGradient,
         )
     }
 }
@@ -340,16 +334,23 @@ private fun BottonNavigationItem(
     modifier: Modifier,
     isSelected: Boolean,
 ) {
-    Box(modifier) {
+    val itemShape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = modifier
+            .padding(vertical = 4.dp)
+            .clip(itemShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        BottomNavigationSelectedIndicator(isSelected)
         MyIcon(
             icon = icon,
             contentDescription = contentDescription.rememberString(),
             modifier = Modifier
                 .clickable(onClick = onClick)
-                .padding(BottomNavigationConstants.DEFAULT_ICON_PADDING.dp)
-                .size(BottomNavigationConstants.DEFAULT_ICON_SIZE.dp)
+                .padding(horizontal = 14.dp, vertical = 14.dp)
+                .size(BottomNavigationConstants.DEFAULT_ICON_SIZE.dp),
+            tint = if (isSelected) myColors.primary else LocalContentColor.current,
         )
-        BottomNavigationSelectedIndicator(isSelected)
     }
 }
 
@@ -358,25 +359,14 @@ fun BoxScope.BottomNavigationSelectedIndicator(
     isSelected: Boolean,
 ) {
     if (isSelected) {
+        val pillShape = RoundedCornerShape(18.dp)
         Box(
             Modifier
                 .matchParentSize()
-                .background(
-                    Brush.horizontalGradient(
-                        colors = myColors.primaryGradientColors.map { it / 0.15f }
-                    )
-                )
-        )
-        Box(
-            Modifier
-                .matchParentSize()
-                .wrapContentHeight(Alignment.Bottom)
-                .height(1.dp)
-                .background(
-                    Brush.horizontalGradient(
-                        myColors.primaryGradientColors
-                    )
-                )
+                .padding(3.dp)
+                .clip(pillShape)
+                .background(myColors.primary / 0.16f)
+                .border(1.dp, myColors.primary / 0.35f, pillShape)
         )
     }
 }
@@ -391,26 +381,30 @@ private fun SortIndicator(
     val totalIcon = BottomNavigationConstants.DEFAULT_ICON_SIZE
     val iconSize = (totalIcon * 0.7)
     val sortDirectionSize = totalIcon - iconSize
+    val itemShape = RoundedCornerShape(20.dp)
     Box(
         modifier
-            .clickable(onClick = onClick)
+            .padding(vertical = 4.dp)
+            .clip(itemShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
+        BottomNavigationSelectedIndicator(isSelected)
         Column(
             Modifier
                 .padding(
-                    vertical = BottomNavigationConstants.DEFAULT_ICON_PADDING.dp,
-                    horizontal = (BottomNavigationConstants.DEFAULT_ICON_PADDING + (sortDirectionSize / 2)).dp
+                    vertical = 12.dp,
+                    horizontal = (14 + (sortDirectionSize / 2)).dp
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val color = LocalContentColor.current
+            val color = if (isSelected) myColors.primary else LocalContentColor.current
             val activeAlpha = color / 0.75f
             if (sort.isAscending()) {
                 MyIcon(
                     MyIcons.sortUp,
                     null,
-                    Modifier
-                        .size(sortDirectionSize.dp),
+                    Modifier.size(sortDirectionSize.dp),
                     tint = activeAlpha
                 )
             }
@@ -418,18 +412,17 @@ private fun SortIndicator(
                 sort.cell.icon,
                 null,
                 Modifier.size(iconSize.dp),
+                tint = color,
             )
             if (sort.isDescending()) {
                 MyIcon(
                     MyIcons.sortDown,
                     null,
-                    Modifier
-                        .size(sortDirectionSize.dp),
+                    Modifier.size(sortDirectionSize.dp),
                     tint = activeAlpha
                 )
             }
         }
-        BottomNavigationSelectedIndicator(isSelected)
     }
 }
 
