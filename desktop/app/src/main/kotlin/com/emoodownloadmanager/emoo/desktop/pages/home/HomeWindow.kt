@@ -45,7 +45,7 @@ private fun HomeWindow(
             sizeProvider = WindowSizeProvider.Fixed(
                 size = size,
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         ),
         initialPlacement = if (isMaximized) {
             WindowPlacement.Maximized

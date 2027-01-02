@@ -34,7 +34,7 @@ private fun BatchDownloadWindow(desktopBatchDownloadComponent: DesktopBatchDownl
                     size = DpSize(500.dp, 420.dp)
                         .applyUiScale(LocalUiScale.current),
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         ),
         onCloseRequest = desktopBatchDownloadComponent.onClose,

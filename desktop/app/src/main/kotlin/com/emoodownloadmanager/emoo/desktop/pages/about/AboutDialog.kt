@@ -48,7 +48,7 @@ fun AboutDialog(
                     DpSize(620.dp, 340.dp)
                         .applyUiScale(LocalUiScale.current)
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             ),
         ),
         onCloseRequest = onClose,

@@ -33,7 +33,7 @@ fun PerHostSettingsWindow(
                     )
                         .applyUiScale(LocalUiScale.current)
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         )
         CustomWindow(

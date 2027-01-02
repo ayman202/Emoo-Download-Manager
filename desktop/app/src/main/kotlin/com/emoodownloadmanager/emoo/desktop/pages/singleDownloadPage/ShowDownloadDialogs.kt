@@ -123,7 +123,7 @@ private fun CompletedWindow(
                     width = defaultWidth.dp
                 ).applyUiScale(uiScale)
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
     )
     CustomWindow(
@@ -185,7 +185,7 @@ private fun ProgressWindow(
                 height = h.dp,
                 width = w.dp,
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
     )
     CustomWindow(

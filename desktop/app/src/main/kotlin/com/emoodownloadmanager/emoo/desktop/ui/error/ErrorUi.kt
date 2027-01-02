@@ -37,7 +37,7 @@ fun ErrorWindow(
                 sizeProvider = WindowSizeProvider.Fixed(
                     size = DpSize(500.dp, 400.dp)
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         ),
         alwaysOnTop = true,

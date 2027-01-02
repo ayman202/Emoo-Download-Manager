@@ -32,7 +32,7 @@ fun ShowUpdaterDialog(updaterComponent: UpdateComponent) {
                     sizeProvider = WindowSizeProvider.Fixed(
                         size = DpSize(500.dp, 400.dp).applyUiScale(uiScale),
                     ),
-                    positionProvider = WindowPositionProvider.CenteredOnScreen
+                    positionProvider = WindowPositionProvider.CenteredInScreenBounds
                 )
             ),
             onCloseRequest = closeUpdatePage,

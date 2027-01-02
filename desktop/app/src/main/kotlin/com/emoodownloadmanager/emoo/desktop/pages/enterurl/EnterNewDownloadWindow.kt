@@ -37,7 +37,7 @@ private fun EnterNewDownloadWindow(
                 size = DpSize(400.dp, 150.dp)
                     .applyUiScale(LocalUiScale.current),
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
     )
     CustomWindow(

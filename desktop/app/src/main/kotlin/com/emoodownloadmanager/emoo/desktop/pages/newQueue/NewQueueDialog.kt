@@ -28,7 +28,7 @@ fun NewQueueDialog(
                         size = DpSize(width = 300.dp, height = 130.dp)
                             .applyUiScale(LocalUiScale.current),
                     ),
-                    positionProvider = WindowPositionProvider.CenteredOnScreen
+                    positionProvider = WindowPositionProvider.CenteredInScreenBounds
                 )
             ),
             resizable = false,

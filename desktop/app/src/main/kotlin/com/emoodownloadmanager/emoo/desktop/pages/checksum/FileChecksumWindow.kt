@@ -37,7 +37,7 @@ fun FileChecksumWindow(
             sizeProvider = WindowSizeProvider.Fixed(
                 size = DpSize(900.dp, 400.dp).applyUiScale(uiScale)
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
     )
     CustomWindow(

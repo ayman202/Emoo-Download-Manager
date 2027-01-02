@@ -69,7 +69,7 @@ fun DownloadQRWindow(
                     size = DpSize(width = 400.dp, height = 450.dp)
                         .applyUiScale(LocalUiScale.current),
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         ),
         windowController = rememberWindowController(

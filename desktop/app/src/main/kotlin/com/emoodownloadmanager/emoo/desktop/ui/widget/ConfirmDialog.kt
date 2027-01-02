@@ -55,7 +55,7 @@ fun ConfirmDialog(
             sizeProvider = WindowSizeProvider.Fixed(
                 size = DpSize(w.dp, h.dp),
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
 
 

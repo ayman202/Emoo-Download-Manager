@@ -65,7 +65,7 @@ private fun VideoQualityDialog(
                     size = DpSize(520.dp, 560.dp)
                         .applyUiScale(LocalUiScale.current),
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         ),
         onCloseRequest = component.onClose,

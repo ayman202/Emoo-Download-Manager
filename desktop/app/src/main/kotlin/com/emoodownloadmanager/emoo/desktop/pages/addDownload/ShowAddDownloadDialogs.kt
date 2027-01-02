@@ -67,7 +67,7 @@ private fun AddDownloadWindow(
                     sizeProvider = WindowSizeProvider.Fixed(
                         size = size
                     ),
-                    positionProvider = WindowPositionProvider.CenteredOnScreen
+                    positionProvider = WindowPositionProvider.CenteredInScreenBounds
                 )
             )
             CustomWindow(
@@ -97,7 +97,7 @@ private fun AddDownloadWindow(
                         height = h.dp,
                         width = w.dp,
                     ),
-                    positionProvider = WindowPositionProvider.CenteredOnScreen
+                    positionProvider = WindowPositionProvider.CenteredInScreenBounds
                 )
             )
             CustomWindow(

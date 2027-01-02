@@ -38,7 +38,7 @@ private fun SettingWindow(
             sizeProvider = WindowSizeProvider.Fixed(
                 size = settingsComponent.windowSize.value,
             ),
-            positionProvider = WindowPositionProvider.CenteredOnScreen
+            positionProvider = WindowPositionProvider.CenteredInScreenBounds
         )
     )
     LaunchedEffect(windowState.sizeOrNull) {

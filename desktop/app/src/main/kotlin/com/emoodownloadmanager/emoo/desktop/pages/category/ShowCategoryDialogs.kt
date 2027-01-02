@@ -39,7 +39,7 @@ private fun CategoryDialog(
                 sizeProvider = WindowSizeProvider.Fixed(
                     size = DpSize(350.dp, 400.dp).applyUiScale(LocalUiScale.current),
                 ),
-                positionProvider = WindowPositionProvider.CenteredOnScreen
+                positionProvider = WindowPositionProvider.CenteredInScreenBounds
             )
         ),
         windowController = rememberWindowController(
