@@ -23,8 +23,9 @@ plugins {
     id(Plugins.aboutLibrariesAndroid)
 }
 android {
-    compileSdk { version = release(37) { minorApiLevel = 2 } }
     val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
+    compileSdk { version = release(compileSdkVersion) { minorApiLevel = 2 } }
+
     defaultConfig {
         minSdk = 26
         targetSdk = compileSdkVersion
@@ -32,7 +33,7 @@ android {
         versionCode = getAppVersion().convertToVersionCode()
         versionName = getAppVersionString()
     }
-    compileSdk = compileSdkVersion
+    compileSdk = compileSdk
     namespace = "com.emoodownloadmanager.emoo.android"
     buildTypes {
         debug {

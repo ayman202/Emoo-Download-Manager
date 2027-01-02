@@ -22,6 +22,8 @@ fun myMarkdownColors(): DefaultMarkdownColors {
         dividerColor = currentColor.copy(alpha = 0.1f),
         inlineCodeBackground = myColors.surface,
         tableBackground = Color.Transparent,
+        highlightText = currentColor,
+        highlightBackground = myColors.primary.copy(alpha = 0.22f),
     )
 }
 
