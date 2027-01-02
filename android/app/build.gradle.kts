@@ -24,7 +24,11 @@ plugins {
 }
 android {
     val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
-    compileSdk { version = release(compileSdkVersion) { minorApiLevel = 2 } }
+    compileSdk {
+        version = release(compileSdkVersion) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         minSdk = 26
@@ -33,9 +37,12 @@ android {
         versionCode = getAppVersion().convertToVersionCode()
         versionName = getAppVersionString()
     }
-    compileSdk = compileSdk
     namespace = "com.emoodownloadmanager.emoo.android"
     buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+        }
         debug {
             applicationIdSuffix = ".debug"
             resValue("string", "app_short_name", "Emoo DM - Debug")
@@ -54,12 +61,12 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.decompose.jbCompose)
     implementation(libs.aboutLibraries.core)
-    
+
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.compose)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.zxing.core)
-    
+
     implementation(project(":shared:app"))
     ksp(libs.arrow.opticKsp)
 }
