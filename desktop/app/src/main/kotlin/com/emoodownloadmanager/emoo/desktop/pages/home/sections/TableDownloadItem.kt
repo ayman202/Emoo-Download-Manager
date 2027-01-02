@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -13,9 +14,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadJobStatus
+import com.emoodownloadmanager.emoo.downloader.monitor.CompletedDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.monitor.IDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.monitor.ProcessingDownloadItemState
+import com.emoodownloadmanager.emoo.downloader.utils.ExceptionUtils
 import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.shared.ui.widget.CheckBox
 import com.emoodownloadmanager.emoo.shared.ui.widget.Text
@@ -26,11 +32,6 @@ import com.emoodownloadmanager.emoo.shared.util.ui.LocalContentColor
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadJobStatus
-import com.emoodownloadmanager.emoo.downloader.monitor.CompletedDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.monitor.IDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.monitor.ProcessingDownloadItemState
-import com.emoodownloadmanager.emoo.downloader.utils.ExceptionUtils
 import com.emoodownloadmanager.emoo.util.compose.resources.MyStringResource
 import com.emoodownloadmanager.emoo.util.compose.resources.myStringResource
 import kotlinx.coroutines.delay
@@ -73,7 +74,7 @@ fun CheckCell(
         modifier = Modifier.focusProperties {
             canFocus = false
         },
-        size = 12.dp,
+        size = 13.dp,
     )
 }
 
@@ -87,27 +88,37 @@ fun NameCell(
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MyIcon(
-            icon = fileIcon,
-            modifier = Modifier.size(16.dp),
-            contentDescription = null,
-//            tint = LocalContentColor.current / 75
-        )
-        Spacer(Modifier.width(6.dp))
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(myColors.surface)
+                .border(1.dp, myColors.onSurface / 0.08f, RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            MyIcon(
+                icon = fileIcon,
+                modifier = Modifier.size(16.dp),
+                contentDescription = null,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
         Column {
             Text(
                 text = itemState.name,
                 maxLines = 1,
                 fontSize = myTextSizes.base,
+                fontWeight = FontWeight.Medium,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                category?.name ?: myStringResource(Res.string.general), maxLines = 1, fontSize = myTextSizes.xs,
-                color = LocalContentColor.current / 50
+                category?.name ?: myStringResource(Res.string.general),
+                maxLines = 1,
+                fontSize = myTextSizes.xs,
+                color = LocalContentColor.current / 0.55f,
             )
         }
     }
-
 }
 
 @Composable
@@ -159,7 +170,6 @@ fun DateCell(
         useRelativeDateTime,
     ) {
         if (date <= 0L) {
-            // don't show date for 0 and negative values
             dateString = ""
             return@LaunchedEffect
         }
@@ -183,7 +193,6 @@ fun DateCell(
         fontSize = myTextSizes.base,
         overflow = TextOverflow.Ellipsis,
     )
-
 }
 
 @Composable
@@ -212,6 +221,8 @@ fun SpeedCell(
                 ),
                 maxLines = 1,
                 fontSize = myTextSizes.base,
+                fontWeight = FontWeight.SemiBold,
+                color = myColors.primary,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -310,8 +321,7 @@ fun StatusCell(
                     )
                 }
 
-                DownloadJobStatus.Finished,
-                    -> SimpleStatus(
+                DownloadJobStatus.Finished -> StatusBadge(
                     myStringResource(itemState.status.toStringResource()),
                     myColors.success,
                 )
@@ -319,89 +329,70 @@ fun StatusCell(
         }
 
         is CompletedDownloadItemState -> {
-            SimpleStatus(
+            StatusBadge(
                 myStringResource(Res.string.finished),
                 myColors.success,
             )
         }
     }
-
 }
 
 @Composable
 private fun DownloadJobStatus.toStringResource(): MyStringResource {
     return when (this) {
-        is DownloadJobStatus.Canceled -> {
-            Res.string.canceled
-        }
-
-        DownloadJobStatus.Downloading -> {
-            Res.string.downloading
-        }
-
-        DownloadJobStatus.Finished -> {
-            Res.string.finished
-        }
-
-        DownloadJobStatus.IDLE -> {
-            Res.string.idle
-        }
-
-        is DownloadJobStatus.PreparingFile -> {
-            Res.string.preparing_file
-        }
-
-        DownloadJobStatus.Resuming -> {
-            Res.string.resuming
-        }
-
-        is DownloadJobStatus.Retrying -> {
-            Res.string.retrying
-        }
+        is DownloadJobStatus.Canceled -> Res.string.canceled
+        DownloadJobStatus.Downloading -> Res.string.downloading
+        DownloadJobStatus.Finished -> Res.string.finished
+        DownloadJobStatus.IDLE -> Res.string.idle
+        is DownloadJobStatus.PreparingFile -> Res.string.preparing_file
+        DownloadJobStatus.Resuming -> Res.string.resuming
+        is DownloadJobStatus.Retrying -> Res.string.retrying
     }
 }
 
 private fun DownloadProgressStatus.toStringResource(): MyStringResource {
     return when (this) {
-        DownloadProgressStatus.Added -> {
-            Res.string.added
-        }
-
-        DownloadProgressStatus.Error -> {
-            Res.string.error
-        }
-
-        DownloadProgressStatus.Paused -> {
-            Res.string.paused
-        }
-
-        DownloadProgressStatus.CreatingFile -> {
-            Res.string.creating_file
-        }
-
-        DownloadProgressStatus.Resuming -> {
-            Res.string.resuming
-        }
-
-        DownloadProgressStatus.Downloading -> {
-            Res.string.downloading
-        }
-
-        DownloadProgressStatus.Retrying -> {
-            Res.string.retrying
-        }
+        DownloadProgressStatus.Added -> Res.string.added
+        DownloadProgressStatus.Error -> Res.string.error
+        DownloadProgressStatus.Paused -> Res.string.paused
+        DownloadProgressStatus.CreatingFile -> Res.string.creating_file
+        DownloadProgressStatus.Resuming -> Res.string.resuming
+        DownloadProgressStatus.Downloading -> Res.string.downloading
+        DownloadProgressStatus.Retrying -> Res.string.retrying
     }
+}
+
+@Composable
+private fun StatusBadge(
+    string: String,
+    color: Color,
+) {
+    Text(
+        text = string,
+        maxLines = 1,
+        fontSize = myTextSizes.xs,
+        fontWeight = FontWeight.SemiBold,
+        overflow = TextOverflow.Ellipsis,
+        color = color,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(color / 0.14f)
+            .border(1.dp, color / 0.25f, CircleShape)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }
 
 @Composable
 private fun SimpleStatus(
     string: String,
-    color: Color = LocalContentColor.current
+    color: Color = LocalContentColor.current,
+    fontWeight: FontWeight = FontWeight.Medium,
 ) {
     Text(
         text = string,
         maxLines = 1,
-        fontSize = myTextSizes.base,
+        fontSize = myTextSizes.sm,
+        fontWeight = fontWeight,
         overflow = TextOverflow.Ellipsis,
         color = color,
     )
@@ -443,9 +434,9 @@ private fun ProgressAndPercent(
     if (isError && errorReason != null) {
         statusString = errorReason.title
     }
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         val statusText = if (gotAnyProgress) {
-            "${percent ?: "."}% $statusString"
+            "${percent ?: "."}%  $statusString"
         } else {
             statusString
         }
@@ -455,13 +446,15 @@ private fun ProgressAndPercent(
                 myColors.error
             } else {
                 LocalContentColor.current
-            }
+            },
+            fontWeight = if (isError || status == DownloadProgressStatus.Downloading) {
+                FontWeight.SemiBold
+            } else {
+                FontWeight.Medium
+            },
         )
         if (status != DownloadProgressStatus.Added) {
-            Spacer(Modifier.height(2.5.dp))
-            ProgressStatus(
-                percent, background
-            )
+            ProgressStatus(percent, background)
         }
     }
 }
@@ -475,20 +468,20 @@ private fun ProgressStatus(
         Modifier
             .fillMaxWidth()
             .clip(CircleShape)
-            .border(Dp.Hairline, myColors.onSurface / 0.1f, CircleShape)
-            .background(myColors.surface)
+            .background(myColors.onSurface / 0.12f)
     ) {
         if (percent != null) {
             val w = (percent / 100f).coerceIn(0f..1f)
             Spacer(
                 Modifier
-                    .height(5.dp)
+                    .height(6.dp)
                     .fillMaxWidth(
                         animateFloatAsState(
                             w,
-                            tween(100)
+                            tween(120)
                         ).value
                     )
+                    .clip(CircleShape)
                     .background(background)
             )
         }

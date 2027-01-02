@@ -1,6 +1,5 @@
 package com.emoodownloadmanager.emoo.desktop.pages.home.sections.queue
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -8,12 +7,13 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.PointerMatcher
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -46,9 +46,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.emoodownloadmanager.emoo.desktop.pages.home.HomeComponent
-import com.emoodownloadmanager.emoo.shared.pages.home.queue.QueueActions
 import com.emoodownloadmanager.emoo.desktop.pages.home.dropDownloadItemsHere
+import com.emoodownloadmanager.emoo.downloader.db.QueueModel
+import com.emoodownloadmanager.emoo.downloader.queue.DownloadQueue
 import com.emoodownloadmanager.emoo.resources.Res
+import com.emoodownloadmanager.emoo.shared.pages.home.queue.QueueActions
 import com.emoodownloadmanager.emoo.shared.ui.widget.DelayedTooltipPopup
 import com.emoodownloadmanager.emoo.shared.ui.widget.ExpandableItem
 import com.emoodownloadmanager.emoo.shared.ui.widget.Text
@@ -59,12 +61,9 @@ import com.emoodownloadmanager.emoo.shared.util.ui.LocalContentColor
 import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myShapes
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.mySpacings
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.downloader.db.QueueModel
-import com.emoodownloadmanager.emoo.downloader.queue.DownloadQueue
 import com.emoodownloadmanager.emoo.util.compose.action.MenuItem
 import com.emoodownloadmanager.emoo.util.compose.asStringSource
 import com.emoodownloadmanager.emoo.util.compose.resources.myStringResource
@@ -75,10 +74,9 @@ internal fun QueuesSection(
     modifier: Modifier,
     component: HomeComponent,
 ) {
-
     val currentSelectedQueue = component.filterState.queueFilter
     val queues by component.queueManager.queues.collectAsState()
-    val clipShape = myShapes.defaultRounded
+    val clipShape = RoundedCornerShape(16.dp)
     val showQueueOption by component.queueActions.collectAsState()
 
     fun showQueueOption(downloadQueue: DownloadQueue?) {
@@ -90,12 +88,15 @@ internal fun QueuesSection(
     }
 
     val (isExpanded, setExpanded) = remember { mutableStateOf(true) }
+    val headerInteractionSource = remember { MutableInteractionSource() }
+    val isHeaderHovered by headerInteractionSource.collectIsHoveredAsState()
     Column(
         modifier
             .padding(start = 16.dp)
             .clip(clipShape)
-            .border(1.dp, myColors.surface, clipShape)
-            .padding(1.dp),
+            .background(myColors.surface / 0.55f)
+            .border(1.dp, myColors.onSurface / 0.08f, clipShape)
+            .padding(6.dp),
     ) {
         ExpandableItem(
             isExpanded = isExpanded,
@@ -108,6 +109,11 @@ internal fun QueuesSection(
             header = {
                 Box(
                     Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .hoverable(headerInteractionSource)
+                        .background(
+                            if (isHeaderHovered) myColors.onSurface / 0.06f else Color.Transparent
+                        )
                         .height(IntrinsicSize.Max)
                         .clickable(
                             onClick = {
@@ -116,37 +122,38 @@ internal fun QueuesSection(
                         )
                 ) {
                     Row(
-                        Modifier.padding(vertical = 4.dp)
-                            .padding(start = 16.dp)
-                            .padding(end = 2.dp),
+                        Modifier.padding(vertical = 6.dp, horizontal = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        WithContentAlpha(0.75f) {
+                        WithContentAlpha(0.85f) {
                             MyIcon(
                                 MyIcons.queue,
                                 null,
                                 Modifier.size(mySpacings.iconSize)
                             )
-                            Spacer(Modifier.width(4.dp))
+                            Spacer(Modifier.width(8.dp))
                             Text(
                                 myStringResource(Res.string.queues),
                                 Modifier.weight(1f),
-                                fontWeight = FontWeight.Normal,
-                                fontSize = myTextSizes.lg,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = myTextSizes.base,
                                 overflow = TextOverflow.Ellipsis,
                                 maxLines = 1,
                             )
                             MyIcon(
-                                MyIcons.up, null, Modifier
-                                    .fillMaxHeight().wrapContentHeight()
+                                MyIcons.up,
+                                null,
+                                Modifier
+                                    .fillMaxHeight()
+                                    .wrapContentHeight()
                                     .clip(CircleShape)
-                                    .size(24.dp)
+                                    .size(22.dp)
                                     .clickable {
                                         setExpanded(!isExpanded)
                                     }
-                                    .padding(6.dp)
-                                    .width(16.dp)
-                                    .rotate(if (isExpanded) 0f else 180f))
+                                    .padding(5.dp)
+                                    .rotate(if (isExpanded) 0f else 180f)
+                            )
                         }
                     }
                 }
@@ -198,22 +205,29 @@ private fun QueueFilterItem(
     queueModel: QueueModel,
     isActive: Boolean,
     modifier: Modifier = Modifier,
-    // I add this to properly create border on drag when the item is in the last position
     isLast: Boolean,
     parentShape: RoundedCornerShape,
 ) {
     var isDraggingOnMe by remember { mutableStateOf(false) }
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val itemShape = RoundedCornerShape(10.dp)
     Box(
         modifier
+            .padding(horizontal = 4.dp, vertical = 1.dp)
+            .clip(itemShape)
+            .hoverable(interactionSource)
             .dropDownloadItemsHere(
                 onDragIn = { isDraggingOnMe = true },
                 onDragDone = { isDraggingOnMe = false },
                 onItemsDropped = onItemsDroppedInQueue,
             )
             .background(
-                if (isSelected) {
-                    myColors.onBackground / 0.05f
-                } else Color.Transparent
+                when {
+                    isSelected -> myColors.primary / 0.14f
+                    isHovered -> myColors.onSurface / 0.06f
+                    else -> Color.Transparent
+                }
             )
             .ifThen(isDraggingOnMe) {
                 val infiniteTransition = rememberInfiniteTransition()
@@ -225,17 +239,7 @@ private fun QueueFilterItem(
                         repeatMode = RepeatMode.Reverse
                     )
                 )
-                val shape = RoundedCornerShape(0.dp).let {
-                    when {
-                        isLast -> it.copy(
-                            bottomStart = parentShape.bottomStart,
-                            bottomEnd = parentShape.bottomEnd,
-                        )
-
-                        else -> it
-                    }
-                }
-                border(1.dp, color, shape)
+                border(1.5.dp, color, itemShape)
             }
             .selectable(
                 selected = isSelected,
@@ -252,25 +256,33 @@ private fun QueueFilterItem(
         }
         Row(
             Modifier
-                .padding(start = 24.dp)
-                .padding(horizontal = 4.dp, vertical = 6.dp),
+                .padding(start = 24.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            WithContentAlpha(if (isSelected) 1f else 0.75f) {
+            WithContentAlpha(if (isSelected) 1f else 0.78f) {
                 MyIcon(
                     MyIcons.folder,
                     null,
-                    Modifier.size(mySpacings.iconSize)
+                    Modifier.size(16.dp),
+                    tint = if (isSelected) myColors.primary else myColors.onSurface,
                 )
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(
                     queueModel.name,
                     Modifier.weight(1f),
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                    fontSize = myTextSizes.lg,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                    fontSize = myTextSizes.base,
+                    color = if (isSelected) myColors.primary else myColors.onSurface,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
                 )
+                val badgeBg = animateColorAsState(
+                    if (isActive) {
+                        myColors.success / 0.16f
+                    } else {
+                        myColors.onSurface / 0.08f
+                    }
+                ).value
                 val counterColor = animateColorAsState(
                     if (isActive) {
                         myColors.success
@@ -280,31 +292,15 @@ private fun QueueFilterItem(
                 ).value
                 Text(
                     text = "${queueModel.queueItems.size}",
-                    modifier = Modifier.padding(horizontal = 6.dp),
+                    fontSize = myTextSizes.xs,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(badgeBg)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
                     color = counterColor
                 )
             }
-        }
-        AnimatedVisibility(
-            isSelected,
-            modifier = Modifier.align(Alignment.CenterStart),
-            enter = scaleIn(),
-            exit = scaleOut(),
-        ) {
-            Spacer(
-                Modifier
-                    .height(16.dp)
-                    .width(3.dp)
-                    .clip(
-                        RoundedCornerShape(
-                            topStart = 0.dp,
-                            bottomStart = 0.dp,
-                            bottomEnd = 12.dp,
-                            topEnd = 12.dp,
-                        )
-                    )
-                    .background(myColors.primary)
-            )
         }
     }
 }
