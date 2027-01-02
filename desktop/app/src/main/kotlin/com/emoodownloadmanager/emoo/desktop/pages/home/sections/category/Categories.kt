@@ -3,17 +3,12 @@ package com.emoodownloadmanager.emoo.desktop.pages.home.sections.category
 import androidx.compose.animation.*
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.PointerMatcher
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
-import com.emoodownloadmanager.emoo.shared.ui.widget.ExpandableItem
-import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -23,7 +18,6 @@ import androidx.compose.foundation.onClick
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.emoodownloadmanager.emoo.shared.ui.widget.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -41,14 +35,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.emoodownloadmanager.emoo.desktop.pages.home.dropDownloadItemsHere
-import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.div
 import com.emoodownloadmanager.emoo.resources.Res
 import com.emoodownloadmanager.emoo.shared.pages.home.category.DownloadStatusCategoryFilter
 import com.emoodownloadmanager.emoo.shared.ui.widget.DelayedTooltipPopup
+import com.emoodownloadmanager.emoo.shared.ui.widget.ExpandableItem
+import com.emoodownloadmanager.emoo.shared.ui.widget.Text
 import com.emoodownloadmanager.emoo.shared.util.category.Category
 import com.emoodownloadmanager.emoo.shared.util.category.rememberIconPainter
+import com.emoodownloadmanager.emoo.shared.util.div
+import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
+import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
+import com.emoodownloadmanager.emoo.shared.util.ui.myColors
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.mySpacings
+import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
+import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
 import com.emoodownloadmanager.emoo.util.compose.resources.myStringResource
 import com.emoodownloadmanager.emoo.util.ifThen
 import sh.calvin.reorderable.ReorderableColumn
@@ -68,8 +68,11 @@ private fun ReorderableListItemScope.CategoryFilterItem(
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
     val shouldShowDragIcon = isHovered && !isDraggingOnMe || isDragging
+    val itemShape = RoundedCornerShape(10.dp)
     Box(
         modifier
+            .padding(horizontal = 4.dp)
+            .clip(itemShape)
             .dropDownloadItemsHere(
                 onDragIn = { isDraggingOnMe = true },
                 onDragDone = { isDraggingOnMe = false },
@@ -77,9 +80,11 @@ private fun ReorderableListItemScope.CategoryFilterItem(
             )
             .hoverable(interactionSource)
             .background(
-                if (isSelected) {
-                    myColors.onBackground / 0.05f
-                } else Color.Transparent
+                when {
+                    isSelected -> myColors.primary / 0.14f
+                    isHovered -> myColors.onSurface / 0.06f
+                    else -> Color.Transparent
+                }
             )
             .ifThen(isDraggingOnMe) {
                 val infiniteTransition = rememberInfiniteTransition()
@@ -91,7 +96,7 @@ private fun ReorderableListItemScope.CategoryFilterItem(
                         repeatMode = RepeatMode.Reverse
                     )
                 )
-                border(1.dp, color)
+                border(1.5.dp, color, itemShape)
             }
             .selectable(
                 selected = isSelected,
@@ -106,25 +111,26 @@ private fun ReorderableListItemScope.CategoryFilterItem(
         }
         Row(
             modifier = Modifier
-                .padding(start = 24.dp)
-                .padding(horizontal = 4.dp, vertical = 6.dp),
+                .padding(start = 24.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            WithContentAlpha(if (isSelected) 1f else 0.75f) {
+            WithContentAlpha(if (isSelected) 1f else 0.78f) {
                 val iconPainter = category.rememberIconPainter()
                 MyIcon(
                     iconPainter ?: MyIcons.folder,
                     null,
                     Modifier.size(16.dp),
+                    tint = if (isSelected) myColors.primary else myColors.onSurface,
                 )
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(
                     category.name,
                     Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                    fontSize = myTextSizes.base
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                    fontSize = myTextSizes.base,
+                    color = if (isSelected) myColors.primary else myColors.onSurface,
                 )
                 AnimatedVisibility(
                     visible = shouldShowDragIcon,
@@ -136,36 +142,11 @@ private fun ReorderableListItemScope.CategoryFilterItem(
                             .draggableHandle()
                             .size(16.dp)
                             .alpha(
-                                if (isDragging) {
-                                    1f
-                                } else {
-                                    0.5f
-                                }
+                                if (isDragging) 1f else 0.5f
                             )
                     )
                 }
             }
-        }
-        AnimatedVisibility(
-            isSelected,
-            modifier = Modifier.align(Alignment.CenterStart),
-            enter = scaleIn(),
-            exit = scaleOut(),
-        ) {
-            Spacer(
-                Modifier
-                    .height(16.dp)
-                    .width(3.dp)
-                    .clip(
-                        RoundedCornerShape(
-                            topStart = 0.dp,
-                            bottomStart = 0.dp,
-                            bottomEnd = 12.dp,
-                            topEnd = 12.dp,
-                        )
-                    )
-                    .background(myColors.primary)
-            )
         }
     }
 }
@@ -187,6 +168,9 @@ fun StatusFilterItem(
 ) {
     val isStatusSelected = currentStatusCategoryFilter == statusFilter
     val isSelected = isStatusSelected && currentTypeCategoryFilter == null
+    val headerShape = RoundedCornerShape(10.dp)
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
     ExpandableItem(
         modifier = Modifier
             .onClick(
@@ -198,11 +182,16 @@ fun StatusFilterItem(
         header = {
             Box(
                 Modifier
+                    .padding(vertical = 1.dp)
+                    .clip(headerShape)
+                    .hoverable(interactionSource)
                     .height(IntrinsicSize.Max)
                     .background(
-                        if (isSelected) {
-                            myColors.onBackground / 0.05f
-                        } else Color.Transparent
+                        when {
+                            isSelected -> myColors.primary / 0.14f
+                            isHovered -> myColors.onSurface / 0.06f
+                            else -> Color.Transparent
+                        }
                     )
                     .selectable(
                         selected = isSelected,
@@ -215,59 +204,42 @@ fun StatusFilterItem(
                     )
             ) {
                 Row(
-                    Modifier.padding(vertical = 4.dp)
-                        .padding(start = 16.dp)
-                        .padding(end = 2.dp),
+                    Modifier
+                        .padding(vertical = 6.dp, horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    WithContentAlpha(if (isSelected) 1f else 0.75f) {
+                    WithContentAlpha(if (isSelected) 1f else 0.82f) {
                         MyIcon(
                             statusFilter.icon,
                             null,
-                            Modifier.size(mySpacings.iconSize)
+                            Modifier.size(mySpacings.iconSize),
+                            tint = if (isSelected) myColors.primary else myColors.onSurface,
                         )
-                        Spacer(Modifier.width(4.dp))
+                        Spacer(Modifier.width(8.dp))
                         Text(
                             statusFilter.name.rememberString(),
                             Modifier.weight(1f),
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            fontSize = myTextSizes.lg,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            fontSize = myTextSizes.base,
+                            color = if (isSelected) myColors.primary else myColors.onSurface,
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1,
                         )
                         MyIcon(
-                            MyIcons.up, null, Modifier
-                                .fillMaxHeight().wrapContentHeight()
+                            MyIcons.up,
+                            null,
+                            Modifier
+                                .fillMaxHeight()
+                                .wrapContentHeight()
                                 .clip(CircleShape)
-                                .size(24.dp)
+                                .size(22.dp)
                                 .clickable {
                                     onRequestExpand(!isExpanded)
                                 }
-                                .padding(6.dp)
-                                .width(16.dp)
-                                .rotate(if (isExpanded) 0f else 180f))
+                                .padding(5.dp)
+                                .rotate(if (isExpanded) 0f else 180f)
+                        )
                     }
-                }
-                AnimatedVisibility(
-                    isSelected,
-                    modifier = Modifier.align(Alignment.CenterStart),
-                    enter = scaleIn(),
-                    exit = scaleOut(),
-                ) {
-                    Spacer(
-                        Modifier
-                            .height(16.dp)
-                            .width(3.dp)
-                            .clip(
-                                RoundedCornerShape(
-                                    topStart = 0.dp,
-                                    bottomStart = 0.dp,
-                                    bottomEnd = 12.dp,
-                                    topEnd = 12.dp,
-                                )
-                            )
-                            .background(myColors.primary)
-                    )
                 }
             }
         },
@@ -277,7 +249,7 @@ fun StatusFilterItem(
                 onSettle = { from, to ->
                     onCategoryReorderRequest(from, to - from)
                 },
-            ) { index, category, isDragging ->
+            ) { _, category, isDragging ->
                 key(category.id) {
                     ReorderableItem {
                         CategoryFilterItem(
@@ -304,4 +276,3 @@ fun StatusFilterItem(
         }
     )
 }
-

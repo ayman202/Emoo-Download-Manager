@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,11 +31,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.emoodownloadmanager.emoo.desktop.pages.home.sections.DownloadQRWindow
 import com.emoodownloadmanager.emoo.desktop.pages.home.sections.DownloadList
+import com.emoodownloadmanager.emoo.desktop.pages.home.sections.DownloadQRWindow
 import com.emoodownloadmanager.emoo.desktop.pages.home.sections.SearchBox
-import com.emoodownloadmanager.emoo.shared.pages.home.category.DefinedStatusCategories
-import com.emoodownloadmanager.emoo.shared.pages.home.category.DownloadStatusCategoryFilter
 import com.emoodownloadmanager.emoo.desktop.pages.home.sections.category.StatusFilterItem
 import com.emoodownloadmanager.emoo.desktop.pages.home.sections.queue.QueuesSection
 import com.emoodownloadmanager.emoo.desktop.window.custom.TitlePosition
@@ -47,6 +46,8 @@ import com.emoodownloadmanager.emoo.shared.pages.home.CategoryActions
 import com.emoodownloadmanager.emoo.shared.pages.home.CategoryDeletePromptState
 import com.emoodownloadmanager.emoo.shared.pages.home.ConfirmPromptState
 import com.emoodownloadmanager.emoo.shared.pages.home.DeletePromptState
+import com.emoodownloadmanager.emoo.shared.pages.home.category.DefinedStatusCategories
+import com.emoodownloadmanager.emoo.shared.pages.home.category.DownloadStatusCategoryFilter
 import com.emoodownloadmanager.emoo.shared.ui.widget.*
 import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.MenuBar
 import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.ShowOptionsInPopup
@@ -62,7 +63,6 @@ import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
 import com.emoodownloadmanager.emoo.shared.util.ui.WithTitleBarDirection
 import com.emoodownloadmanager.emoo.shared.util.ui.icon.MyIcons
 import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myShapes
 import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
 import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
 import com.emoodownloadmanager.emoo.util.compose.IconSource
@@ -229,10 +229,10 @@ fun HomePage(component: HomeComponent) {
     Box(
         Modifier
             .fillMaxSize()
+            .background(myColors.background)
             .dragAndDropTarget(
                 shouldStartDragAndDrop = {
                     if (it.awtTransferable.isDataFlavorSupported(DownloadItemListDataFlavor)) {
-                        // this item is ours we don't want to use our download item for import list usage
                         return@dragAndDropTarget false
                     } else it.awtTransferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor) ||
                             it.awtTransferable.isDataFlavorSupported(DataFlavor.stringFlavor)
@@ -286,7 +286,7 @@ fun HomePage(component: HomeComponent) {
         ) {
             if (!mergeTopBar) {
                 WithTitleBarDirection {
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(6.dp))
                     TopBar(component)
                     Spacer(Modifier.height(6.dp))
                 }
@@ -294,88 +294,122 @@ fun HomePage(component: HomeComponent) {
             Spacer(
                 Modifier.fillMaxWidth()
                     .height(1.dp)
-                    .background(myColors.surface)
+                    .background(myColors.onSurface / 0.08f)
             )
-            Row {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(top = 10.dp, bottom = 10.dp, end = 12.dp)
+            ) {
                 val categoriesWidth by component.categoriesWidth.collectAsState()
                 Column(
                     Modifier
-                        .padding(top = 8.dp).width(categoriesWidth)
-                        .verticalScroll(rememberScrollState())
+                        .width(categoriesWidth)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Categories(
                         modifier = Modifier.fillMaxWidth(),
                         component = component,
                     )
-                    Spacer(Modifier.size(8.dp))
                     QueuesSection(
                         modifier = Modifier.fillMaxWidth(),
                         component = component,
                     )
-                    Spacer(Modifier.size(8.dp))
+                    Spacer(Modifier.height(6.dp))
                 }
-                Spacer(Modifier.size(8.dp))
-                //split pane
+                Spacer(Modifier.width(4.dp))
                 Handle(
-                    Modifier.width(5.dp)
+                    Modifier
+                        .width(6.dp)
                         .fillMaxHeight()
                 ) { delta ->
                     component.setCategoriesWidth { it + delta }
                 }
-                Column(Modifier.weight(1f)) {
+                Spacer(Modifier.width(4.dp))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    val toolbarShape = RoundedCornerShape(16.dp)
                     Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(toolbarShape)
+                            .background(myColors.surface / 0.85f)
+                            .border(1.dp, myColors.onSurface / 0.08f, toolbarShape)
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Spacer(Modifier.size(4.dp))
                         AddUrlButton {
                             component.requestEnterNewURL()
                         }
+                        Spacer(Modifier.width(10.dp))
+                        Box(
+                            Modifier
+                                .height(26.dp)
+                                .width(1.dp)
+                                .background(myColors.onSurface / 0.12f)
+                        )
+                        Spacer(Modifier.width(6.dp))
                         Actions(
                             component.headerActions,
                             component.showLabels.collectAsState().value
                         )
                     }
                     var lastSelected by remember { mutableStateOf(null as Long?) }
-                    DownloadList(
+                    val listCardShape = RoundedCornerShape(16.dp)
+                    Column(
                         modifier = Modifier
-                            .padding(horizontal = 4.dp)
+                            .weight(1f)
                             .fillMaxWidth()
-                            .weight(1f),
-                        downloadList = listState,
-                        downloadOptions = component.downloadOptions.collectAsState().value,
-                        onRequestCloseOption = {
-                            component.onRequestCloseDownloadItemOption()
-                        },
-                        onRequestOpenOption = { itemState ->
-                            component.onRequestOpenDownloadItemOption(itemState)
-                        },
-                        selectionList = component.selectionList.collectAsState().value,
-                        onItemSelectionChange = { id, checked ->
-                            lastSelected = id
-                            component.onItemSelectionChange(id, checked)
-                        },
-                        onRequestOpenDownload = {
-                            component.openFileOrShowProperties(it)
-                        },
-                        onNewSelection = {
-                            component.newSelection(ids = it)
-                        },
-                        lastSelectedId = lastSelected,
-                        tableState = tableState,
-                        fileIconProvider = component.fileIconProvider,
-                        categoryManager = component.categoryManager,
-                        lazyListState = lazyListState,
-                        failedDownloadReasons = component.failedDownloads.collectAsState().value,
-                    )
-                    Spacer(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(2.dp)
-                            .background(
-                                myColors.surface
-                            )
-                    )
-                    Footer(component)
+                            .clip(listCardShape)
+                            .background(myColors.surface / 0.35f)
+                            .border(1.dp, myColors.onSurface / 0.08f, listCardShape)
+                    ) {
+                        DownloadList(
+                            modifier = Modifier
+                                .padding(horizontal = 6.dp, vertical = 4.dp)
+                                .fillMaxWidth()
+                                .weight(1f),
+                            downloadList = listState,
+                            downloadOptions = component.downloadOptions.collectAsState().value,
+                            onRequestCloseOption = {
+                                component.onRequestCloseDownloadItemOption()
+                            },
+                            onRequestOpenOption = { itemState ->
+                                component.onRequestOpenDownloadItemOption(itemState)
+                            },
+                            selectionList = component.selectionList.collectAsState().value,
+                            onItemSelectionChange = { id, checked ->
+                                lastSelected = id
+                                component.onItemSelectionChange(id, checked)
+                            },
+                            onRequestOpenDownload = {
+                                component.openFileOrShowProperties(it)
+                            },
+                            onNewSelection = {
+                                component.newSelection(ids = it)
+                            },
+                            lastSelectedId = lastSelected,
+                            tableState = tableState,
+                            fileIconProvider = component.fileIconProvider,
+                            categoryManager = component.categoryManager,
+                            lazyListState = lazyListState,
+                            failedDownloadReasons = component.failedDownloads.collectAsState().value,
+                        )
+                        Spacer(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(myColors.onSurface / 0.08f)
+                        )
+                        Footer(component)
+                    }
                 }
             }
         }
@@ -424,12 +458,12 @@ private fun ShowDeletePrompts(
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    val shape = myShapes.defaultRounded
+    val shape = RoundedCornerShape(20.dp)
     Dialog(onDismissRequest = onCancel) {
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
+                .border(1.dp, myColors.onSurface / 0.12f, shape)
                 .background(
                     Brush.linearGradient(
                         listOf(
@@ -438,9 +472,9 @@ private fun ShowDeletePrompts(
                         )
                     )
                 )
-                .padding(16.dp)
+                .padding(20.dp)
                 .width(IntrinsicSize.Max)
-                .widthIn(max = 260.dp)
+                .widthIn(max = 300.dp)
         ) {
             Text(
                 myStringResource(Res.string.confirm_delete_download_items_title),
@@ -482,7 +516,7 @@ private fun ShowDeletePrompts(
                 color = myColors.onBackground,
             )
             if (deletePromptState.hasFinishedDownloads) {
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(14.dp))
                 val alsoDeleteFileInteractionSource = remember { MutableInteractionSource() }
                 Row(
                     Modifier
@@ -500,8 +534,6 @@ private fun ShowDeletePrompts(
                             deletePromptState.alsoDeleteFile = it
                         },
                         modifier = Modifier
-                            // the Row itself is clickable (focusable) so we don't need to focus this checkbox
-                            // is there a better way?
                             .focusProperties { canFocus = false },
                         interactionSource = alsoDeleteFileInteractionSource,
                     )
@@ -513,7 +545,7 @@ private fun ShowDeletePrompts(
                     )
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -543,12 +575,12 @@ private fun ShowConfirmPrompt(
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    val shape = myShapes.defaultRounded
+    val shape = RoundedCornerShape(20.dp)
     Dialog(onDismissRequest = onCancel) {
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
+                .border(1.dp, myColors.onSurface / 0.12f, shape)
                 .background(
                     Brush.linearGradient(
                         listOf(
@@ -557,9 +589,9 @@ private fun ShowConfirmPrompt(
                         )
                     )
                 )
-                .padding(16.dp)
+                .padding(20.dp)
                 .width(IntrinsicSize.Max)
-                .widthIn(max = 260.dp)
+                .widthIn(max = 300.dp)
         ) {
             Text(
                 text = promptState.title.rememberString(),
@@ -573,7 +605,7 @@ private fun ShowConfirmPrompt(
                 fontSize = myTextSizes.base,
                 color = myColors.onBackground,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -601,12 +633,12 @@ private fun ShowDeleteCategoryPrompt(
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    val shape = myShapes.defaultRounded
+    val shape = RoundedCornerShape(20.dp)
     Dialog(onDismissRequest = onCancel) {
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
+                .border(1.dp, myColors.onSurface / 0.12f, shape)
                 .background(
                     Brush.linearGradient(
                         listOf(
@@ -615,9 +647,9 @@ private fun ShowDeleteCategoryPrompt(
                         )
                     )
                 )
-                .padding(16.dp)
+                .padding(20.dp)
                 .width(IntrinsicSize.Max)
-                .widthIn(max = 260.dp)
+                .widthIn(max = 300.dp)
         ) {
             Text(
                 myStringResource(
@@ -641,13 +673,13 @@ private fun ShowDeleteCategoryPrompt(
                 fontSize = myTextSizes.base,
                 color = myColors.onBackground,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
                 myStringResource(Res.string.your_download_will_not_be_deleted),
                 fontSize = myTextSizes.base,
                 color = myColors.onBackground,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -676,33 +708,45 @@ fun DragWidget(
     modifier: Modifier,
     linkCount: Int?,
 ) {
-    val shape = RoundedCornerShape(12.dp)
-    val background = myColors.onBackground / 10
+    val shape = RoundedCornerShape(24.dp)
     Column(
         modifier
             .clip(shape)
-            .background(background)
-            .padding(8.dp)
+            .background(myColors.surface / 0.94f)
+            .padding(10.dp)
             .dashedBorder(
-                shape = shape,
+                shape = RoundedCornerShape(18.dp),
                 width = 2.dp,
-                color = myColors.onBackground,
-                on = 1.dp,
-                off = 4.dp
+                color = myColors.primary,
+                on = 6.dp,
+                off = 6.dp
             )
-            .padding(32.dp),
+            .padding(horizontal = 40.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        MyIcon(
-            MyIcons.download,
-            null,
-            Modifier.size(36.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(myColors.primary / 0.14f)
+                .border(1.dp, myColors.primary / 0.30f, RoundedCornerShape(16.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            MyIcon(
+                MyIcons.download,
+                null,
+                Modifier.size(28.dp),
+                tint = myColors.primary,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
         Text(
             text = myStringResource(Res.string.drop_link_or_file_here),
-            fontSize = myTextSizes.xl
+            fontSize = myTextSizes.xl,
+            fontWeight = FontWeight.SemiBold,
         )
         if (linkCount != null && Platform.isMac().not()) {
+            Spacer(Modifier.height(6.dp))
             when {
                 linkCount > 0 -> {
                     Text(
@@ -731,11 +775,10 @@ private fun Categories(
     modifier: Modifier,
     component: HomeComponent,
 ) {
-
     val currentTypeFilter = component.filterState.typeCategoryFilter
     val currentStatusFilter = component.filterState.statusFilter
     val categories by component.categoryManager.categoriesFlow.collectAsState()
-    val clipShape = myShapes.defaultRounded
+    val clipShape = RoundedCornerShape(16.dp)
     val showCategoryOption by component.categoryActions.collectAsState()
 
     fun showCategoryOption(item: Category?) {
@@ -749,8 +792,9 @@ private fun Categories(
         modifier
             .padding(start = 16.dp)
             .clip(clipShape)
-            .border(1.dp, myColors.surface, clipShape)
-            .padding(1.dp)
+            .background(myColors.surface / 0.55f)
+            .border(1.dp, myColors.onSurface / 0.08f, clipShape)
+            .padding(6.dp)
     ) {
         var expendedItem: DownloadStatusCategoryFilter? by remember {
             mutableStateOf(
@@ -829,60 +873,91 @@ private fun HomeMenuBar(
 @Composable
 private fun Footer(component: HomeComponent) {
     Row(
-        modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(myColors.surface / 0.65f)
+            .padding(vertical = 7.dp, horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         val selectionCount = component.selectionList.collectAsState().value.size
         val totalCount = component.downloadList.collectAsState().value.size
-
         val selectionSize by component.selectionContentSize.collectAsState()
 
         if (selectionCount > 0) {
             FooterItem(
-                MyIcons.check,
+                icon = MyIcons.check,
                 value = "$selectionCount",
-                unit = "/ $totalCount"
+                unit = "/ $totalCount",
+                accent = true,
             )
-
-            Spacer(Modifier.width(4.dp))
             val sizeWithUnit = convertPositiveBytesToSizeUnit(selectionSize, LocalSizeUnit.current)
             if (sizeWithUnit != null) {
                 FooterItem(
-                    MyIcons.data,
+                    icon = MyIcons.data,
                     value = sizeWithUnit.formatedValue(),
-                    unit = sizeWithUnit.unit.toString()
+                    unit = sizeWithUnit.unit.toString(),
+                    accent = false,
                 )
             }
         }
 
-
         Spacer(Modifier.weight(1f))
         val activeCount by component.activeDownloadCountFlow.collectAsState()
-        FooterItem(MyIcons.activeCount, activeCount.toString(), "")
+        FooterItem(
+            icon = MyIcons.activeCount,
+            value = activeCount.toString(),
+            unit = "",
+            accent = activeCount > 0,
+        )
         val speed by component.globalSpeedFlow.collectAsState(0)
         val speedWithUnit = convertPositiveBytesToSizeUnit(speed, LocalSpeedUnit.current)
         if (speedWithUnit != null) {
-            Spacer(Modifier.width(4.dp))
             val speedText = speedWithUnit.formatedValue()
             val unitText = speedWithUnit.unit.toString() + "/s"
-            FooterItem(MyIcons.speed, speedText, unitText)
+            FooterItem(
+                icon = MyIcons.speed,
+                value = speedText,
+                unit = unitText,
+                accent = speed > 0,
+            )
         }
     }
 }
 
 @Composable
-private fun FooterItem(icon: IconSource, value: String, unit: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        WithContentAlpha(0.50f) {
-            MyIcon(icon, null, Modifier.size(16.dp))
+private fun FooterItem(
+    icon: IconSource,
+    value: String,
+    unit: String,
+    accent: Boolean,
+) {
+    val bgColor = if (accent) myColors.primary / 0.14f else myColors.background / 0.55f
+    val borderColor = if (accent) myColors.primary / 0.28f else myColors.onSurface / 0.08f
+    val tintColor = if (accent) myColors.primary else myColors.onSurface
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(bgColor)
+            .border(1.dp, borderColor, CircleShape)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        WithContentAlpha(if (accent) 1f else 0.65f) {
+            MyIcon(icon, null, Modifier.size(13.dp), tint = tintColor)
         }
-        Spacer(Modifier.width(8.dp))
-        WithContentAlpha(1f) {
-            Text(value, maxLines = 1, fontSize = myTextSizes.base)
-        }
-        Spacer(Modifier.width(8.dp))
-        WithContentAlpha(0.5f) {
-            Text(unit, maxLines = 1, fontSize = myTextSizes.base)
+        Text(
+            value,
+            maxLines = 1,
+            fontSize = myTextSizes.sm,
+            fontWeight = FontWeight.SemiBold,
+            color = tintColor,
+        )
+        if (unit.isNotEmpty()) {
+            WithContentAlpha(0.6f) {
+                Text(unit, maxLines = 1, fontSize = myTextSizes.xs, color = tintColor)
+            }
         }
     }
 }
@@ -890,7 +965,7 @@ private fun FooterItem(icon: IconSource, value: String, unit: String) {
 @Composable
 private fun TopBar(component: HomeComponent) {
     Row(
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+        modifier = Modifier.padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         HomeMenuBar(component, Modifier)
@@ -898,7 +973,7 @@ private fun TopBar(component: HomeComponent) {
         HomeSearch(
             component = component,
             modifier = Modifier,
-            textPadding = PaddingValues(8.dp),
+            textPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
         )
     }
 }
@@ -907,7 +982,7 @@ private fun TopBar(component: HomeComponent) {
 fun HomeSearch(
     component: HomeComponent,
     modifier: Modifier,
-    textPadding: PaddingValues = PaddingValues(horizontal = 8.dp),
+    textPadding: PaddingValues = PaddingValues(horizontal = 10.dp),
 ) {
     val searchBoxInteractionSource = remember { MutableInteractionSource() }
 
@@ -923,11 +998,9 @@ fun HomeSearch(
             modifier = modifier
                 .width(
                     animateDpAsState(
-                        if (isFocused) 220.dp else 180.dp
+                        if (isFocused) 240.dp else 190.dp
                     ).value
                 )
         )
     }
 }
-
-

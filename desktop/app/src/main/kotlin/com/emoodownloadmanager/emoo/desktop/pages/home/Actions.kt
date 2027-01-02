@@ -1,29 +1,33 @@
 package com.emoodownloadmanager.emoo.desktop.pages.home
 
-import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
-import com.emoodownloadmanager.emoo.shared.util.ui.myColors
-import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
-import com.emoodownloadmanager.emoo.util.ifThen
-import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.MyDropDown
-import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.SubMenu
-import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
-import com.emoodownloadmanager.emoo.shared.util.ui.WithContentColor
-import com.emoodownloadmanager.emoo.util.compose.action.MenuItem
-import com.emoodownloadmanager.emoo.shared.util.div
 import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
-import com.emoodownloadmanager.emoo.shared.ui.widget.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.emoodownloadmanager.emoo.shared.ui.widget.Text
 import com.emoodownloadmanager.emoo.shared.ui.widget.Tooltip
-import com.emoodownloadmanager.emoo.shared.util.ui.LocalMultiplatformScrollbarStyle
+import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.MyDropDown
+import com.emoodownloadmanager.emoo.shared.ui.widget.menu.custom.SubMenu
+import com.emoodownloadmanager.emoo.shared.util.div
 import com.emoodownloadmanager.emoo.shared.util.ui.MultiplatformHorizontalScrollbar
+import com.emoodownloadmanager.emoo.shared.util.ui.WithContentAlpha
+import com.emoodownloadmanager.emoo.shared.util.ui.WithContentColor
+import com.emoodownloadmanager.emoo.shared.util.ui.myColors
 import com.emoodownloadmanager.emoo.shared.util.ui.needScroll
+import com.emoodownloadmanager.emoo.shared.util.ui.theme.myTextSizes
+import com.emoodownloadmanager.emoo.shared.util.ui.widget.MyIcon
 import com.emoodownloadmanager.emoo.util.compose.IconSource
 import com.emoodownloadmanager.emoo.util.compose.StringSource
+import com.emoodownloadmanager.emoo.util.compose.action.MenuItem
+import com.emoodownloadmanager.emoo.util.ifThen
 
 @Composable
 fun Actions(
@@ -35,7 +39,9 @@ fun Actions(
         Row(
             Modifier
                 .height(IntrinsicSize.Max)
-                .horizontalScroll(scrollState)
+                .horizontalScroll(scrollState),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             for (a in list) {
                 when (a) {
@@ -43,10 +49,9 @@ fun Actions(
                         Spacer(
                             Modifier
                                 .padding(horizontal = 4.dp)
-                                .fillMaxHeight()
-                                .padding(vertical = 4.dp)
+                                .height(22.dp)
                                 .width(1.dp)
-                                .background(myColors.onBackground / 5)
+                                .background(myColors.onSurface / 0.14f)
                         )
                     }
 
@@ -130,22 +135,42 @@ private fun ActionIconWithLabel(
     onClick: () -> Unit,
     enabled: Boolean,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val shape = RoundedCornerShape(10.dp)
     OptionalTooltip(
         title.takeIf { !showLabels },
     ) {
         Column(
             modifier = Modifier
-                .clickable(enabled = enabled, onClick = onClick)
+                .clip(shape)
+                .hoverable(interactionSource)
+                .background(
+                    if (isHovered && enabled) {
+                        myColors.onSurface / 0.08f
+                    } else {
+                        Color.Transparent
+                    }
+                )
+                .clickable(
+                    enabled = enabled,
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    onClick = onClick,
+                )
                 .ifThen(!enabled) {
-                    alpha(0.5f)
+                    alpha(0.45f)
                 }
-                .padding(if (showLabels) 8.dp else 12.dp),
+                .padding(
+                    horizontal = if (showLabels) 10.dp else 10.dp,
+                    vertical = if (showLabels) 6.dp else 8.dp,
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             WithContentColor(myColors.onBackground) {
                 WithContentAlpha(1f) {
                     icon?.let {
-                        val iconSize = if (showLabels) 16.dp else 24.dp
+                        val iconSize = if (showLabels) 16.dp else 20.dp
                         MyIcon(
                             icon = it,
                             contentDescription = null,
@@ -153,14 +178,13 @@ private fun ActionIconWithLabel(
                         )
                     }
                     if (showLabels) {
-                        Spacer(Modifier.size(2.dp))
-                        Text(title.rememberString(), maxLines = 1, fontSize = myTextSizes.sm)
+                        Spacer(Modifier.size(3.dp))
+                        Text(title.rememberString(), maxLines = 1, fontSize = myTextSizes.xs)
                     }
                 }
             }
         }
     }
-
 }
 
 @Composable
