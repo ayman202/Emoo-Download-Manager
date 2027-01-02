@@ -62,7 +62,6 @@ import com.arkivanov.decompose.router.slot.childSlot
 import com.arkivanov.decompose.router.slot.dismiss
 import com.emoodownloadmanager.emoo.SelectionUtil
 import com.emoodownloadmanager.emoo.downloader.db.QueueModel
-import com.emoodownloadmanager.emoo.downloader.downloaditem.DownloadJobStatus
 import com.emoodownloadmanager.emoo.downloader.monitor.CompletedDownloadItemState
 import com.emoodownloadmanager.emoo.downloader.monitor.IDownloadItemState
 import com.emoodownloadmanager.emoo.downloader.monitor.ProcessingDownloadItemState
