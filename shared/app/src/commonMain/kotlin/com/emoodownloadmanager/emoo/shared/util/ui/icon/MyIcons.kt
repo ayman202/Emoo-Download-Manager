@@ -6,7 +6,7 @@ import com.emoodownloadmanager.emoo.shared.util.ui.BaseMyColors
 import com.emoodownloadmanager.emoo.util.compose.IconSource
 
 object MyIcons : BaseMyColors() {
-    override val appIcon = EmooDMIcons.AppIcon.asIconSource("appIcon", false)
+    override val appIcon: IconSource = loadAppIconSource().asIconSource()
 
     override val settings = EmooDMIcons.Settings.asIconSource("settings")
     override val flag = EmooDMIcons.Flag.asIconSource("flag")
